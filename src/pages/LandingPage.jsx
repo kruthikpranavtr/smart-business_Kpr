@@ -316,8 +316,8 @@ export default function LandingPage({ onNavigate, onDemoLogin }) {
             </div>
             <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm">
               <span className="text-xs text-slate-400 font-bold uppercase">AI Copilot</span>
-              <p className="text-2xl font-black text-slate-900 dark:text-white mt-1">&lt; 300ms</p>
-              <span className="text-xs text-blue-500 font-semibold">Live business intelligence</span>
+              <p className="text-2xl font-black text-slate-900 dark:text-white mt-1">Ask in words</p>
+              <span className="text-xs text-blue-500 font-semibold">Answers from your data</span>
             </div>
           </div>
         </div>
@@ -337,7 +337,7 @@ export default function LandingPage({ onNavigate, onDemoLogin }) {
               </div>
               <div className="flex items-center gap-2 text-xs text-blue-600 dark:text-blue-400 font-bold">
                 <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping" />
-                ABC Retail Store (Live Workspace)
+                ABC Retail Store (sample data)
               </div>
             </div>
 

@@ -48,7 +48,7 @@ export default function Button({
       ) : (
         Icon && iconPosition === 'left' && <Icon className="w-4 h-4 shrink-0" />
       )}
-      <span>{children}</span>
+      <span className="inline-flex items-center gap-1.5">{children}</span>
       {!loading && Icon && iconPosition === 'right' && <Icon className="w-4 h-4 shrink-0" />}
     </button>
   );
