@@ -129,7 +129,7 @@ export default function DemoTourModal({ isOpen, onClose, onNavigate, onResetData
               {currentStep.title}
             </h5>
             <p className="text-xs text-slate-300 mt-1 leading-relaxed">
-              <span className="text-amber-400 font-medium">Presenter Talking Point:</span> {currentStep.talkingPoint}
+              <span className="text-violet-400 font-medium">Presenter Talking Point:</span> {currentStep.talkingPoint}
             </p>
           </div>
 

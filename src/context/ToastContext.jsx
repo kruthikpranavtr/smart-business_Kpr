@@ -38,7 +38,7 @@ export function ToastProvider({ children }) {
           } else if (toast.type === 'danger' || toast.type === 'error') {
             icon = <AlertCircle className="w-5 h-5 text-rose-500 shrink-0" />;
           } else if (toast.type === 'warning') {
-            icon = <AlertTriangle className="w-5 h-5 text-amber-500 shrink-0" />;
+            icon = <AlertTriangle className="w-5 h-5 text-violet-500 shrink-0" />;
           }
 
           return (

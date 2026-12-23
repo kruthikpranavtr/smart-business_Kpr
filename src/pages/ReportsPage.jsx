@@ -318,7 +318,7 @@ export default function ReportsPage() {
               {/* Header Letterhead */}
               <div className="border-b border-slate-200 dark:border-slate-700 pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
-                  <span className="font-extrabold text-xl tracking-tight bg-gradient-to-r from-blue-600 to-sky-600 bg-clip-text text-transparent">
+                  <span className="font-extrabold text-xl tracking-tight bg-gradient-to-r from-blue-600 to-blue-600 bg-clip-text text-transparent">
                     SMARTORA PLATFORM
                   </span>
                   <p className="text-xs font-semibold text-slate-700 dark:text-slate-200 mt-0.5">

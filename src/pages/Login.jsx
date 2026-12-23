@@ -248,7 +248,7 @@ export default function Login({ onNavigate }) {
   });
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-blue-50/40 via-white to-slate-50 dark:from-[#0b0f19] dark:via-[#0f172a] dark:to-[#0b0f19] flex items-center justify-center p-4 selection:bg-blue-600 selection:text-white">
+    <div className="min-h-screen bg-gradient-to-b from-blue-50/40 via-white to-slate-50 dark:from-[#0b1219] dark:via-[#0f1c2a] dark:to-[#0b1219] flex items-center justify-center p-4 selection:bg-blue-600 selection:text-white">
       <div className="w-full max-w-xl">
         
         {/* Brand Header */}
@@ -257,10 +257,10 @@ export default function Login({ onNavigate }) {
             onClick={() => onNavigate('landing')}
             className="inline-flex items-center gap-2.5 cursor-pointer mb-2 group"
           >
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 via-blue-500 to-sky-400 flex items-center justify-center shadow-md shadow-blue-500/25 group-hover:scale-105 transition-transform">
+            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 via-blue-500 to-blue-400 flex items-center justify-center shadow-md shadow-blue-500/25 group-hover:scale-105 transition-transform">
               <Sparkles className="w-5 h-5 text-white" />
             </div>
-            <span className="font-extrabold text-2xl tracking-tight bg-gradient-to-r from-blue-600 via-blue-500 to-sky-500 bg-clip-text text-transparent">
+            <span className="font-extrabold text-2xl tracking-tight bg-gradient-to-r from-blue-600 via-blue-500 to-blue-500 bg-clip-text text-transparent">
               SMARTORA
             </span>
           </div>

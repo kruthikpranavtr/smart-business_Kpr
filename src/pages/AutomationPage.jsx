@@ -244,7 +244,7 @@ export default function AutomationPage() {
                 </span>
               </div>
               <div className="flex items-start gap-2">
-                <span className="text-[10px] font-extrabold uppercase text-amber-500 w-16 shrink-0 mt-0.5">
+                <span className="text-[10px] font-extrabold uppercase text-violet-500 w-16 shrink-0 mt-0.5">
                   Condition:
                 </span>
                 <span className="text-slate-600 dark:text-slate-400 font-mono text-[11px]">

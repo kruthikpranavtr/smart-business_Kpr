@@ -58,13 +58,13 @@ export default function NotificationsPage({ onNavigate }) {
       case 'Attendance Alert':
         return <AlertTriangle className="w-5 h-5 text-rose-500" />;
       case 'Inventory Alert':
-        return <Package className="w-5 h-5 text-amber-500" />;
+        return <Package className="w-5 h-5 text-violet-500" />;
       case 'Expense Alert':
         return <Receipt className="w-5 h-5 text-blue-500" />;
       case 'Task Alert':
         return <CheckCircle2 className="w-5 h-5 text-emerald-500" />;
       case 'Payment Alert':
-        return <DollarSign className="w-5 h-5 text-sky-500" />;
+        return <DollarSign className="w-5 h-5 text-blue-500" />;
       default:
         return <Cpu className="w-5 h-5 text-blue-500" />;
     }

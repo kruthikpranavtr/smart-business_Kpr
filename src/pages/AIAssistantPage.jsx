@@ -71,7 +71,7 @@ export default function AIAssistantPage({ onNavigate }) {
               <Bot className="w-6 h-6 text-blue-600 dark:text-blue-400" />
               SMARTORA Intelligence Copilot
             </h1>
-            <span className="text-[10px] bg-gradient-to-r from-blue-600 to-sky-500 text-white font-bold px-2.5 py-0.5 rounded-full shadow-xs">
+            <span className="text-[10px] bg-gradient-to-r from-blue-600 to-blue-500 text-white font-bold px-2.5 py-0.5 rounded-full shadow-xs">
               LLM + RAG + AGENT
             </span>
           </div>
@@ -170,15 +170,15 @@ export default function AIAssistantPage({ onNavigate }) {
               </div>
               <div className="flex justify-between">
                 <span>RAG Vector Store:</span>
-                <span className="text-teal-600 font-semibold">{knowledgeDocs.length} Docs Indexed</span>
+                <span className="text-orange-600 font-semibold">{knowledgeDocs.length} Docs Indexed</span>
               </div>
               <div className="flex justify-between">
                 <span>Agent Orchestrator:</span>
-                <span className="text-purple-600 font-semibold">Ready (11 Tools)</span>
+                <span className="text-orange-600 font-semibold">Ready (11 Tools)</span>
               </div>
               <div className="flex justify-between">
                 <span>Pending Approvals:</span>
-                <span className="text-amber-600 font-bold">{pendingApprovals.filter(a => a.status === 'Pending').length} Action</span>
+                <span className="text-violet-600 font-bold">{pendingApprovals.filter(a => a.status === 'Pending').length} Action</span>
               </div>
             </div>
 
@@ -192,7 +192,7 @@ export default function AIAssistantPage({ onNavigate }) {
               </button>
               <button
                 onClick={() => onNavigate('agent-activity')}
-                className="text-purple-600 dark:text-purple-400 hover:underline text-left font-medium flex items-center justify-between"
+                className="text-orange-600 dark:text-orange-400 hover:underline text-left font-medium flex items-center justify-between"
               >
                 <span>Agent Activity Telemetry</span>
                 <ArrowRight className="w-3 h-3" />

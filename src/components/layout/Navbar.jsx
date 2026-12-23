@@ -104,25 +104,25 @@ export default function Navbar({
         return {
           label: 'Platform Owner (HQ)',
           icon: Crown,
-          badgeClass: 'bg-purple-100 dark:bg-purple-950/80 text-purple-700 dark:text-purple-300 border-purple-300 dark:border-purple-800'
+          badgeClass: 'bg-orange-100 dark:bg-orange-950/80 text-orange-700 dark:text-orange-300 border-orange-300 dark:border-orange-800'
         };
       case ROLES.DEPARTMENT_MANAGER:
         return {
           label: 'Dept Manager',
           icon: Briefcase,
-          badgeClass: 'bg-sky-100 dark:bg-sky-950/80 text-sky-700 dark:text-sky-300 border-sky-300 dark:border-sky-800'
+          badgeClass: 'bg-blue-100 dark:bg-blue-950/80 text-blue-700 dark:text-blue-300 border-blue-300 dark:border-blue-800'
         };
       case ROLES.STAFF:
         return {
           label: 'Staff Member',
           icon: Users,
-          badgeClass: 'bg-amber-100 dark:bg-amber-950/80 text-amber-700 dark:text-amber-300 border-amber-300 dark:border-amber-800'
+          badgeClass: 'bg-violet-100 dark:bg-violet-950/80 text-violet-700 dark:text-violet-300 border-violet-300 dark:border-violet-800'
         };
       case ROLES.END_USER:
         return {
           label: 'Client Portal',
           icon: UserCheck,
-          badgeClass: 'bg-teal-100 dark:bg-teal-950/80 text-teal-700 dark:text-teal-300 border-teal-300 dark:border-teal-800'
+          badgeClass: 'bg-orange-100 dark:bg-orange-950/80 text-orange-700 dark:text-orange-300 border-orange-300 dark:border-orange-800'
         };
       case ROLES.COMPANY_ADMIN:
       default:
@@ -304,12 +304,12 @@ export default function Navbar({
                   onClick={() => handleSwitchRole('owner', 'platform-dashboard')}
                   className={`w-full flex items-center justify-between p-2 rounded-xl text-left transition-colors ${
                     currentUser?.role === ROLES.PLATFORM_OWNER
-                      ? 'bg-purple-50 dark:bg-purple-950/60 border border-purple-200 dark:border-purple-800'
+                      ? 'bg-orange-50 dark:bg-orange-950/60 border border-orange-200 dark:border-orange-800'
                       : 'hover:bg-slate-50 dark:hover:bg-slate-800/50'
                   }`}
                 >
                   <div className="flex items-center gap-2.5 min-w-0">
-                    <div className="w-7 h-7 rounded-lg bg-purple-600 text-white flex items-center justify-center shrink-0">
+                    <div className="w-7 h-7 rounded-lg bg-orange-600 text-white flex items-center justify-center shrink-0">
                       <Crown className="w-3.5 h-3.5" />
                     </div>
                     <div className="truncate">
@@ -317,7 +317,7 @@ export default function Navbar({
                       <span className="text-[10px] text-slate-400 truncate block">Global SaaS HQ • Cross-tenant console</span>
                     </div>
                   </div>
-                  {currentUser?.role === ROLES.PLATFORM_OWNER && <Check className="w-3.5 h-3.5 text-purple-600 shrink-0" />}
+                  {currentUser?.role === ROLES.PLATFORM_OWNER && <Check className="w-3.5 h-3.5 text-orange-600 shrink-0" />}
                 </button>
 
                 {/* 2A. Company Admin A */}
@@ -367,12 +367,12 @@ export default function Navbar({
                   onClick={() => handleSwitchRole('dept_manager', 'department-dashboard')}
                   className={`w-full flex items-center justify-between p-2 rounded-xl text-left transition-colors ${
                     currentUser?.role === ROLES.DEPARTMENT_MANAGER
-                      ? 'bg-sky-50 dark:bg-sky-950/60 border border-sky-200 dark:border-sky-800'
+                      ? 'bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800'
                       : 'hover:bg-slate-50 dark:hover:bg-slate-800/50'
                   }`}
                 >
                   <div className="flex items-center gap-2.5 min-w-0">
-                    <div className="w-7 h-7 rounded-lg bg-sky-600 text-white flex items-center justify-center shrink-0">
+                    <div className="w-7 h-7 rounded-lg bg-blue-600 text-white flex items-center justify-center shrink-0">
                       <Briefcase className="w-3.5 h-3.5" />
                     </div>
                     <div className="truncate">
@@ -380,7 +380,7 @@ export default function Navbar({
                       <span className="text-[10px] text-slate-400 truncate block">Sales Dept • Scoped Access</span>
                     </div>
                   </div>
-                  {currentUser?.role === ROLES.DEPARTMENT_MANAGER && <Check className="w-3.5 h-3.5 text-sky-600 shrink-0" />}
+                  {currentUser?.role === ROLES.DEPARTMENT_MANAGER && <Check className="w-3.5 h-3.5 text-blue-600 shrink-0" />}
                 </button>
 
                 {/* 4. Staff */}
@@ -388,12 +388,12 @@ export default function Navbar({
                   onClick={() => handleSwitchRole('staff', 'staff-dashboard')}
                   className={`w-full flex items-center justify-between p-2 rounded-xl text-left transition-colors ${
                     currentUser?.role === ROLES.STAFF
-                      ? 'bg-amber-50 dark:bg-amber-950/60 border border-amber-200 dark:border-amber-800'
+                      ? 'bg-violet-50 dark:bg-violet-950/60 border border-violet-200 dark:border-violet-800'
                       : 'hover:bg-slate-50 dark:hover:bg-slate-800/50'
                   }`}
                 >
                   <div className="flex items-center gap-2.5 min-w-0">
-                    <div className="w-7 h-7 rounded-lg bg-amber-600 text-white flex items-center justify-center shrink-0">
+                    <div className="w-7 h-7 rounded-lg bg-violet-600 text-white flex items-center justify-center shrink-0">
                       <Users className="w-3.5 h-3.5" />
                     </div>
                     <div className="truncate">
@@ -401,7 +401,7 @@ export default function Navbar({
                       <span className="text-[10px] text-slate-400 truncate block">Shift clock-in & assigned tasks</span>
                     </div>
                   </div>
-                  {currentUser?.role === ROLES.STAFF && <Check className="w-3.5 h-3.5 text-amber-600 shrink-0" />}
+                  {currentUser?.role === ROLES.STAFF && <Check className="w-3.5 h-3.5 text-violet-600 shrink-0" />}
                 </button>
 
                 {/* 5. End User */}
@@ -409,12 +409,12 @@ export default function Navbar({
                   onClick={() => handleSwitchRole('end_user', 'user-dashboard')}
                   className={`w-full flex items-center justify-between p-2 rounded-xl text-left transition-colors ${
                     currentUser?.role === ROLES.END_USER
-                      ? 'bg-teal-50 dark:bg-teal-950/60 border border-teal-200 dark:border-teal-800'
+                      ? 'bg-orange-50 dark:bg-orange-950/60 border border-orange-200 dark:border-orange-800'
                       : 'hover:bg-slate-50 dark:hover:bg-slate-800/50'
                   }`}
                 >
                   <div className="flex items-center gap-2.5 min-w-0">
-                    <div className="w-7 h-7 rounded-lg bg-teal-600 text-white flex items-center justify-center shrink-0">
+                    <div className="w-7 h-7 rounded-lg bg-orange-600 text-white flex items-center justify-center shrink-0">
                       <UserCheck className="w-3.5 h-3.5" />
                     </div>
                     <div className="truncate">
@@ -422,7 +422,7 @@ export default function Navbar({
                       <span className="text-[10px] text-slate-400 truncate block">Self-service invoices & bookings</span>
                     </div>
                   </div>
-                  {currentUser?.role === ROLES.END_USER && <Check className="w-3.5 h-3.5 text-teal-600 shrink-0" />}
+                  {currentUser?.role === ROLES.END_USER && <Check className="w-3.5 h-3.5 text-orange-600 shrink-0" />}
                 </button>
               </div>
             </div>
@@ -432,7 +432,7 @@ export default function Navbar({
         {/* Hackathon Presentation Tour Button */}
         <button
           onClick={onStartDemoTour}
-          className="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-blue-600 to-sky-600 hover:from-blue-700 hover:to-sky-700 text-white text-xs font-semibold shadow-sm shadow-blue-500/25 transition-all hover:scale-[1.02] active:scale-[0.98]"
+          className="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-blue-600 to-blue-600 hover:from-blue-700 hover:to-blue-700 text-white text-xs font-semibold shadow-sm shadow-blue-500/25 transition-all hover:scale-[1.02] active:scale-[0.98]"
         >
           <Sparkles className="w-3.5 h-3.5 animate-pulse" />
           <span>Demo Tour</span>
@@ -445,7 +445,7 @@ export default function Navbar({
           title={`Switch to ${theme === 'dark' ? 'Light' : 'Dark'} Mode`}
           aria-label="Toggle Theme"
         >
-          {theme === 'dark' ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-slate-600" />}
+          {theme === 'dark' ? <Sun className="w-4 h-4 text-violet-400" /> : <Moon className="w-4 h-4 text-slate-600" />}
         </button>
 
         {/* Smart Alerts Dropdown */}

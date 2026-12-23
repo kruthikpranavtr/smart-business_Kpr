@@ -10,33 +10,33 @@ export default {
       colors: {
         brand: {
           50: '#eff6ff',
-          100: '#dbeafe',
-          200: '#bfdbfe',
-          300: '#93c5fd',
-          400: '#60a5fa',
-          500: '#3b82f6', // Bright Blue
-          600: '#2563eb', // Primary Royal Blue
-          700: '#1d4ed8',
-          800: '#1e40af',
-          900: '#1e3a8a',
-          950: '#0f172a',
+          100: '#dbebfe',
+          200: '#bfdcfe',
+          300: '#93c4fd',
+          400: '#60a8fa',
+          500: '#3b92f6', // Bright Blue
+          600: '#2581eb', // Primary Royal Blue
+          700: '#1d74d8',
+          800: '#1e62af',
+          900: '#1e508a',
+          950: '#0f1c2a',
         },
         accent: {
-          50: '#f0f9ff',
-          100: '#e0f2fe',
-          200: '#bae6fd',
-          300: '#7dd3fc',
-          400: '#38bdf8',
-          500: '#0ea5e9', // Sky Blue
-          600: '#0284c7',
-          700: '#0369a1',
+          50: '#f0f7ff',
+          100: '#e0eefe',
+          200: '#bad9fd',
+          300: '#fcb07d',
+          400: '#f88538',
+          500: '#e9660e', // Sky Blue
+          600: '#025ec7',
+          700: '#034da1',
         },
         dark: {
-          bg: '#0a0f1d',
-          surface: '#0f172a',
-          card: '#1e293b',
+          bg: '#0a131d',
+          surface: '#0f1c2a',
+          card: '#1e2c3b',
           border: '#334155',
-          hover: '#1e293b'
+          hover: '#1e2c3b'
         }
       },
       fontFamily: {

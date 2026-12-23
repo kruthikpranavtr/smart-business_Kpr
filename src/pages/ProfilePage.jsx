@@ -345,10 +345,10 @@ export default function ProfilePage() {
       {/* Profile Overview Card */}
       <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden shadow-sm">
         {/* Banner Cover */}
-        <div className="h-32 bg-gradient-to-r from-blue-600 via-indigo-600 to-sky-500 relative">
+        <div className="h-32 bg-gradient-to-r from-blue-600 via-blue-600 to-blue-500 relative">
           <div className="absolute top-4 right-4 flex items-center gap-2">
             <span className="text-xs font-mono bg-white/20 backdrop-blur-md text-white px-3 py-1 rounded-full border border-white/30 font-semibold flex items-center gap-1.5">
-              <Shield className="w-3 h-3 text-sky-200" />
+              <Shield className="w-3 h-3 text-blue-200" />
               {currentUser?.role || 'VERIFIED USER'}
             </span>
             <Badge variant={formData.status === 'Active' ? 'success' : 'danger'}>

@@ -47,8 +47,8 @@ export default function SalesPage() {
       {
         label: 'Daily Revenue (₹)',
         data: [42000, 68500, 79000, 58000, 139996, 230000],
-        borderColor: '#4f46e5',
-        backgroundColor: 'rgba(79, 70, 229, 0.15)',
+        borderColor: '#4690e5',
+        backgroundColor: 'rgba(70, 144, 229, 0.15)',
         fill: true,
         tension: 0.35,
         borderWidth: 2.5

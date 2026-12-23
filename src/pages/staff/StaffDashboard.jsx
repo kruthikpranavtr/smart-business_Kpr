@@ -201,13 +201,13 @@ export default function StaffDashboard({ onNavigate }) {
             </div>
 
             <div className="relative">
-              <span className="w-2.5 h-2.5 rounded-full bg-amber-500 absolute -left-[19px] top-1" />
+              <span className="w-2.5 h-2.5 rounded-full bg-violet-500 absolute -left-[19px] top-1" />
               <div className="text-xs font-bold text-slate-900 dark:text-white">02:30 PM</div>
               <div className="text-xs text-slate-500">Client / Customer Follow-ups & Service Logs</div>
             </div>
 
             <div className="relative">
-              <span className="w-2.5 h-2.5 rounded-full bg-purple-500 absolute -left-[19px] top-1" />
+              <span className="w-2.5 h-2.5 rounded-full bg-orange-500 absolute -left-[19px] top-1" />
               <div className="text-xs font-bold text-slate-900 dark:text-white">05:30 PM</div>
               <div className="text-xs text-slate-500">Evening Log Verification & Sign-off</div>
             </div>

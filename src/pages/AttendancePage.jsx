@@ -58,8 +58,8 @@ export default function AttendancePage() {
       {
         label: 'Overall Attendance (%)',
         data: [92.4, 90.1, 88.6, 85.2, 86.8, 87.2],
-        borderColor: '#6366f1',
-        backgroundColor: 'rgba(99, 102, 241, 0.12)',
+        borderColor: '#63a5f1',
+        backgroundColor: 'rgba(99, 165, 241, 0.12)',
         fill: true,
         tension: 0.35,
         borderWidth: 2.5
@@ -74,10 +74,10 @@ export default function AttendancePage() {
         label: 'Average Attendance (%)',
         data: [94.5, 91.2, 82.4, 88.0, 64.2, 73.0, 69.1],
         backgroundColor: [
-          '#10b981',
-          '#06b6d4',
-          '#f59e0b',
-          '#6366f1',
+          '#b95410',
+          '#d45806',
+          '#610bf5',
+          '#63a5f1',
           '#f43f5e', // MBA lowest
           '#f43f5e',
           '#f43f5e'

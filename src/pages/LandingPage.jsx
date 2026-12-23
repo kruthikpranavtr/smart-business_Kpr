@@ -205,16 +205,16 @@ export default function LandingPage({ onNavigate, onDemoLogin }) {
   const activeInd = industries.find(i => i.id === selectedIndustry) || industries[0];
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-[#0b0f19] text-slate-900 dark:text-slate-100 selection:bg-blue-500 selection:text-white">
+    <div className="min-h-screen bg-slate-50 dark:bg-[#0b1219] text-slate-900 dark:text-slate-100 selection:bg-blue-500 selection:text-white">
       
       {/* Navigation Bar */}
-      <header className="sticky top-0 z-50 bg-white/80 dark:bg-[#0b0f19]/80 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800 px-4 sm:px-8 py-3.5 flex items-center justify-between">
+      <header className="sticky top-0 z-50 bg-white/80 dark:bg-[#0b1219]/80 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800 px-4 sm:px-8 py-3.5 flex items-center justify-between">
         <div className="flex items-center gap-3 cursor-pointer" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 via-blue-500 to-cyan-400 flex items-center justify-center shadow-md shadow-blue-500/25">
+          <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 via-blue-500 to-orange-400 flex items-center justify-center shadow-md shadow-blue-500/25">
             <Sparkles className="w-5 h-5 text-white" />
           </div>
           <div>
-            <span className="font-black text-xl tracking-tight bg-gradient-to-r from-blue-600 via-blue-500 to-cyan-500 bg-clip-text text-transparent">
+            <span className="font-black text-xl tracking-tight bg-gradient-to-r from-blue-600 via-blue-500 to-orange-500 bg-clip-text text-transparent">
               SMARTORA
             </span>
             <span className="hidden sm:block text-[10px] uppercase font-semibold text-slate-400 tracking-widest">
@@ -256,7 +256,7 @@ export default function LandingPage({ onNavigate, onDemoLogin }) {
       <section className="relative pt-16 pb-20 px-4 sm:px-8 max-w-7xl mx-auto overflow-hidden">
         {/* Glow backdrop elements */}
         <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[650px] h-[380px] bg-blue-500/15 dark:bg-blue-500/20 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute top-1/3 right-10 w-[300px] h-[300px] bg-sky-500/15 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute top-1/3 right-10 w-[300px] h-[300px] bg-blue-500/15 rounded-full blur-3xl pointer-events-none" />
 
         <div className="text-center max-w-3xl mx-auto relative z-10">
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800 text-xs font-bold text-blue-700 dark:text-blue-300 mb-6 shadow-sm">
@@ -266,7 +266,7 @@ export default function LandingPage({ onNavigate, onDemoLogin }) {
 
           <h1 className="text-4xl sm:text-6xl font-black tracking-tight text-slate-900 dark:text-white leading-[1.12]">
             Manage Smarter.{' '}
-            <span className="bg-gradient-to-r from-blue-600 via-blue-500 to-sky-400 bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-blue-600 via-blue-500 to-blue-400 bg-clip-text text-transparent">
               Automate Faster.
             </span>{' '}
             Grow Better.
@@ -317,7 +317,7 @@ export default function LandingPage({ onNavigate, onDemoLogin }) {
             <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm">
               <span className="text-xs text-slate-400 font-bold uppercase">AI Copilot</span>
               <p className="text-2xl font-black text-slate-900 dark:text-white mt-1">&lt; 300ms</p>
-              <span className="text-xs text-sky-500 font-semibold">Live business intelligence</span>
+              <span className="text-xs text-blue-500 font-semibold">Live business intelligence</span>
             </div>
           </div>
         </div>
@@ -329,7 +329,7 @@ export default function LandingPage({ onNavigate, onDemoLogin }) {
             <div className="flex items-center justify-between px-3 py-2 bg-slate-50 dark:bg-slate-800/80 rounded-2xl mb-4 border border-slate-200/60 dark:border-slate-700/60">
               <div className="flex items-center gap-2">
                 <span className="w-3 h-3 rounded-full bg-rose-500" />
-                <span className="w-3 h-3 rounded-full bg-amber-500" />
+                <span className="w-3 h-3 rounded-full bg-violet-500" />
                 <span className="w-3 h-3 rounded-full bg-emerald-500" />
                 <span className="ml-3 text-xs text-slate-500 dark:text-slate-400 font-mono font-semibold">
                   smartora.io/demo/abc-retail-store
@@ -349,9 +349,9 @@ export default function LandingPage({ onNavigate, onDemoLogin }) {
                 <span className="text-[11px] text-emerald-600 font-semibold">+18.4% this month</span>
               </div>
 
-              <div className="p-4 rounded-2xl bg-amber-50/60 dark:bg-amber-950/30 border border-amber-100 dark:border-amber-900/40">
+              <div className="p-4 rounded-2xl bg-violet-50/60 dark:bg-violet-950/30 border border-violet-100 dark:border-violet-900/40">
                 <span className="text-[10px] font-bold text-slate-400 uppercase">INVOICED RECEIVABLES</span>
-                <p className="text-xl font-extrabold text-amber-600 mt-1">₹18,207</p>
+                <p className="text-xl font-extrabold text-violet-600 mt-1">₹18,207</p>
                 <span className="text-[11px] text-slate-500">Corporate pantry orders</span>
               </div>
 
@@ -372,7 +372,7 @@ export default function LandingPage({ onNavigate, onDemoLogin }) {
       </section>
 
       {/* SECTION: One Platform. Every Business. (Interactive Industry Showcase) */}
-      <section id="industries" className="py-20 px-4 sm:px-8 bg-white dark:bg-[#0f172a] border-y border-slate-200 dark:border-slate-800">
+      <section id="industries" className="py-20 px-4 sm:px-8 bg-white dark:bg-[#0f1c2a] border-y border-slate-200 dark:border-slate-800">
         <div className="max-w-7xl mx-auto">
           <div className="text-center max-w-2xl mx-auto mb-12">
             <span className="text-xs font-extrabold text-blue-600 dark:text-blue-400 uppercase tracking-widest block mb-2">
@@ -505,7 +505,7 @@ export default function LandingPage({ onNavigate, onDemoLogin }) {
       </section>
 
       {/* SECTION: FAQ */}
-      <section id="faq" className="py-20 px-4 sm:px-8 bg-white dark:bg-[#0f172a] border-t border-slate-200 dark:border-slate-800">
+      <section id="faq" className="py-20 px-4 sm:px-8 bg-white dark:bg-[#0f1c2a] border-t border-slate-200 dark:border-slate-800">
         <div className="max-w-3xl mx-auto">
           <div className="text-center mb-12">
             <span className="text-xs font-extrabold text-blue-600 dark:text-blue-400 uppercase tracking-widest block mb-2">

@@ -101,7 +101,7 @@ export default function DepartmentDashboard({ onNavigate }) {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <div className="flex items-center gap-2 mb-2">
-              <span className="bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 text-[11px] font-mono uppercase tracking-wider px-3 py-1 rounded-full font-bold">
+              <span className="bg-blue-50 dark:bg-blue-950 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800 text-[11px] font-mono uppercase tracking-wider px-3 py-1 rounded-full font-bold">
                 {activeDepartment.code || 'DEPT'} • Department Manager View
               </span>
               <span className="text-xs text-slate-400">
@@ -245,7 +245,7 @@ export default function DepartmentDashboard({ onNavigate }) {
                   <div className="flex items-center gap-2 self-end sm:self-center pl-6 sm:pl-0">
                     <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
                       t.priority === 'High' ? 'bg-rose-100 dark:bg-rose-950 text-rose-600' :
-                      t.priority === 'Medium' ? 'bg-amber-100 dark:bg-amber-950 text-amber-600' :
+                      t.priority === 'Medium' ? 'bg-violet-100 dark:bg-violet-950 text-violet-600' :
                       'bg-slate-100 dark:bg-slate-800 text-slate-600'
                     }`}>
                       {t.priority}

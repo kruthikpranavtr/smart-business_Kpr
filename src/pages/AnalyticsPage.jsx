@@ -44,8 +44,8 @@ export default function AnalyticsPage({ onNavigate }) {
       {
         label: 'Gross Revenue (₹)',
         data: [310000, 345000, 390000, 415000, 450000, 490000],
-        borderColor: '#10b981',
-        backgroundColor: 'rgba(16, 185, 129, 0.15)',
+        borderColor: '#b95410',
+        backgroundColor: 'rgba(185, 84, 16, 0.15)',
         fill: true,
         tension: 0.4
       },
@@ -67,7 +67,7 @@ export default function AnalyticsPage({ onNavigate }) {
       {
         label: 'Present Attendance %',
         data: [94.5, 91.2, 82.4, 88.0, 64.2, 73.0, 69.1],
-        backgroundColor: '#2563eb',
+        backgroundColor: '#2581eb',
         borderRadius: 6
       },
       {
@@ -89,7 +89,7 @@ export default function AnalyticsPage({ onNavigate }) {
       {
         label: 'Tasks Delivered',
         data: [18, 22, 19, 26, 21, 24],
-        backgroundColor: '#0ea5e9',
+        backgroundColor: '#e9660e',
         borderRadius: 6
       },
       {
@@ -107,7 +107,7 @@ export default function AnalyticsPage({ onNavigate }) {
     datasets: [
       {
         data: [140000, 84000, 345000, 411000, 128250, 114000],
-        backgroundColor: ['#2563eb', '#0ea5e9', '#10b981', '#f59e0b', '#38bdf8', '#1d4ed8'],
+        backgroundColor: ['#2581eb', '#e9660e', '#b95410', '#610bf5', '#f88538', '#1d74d8'],
         borderWidth: 0
       }
     ]
@@ -120,8 +120,8 @@ export default function AnalyticsPage({ onNavigate }) {
       {
         label: 'Daily Active Sessions',
         data: [620, 710, 690, 780, 850, 890, 940, 986],
-        borderColor: '#2563eb',
-        backgroundColor: 'rgba(37, 99, 235, 0.12)',
+        borderColor: '#2581eb',
+        backgroundColor: 'rgba(37, 129, 235, 0.12)',
         fill: true,
         tension: 0.3
       }

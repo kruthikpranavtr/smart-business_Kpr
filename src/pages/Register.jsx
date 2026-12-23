@@ -510,7 +510,7 @@ export default function Register({ onNavigate }) {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-blue-50/40 via-white to-slate-50 dark:from-[#0b0f19] dark:via-[#0f172a] dark:to-[#0b0f19] text-slate-900 dark:text-white py-10 px-4 flex flex-col items-center justify-center selection:bg-blue-600 selection:text-white">
+    <div className="min-h-screen bg-gradient-to-b from-blue-50/40 via-white to-slate-50 dark:from-[#0b1219] dark:via-[#0f1c2a] dark:to-[#0b1219] text-slate-900 dark:text-white py-10 px-4 flex flex-col items-center justify-center selection:bg-blue-600 selection:text-white">
       
       {/* Brand Header */}
       <div className="text-center mb-6">
@@ -518,11 +518,11 @@ export default function Register({ onNavigate }) {
           onClick={() => onNavigate('landing')}
           className="inline-flex items-center gap-3 cursor-pointer group mb-2"
         >
-          <div className="w-11 h-11 rounded-2xl bg-gradient-to-tr from-blue-600 via-blue-500 to-sky-400 flex items-center justify-center shadow-lg shadow-blue-500/25 group-hover:scale-105 transition-transform">
+          <div className="w-11 h-11 rounded-2xl bg-gradient-to-tr from-blue-600 via-blue-500 to-blue-400 flex items-center justify-center shadow-lg shadow-blue-500/25 group-hover:scale-105 transition-transform">
             <Sparkles className="w-6 h-6 text-white" />
           </div>
           <div className="text-left">
-            <span className="font-extrabold text-2xl tracking-tight bg-gradient-to-r from-blue-600 via-blue-500 to-sky-500 bg-clip-text text-transparent">
+            <span className="font-extrabold text-2xl tracking-tight bg-gradient-to-r from-blue-600 via-blue-500 to-blue-500 bg-clip-text text-transparent">
               SMARTORA
             </span>
             <span className="block text-[10px] font-bold text-slate-400 dark:text-slate-500 tracking-wider uppercase">
@@ -569,7 +569,7 @@ export default function Register({ onNavigate }) {
           </div>
           <div className="h-2 w-full bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
             <div
-              className="h-full bg-gradient-to-r from-blue-600 to-sky-500 transition-all duration-300 rounded-full"
+              className="h-full bg-gradient-to-r from-blue-600 to-blue-500 transition-all duration-300 rounded-full"
               style={{ width: `${((step - 1) / 6) * 100}%` }}
             />
           </div>
@@ -1169,8 +1169,8 @@ export default function Register({ onNavigate }) {
             </div>
 
             {/* Statutory Upload Disclaimer */}
-            <div className="p-3 bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900/40 rounded-xl text-[11px] text-amber-800 dark:text-amber-200 flex items-center gap-2">
-              <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0" />
+            <div className="p-3 bg-violet-50 dark:bg-violet-950/30 border border-violet-200 dark:border-violet-900/40 rounded-xl text-[11px] text-violet-800 dark:text-violet-200 flex items-center gap-2">
+              <AlertTriangle className="w-4 h-4 text-violet-600 shrink-0" />
               <span>
                 Maximum file size: 10 MB per document. Supported MIME types: PDF, JPG, JPEG, PNG. All documents are stored under AES-256 equivalent encryption and inspected strictly by authorized compliance officers.
               </span>
@@ -1314,8 +1314,8 @@ export default function Register({ onNavigate }) {
             </div>
 
             {/* Statutory Compliance Notice */}
-            <div className="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900/40 text-xs text-amber-800 dark:text-amber-200 flex items-start gap-2.5">
-              <ShieldCheck className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
+            <div className="p-4 rounded-2xl bg-violet-50 dark:bg-violet-950/30 border border-violet-200 dark:border-violet-900/40 text-xs text-violet-800 dark:text-violet-200 flex items-start gap-2.5">
+              <ShieldCheck className="w-5 h-5 text-violet-600 shrink-0 mt-0.5" />
               <div>
                 <strong className="block font-bold mb-0.5">SMARTORA Statutory Compliance Agreement</strong>
                 By submitting this application, you declare that all uploaded incorporation proof documents are genuine. Your tenant workspace will enter the <strong>PENDING</strong> verification queue. Master administrator login credentials will be granted upon Platform Owner statutory verification clearance.
@@ -1332,7 +1332,7 @@ export default function Register({ onNavigate }) {
             </div>
 
             <div>
-              <span className="text-[11px] font-mono font-bold px-3 py-1 rounded-full bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-200 border border-amber-300 dark:border-amber-800 uppercase tracking-widest">
+              <span className="text-[11px] font-mono font-bold px-3 py-1 rounded-full bg-violet-100 dark:bg-violet-950 text-violet-800 dark:text-violet-200 border border-violet-300 dark:border-violet-800 uppercase tracking-widest">
                 Status: PENDING STATUTORY REVIEW
               </span>
               <h2 className="text-2xl font-black text-slate-900 dark:text-white mt-3">
@@ -1344,7 +1344,7 @@ export default function Register({ onNavigate }) {
             </div>
 
             {/* Tracking ID Spotlight Box */}
-            <div className="p-4 rounded-2xl bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-blue-950/40 dark:to-indigo-950/40 border border-blue-200 dark:border-blue-900 text-left space-y-2">
+            <div className="p-4 rounded-2xl bg-gradient-to-r from-blue-50 to-blue-50 dark:from-blue-950/40 dark:to-blue-950/40 border border-blue-200 dark:border-blue-900 text-left space-y-2">
               <div className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
                 Application Tracking ID (Save this reference)
               </div>
@@ -1536,7 +1536,7 @@ export default function Register({ onNavigate }) {
                   </div>
                   <div>
                     {trackedAppResult.verification_status === 'PENDING' && (
-                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300 border border-amber-300 dark:border-amber-800">
+                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-violet-100 text-violet-800 dark:bg-violet-950 dark:text-violet-300 border border-violet-300 dark:border-violet-800">
                         <Clock4 className="w-3.5 h-3.5" /> PENDING REVIEW
                       </span>
                     )}
@@ -1551,7 +1551,7 @@ export default function Register({ onNavigate }) {
                       </span>
                     )}
                     {trackedAppResult.verification_status === 'NEEDS_MORE_INFORMATION' && (
-                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-orange-100 text-orange-800 dark:bg-orange-950 dark:text-orange-300 border border-orange-300 dark:border-orange-800">
+                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-violet-100 text-violet-800 dark:bg-violet-950 dark:text-violet-300 border border-violet-300 dark:border-violet-800">
                         <HelpCircle className="w-3.5 h-3.5" /> ACTION REQUIRED: MORE INFO
                       </span>
                     )}
@@ -1623,12 +1623,12 @@ export default function Register({ onNavigate }) {
                 )}
 
                 {trackedAppResult.verification_status === 'NEEDS_MORE_INFORMATION' && (
-                  <div className="p-3.5 bg-orange-50 dark:bg-orange-950/40 border border-orange-200 dark:border-orange-800 rounded-xl space-y-3 text-xs">
-                    <div className="flex items-center gap-2 font-bold text-orange-900 dark:text-orange-200">
-                      <HelpCircle className="w-4 h-4 text-orange-600" />
+                  <div className="p-3.5 bg-violet-50 dark:bg-violet-950/40 border border-violet-200 dark:border-violet-800 rounded-xl space-y-3 text-xs">
+                    <div className="flex items-center gap-2 font-bold text-violet-900 dark:text-violet-200">
+                      <HelpCircle className="w-4 h-4 text-violet-600" />
                       <span>Action Required: Reviewer Requested Additional Documents</span>
                     </div>
-                    <div className="p-2.5 bg-white dark:bg-slate-900 rounded-lg border border-orange-200 dark:border-orange-800 text-slate-700 dark:text-slate-300">
+                    <div className="p-2.5 bg-white dark:bg-slate-900 rounded-lg border border-violet-200 dark:border-violet-800 text-slate-700 dark:text-slate-300">
                       <strong>Reviewer Note:</strong> {trackedAppResult.reviewNotes || 'Please upload supplementary proof documentation.'}
                     </div>
 
@@ -1666,7 +1666,7 @@ export default function Register({ onNavigate }) {
                         size="sm"
                         disabled={isSubmittingSupplementary}
                         onClick={handleSupplementaryResubmit}
-                        className="w-full bg-orange-600 hover:bg-orange-500 text-white font-bold"
+                        className="w-full bg-violet-600 hover:bg-violet-500 text-white font-bold"
                       >
                         {isSubmittingSupplementary ? 'Submitting...' : 'Submit Supplementary Documents'}
                       </Button>

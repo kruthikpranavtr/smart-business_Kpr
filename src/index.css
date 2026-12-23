@@ -4,23 +4,23 @@
 
 @layer base {
   :root {
-    --color-bg: #f8faff;
+    --color-bg: #f8fbff;
     --color-surface: #ffffff;
-    --color-border: #e2e8f0;
-    --color-text: #0f172a;
+    --color-border: #e2e9f0;
+    --color-text: #0f1c2a;
     --color-text-muted: #64748b;
-    --color-primary: #2563eb;
-    --color-accent: #0284c7;
+    --color-primary: #2581eb;
+    --color-accent: #025ec7;
   }
 
   .dark {
-    --color-bg: #0a0f1d;
-    --color-surface: #0f172a;
-    --color-border: #1e293b;
+    --color-bg: #0a131d;
+    --color-surface: #0f1c2a;
+    --color-border: #1e2c3b;
     --color-text: #f8fafc;
     --color-text-muted: #94a3b8;
-    --color-primary: #3b82f6;
-    --color-accent: #38bdf8;
+    --color-primary: #3b92f6;
+    --color-accent: #f88538;
   }
 
   * {
@@ -36,7 +36,7 @@
 /* Custom modern scrollbars with subtle blue accents */
 * {
   scrollbar-width: thin;
-  scrollbar-color: rgba(37, 99, 235, 0.25) transparent;
+  scrollbar-color: rgba(37, 129, 235, 0.25) transparent;
 }
 
 @supports not (scrollbar-color: auto) {
@@ -48,11 +48,11 @@
     background: transparent;
   }
   ::-webkit-scrollbar-thumb {
-    background: rgba(37, 99, 235, 0.25);
+    background: rgba(37, 129, 235, 0.25);
     border-radius: 9999px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: rgba(37, 99, 235, 0.5);
+    background: rgba(37, 129, 235, 0.5);
   }
 }
 
@@ -61,14 +61,14 @@
   background: rgba(255, 255, 255, 0.85);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(219, 234, 254, 0.6);
+  border: 1px solid rgba(219, 235, 254, 0.6);
 }
 
 .dark .glass-panel {
-  background: rgba(15, 23, 42, 0.85);
+  background: rgba(15, 28, 42, 0.85);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(30, 41, 59, 0.6);
+  border: 1px solid rgba(30, 44, 59, 0.6);
 }
 
 /* AI Glow effect with White/Blue/Cyan aura */
@@ -79,7 +79,7 @@
   content: '';
   position: absolute;
   inset: -1px;
-  background: linear-gradient(90deg, #2563eb, #0284c7, #38bdf8, #2563eb);
+  background: linear-gradient(90deg, #2581eb, #025ec7, #f88538, #2581eb);
   background-size: 300% 300%;
   border-radius: inherit;
   z-index: -1;

@@ -142,7 +142,7 @@ export default function CollegeAcademicPage({ initialTab = 'courses' }) {
   return (
     <div className="space-y-6">
       {/* Header Banner */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 p-6 rounded-3xl bg-gradient-to-r from-blue-700 via-indigo-700 to-sky-700 text-white shadow-xl shadow-blue-500/10">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 p-6 rounded-3xl bg-gradient-to-r from-blue-700 via-blue-700 to-blue-700 text-white shadow-xl shadow-blue-500/10">
         <div>
           <div className="flex items-center gap-2 mb-1">
             <span className="text-xs font-bold uppercase tracking-wider px-3 py-0.5 rounded-full bg-white/20 text-white backdrop-blur-xs">
@@ -397,7 +397,7 @@ export default function CollegeAcademicPage({ initialTab = 'courses' }) {
             >
               <div>
                 <div className="flex items-center justify-between gap-2 mb-2">
-                  <span className="px-2.5 py-0.5 rounded-full bg-amber-50 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400 text-xs font-bold border border-amber-200 dark:border-amber-800 font-mono">
+                  <span className="px-2.5 py-0.5 rounded-full bg-violet-50 dark:bg-violet-950/40 text-violet-600 dark:text-violet-400 text-xs font-bold border border-violet-200 dark:border-violet-800 font-mono">
                     {ex.subjectCode} • {ex.type}
                   </span>
                   <span className="text-xs font-bold text-slate-400">
@@ -458,7 +458,7 @@ export default function CollegeAcademicPage({ initialTab = 'courses' }) {
                     <td className="px-5 py-3.5 font-semibold text-slate-800 dark:text-slate-200">
                       {res.marks} / {res.maxMarks}
                     </td>
-                    <td className="px-5 py-3.5 font-bold text-purple-600 dark:text-purple-400">
+                    <td className="px-5 py-3.5 font-bold text-orange-600 dark:text-orange-400">
                       {res.grade}
                     </td>
                     <td className="px-5 py-3.5 font-bold text-emerald-600 dark:text-emerald-400">

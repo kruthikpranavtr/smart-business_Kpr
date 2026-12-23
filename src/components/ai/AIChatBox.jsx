@@ -157,7 +157,7 @@ export default function AIChatBox({ onNavigate }) {
       {/* Chat Header */}
       <div className="p-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between bg-slate-50/50 dark:bg-slate-800/30">
         <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-blue-600 via-blue-500 to-indigo-600 flex items-center justify-center text-white shadow-md shadow-blue-500/20">
+          <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-blue-600 via-blue-500 to-blue-600 flex items-center justify-center text-white shadow-md shadow-blue-500/20">
             <Bot className="w-5 h-5" />
           </div>
           <div>
@@ -200,7 +200,7 @@ export default function AIChatBox({ onNavigate }) {
                 className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 ${
                   isUser
                     ? 'bg-blue-600 text-white'
-                    : 'bg-gradient-to-tr from-blue-600 via-indigo-600 to-purple-600 text-white shadow-sm'
+                    : 'bg-gradient-to-tr from-blue-600 via-blue-600 to-orange-600 text-white shadow-sm'
                 }`}
               >
                 {isUser ? <User className="w-4 h-4" /> : <Sparkles className="w-4 h-4" />}
@@ -231,7 +231,7 @@ export default function AIChatBox({ onNavigate }) {
                   {/* RAG Grounded Source Citations */}
                   {msg.sources && msg.sources.length > 0 && (
                     <div className="mt-3 pt-3 border-t border-slate-200 dark:border-slate-700/80 space-y-1.5">
-                      <span className="text-[11px] font-bold text-teal-600 dark:text-teal-400 flex items-center gap-1">
+                      <span className="text-[11px] font-bold text-orange-600 dark:text-orange-400 flex items-center gap-1">
                         <FileText className="w-3 h-3" />
                         Grounded Sources (RAG Vector Store):
                       </span>
@@ -252,7 +252,7 @@ export default function AIChatBox({ onNavigate }) {
                   {/* Agent Reasoning Plan Steps */}
                   {msg.plan && msg.plan.length > 0 && (
                     <div className="mt-3 pt-3 border-t border-slate-200 dark:border-slate-700/80 space-y-1.5">
-                      <span className="text-[11px] font-bold text-purple-600 dark:text-purple-400 flex items-center gap-1">
+                      <span className="text-[11px] font-bold text-orange-600 dark:text-orange-400 flex items-center gap-1">
                         <Cpu className="w-3 h-3" />
                         Agent Reasoning Trace & Plan:
                       </span>
@@ -269,13 +269,13 @@ export default function AIChatBox({ onNavigate }) {
 
                   {/* Human Approval Card for High-Risk Actions */}
                   {msg.requiresApproval && msg.approvalItem && (
-                    <div className="mt-3.5 p-3.5 rounded-xl border-2 border-amber-300 dark:border-amber-800 bg-amber-50/80 dark:bg-amber-950/40 space-y-2">
+                    <div className="mt-3.5 p-3.5 rounded-xl border-2 border-violet-300 dark:border-violet-800 bg-violet-50/80 dark:bg-violet-950/40 space-y-2">
                       <div className="flex items-center justify-between">
-                        <span className="text-xs font-bold text-amber-800 dark:text-amber-300 flex items-center gap-1.5">
-                          <AlertCircle className="w-4 h-4 text-amber-600" />
+                        <span className="text-xs font-bold text-violet-800 dark:text-violet-300 flex items-center gap-1.5">
+                          <AlertCircle className="w-4 h-4 text-violet-600" />
                           High-Risk Action Boundary: Approval Required
                         </span>
-                        <span className="text-[10px] font-mono font-bold bg-amber-200 dark:bg-amber-900 text-amber-900 dark:text-amber-200 px-1.5 py-0.5 rounded">
+                        <span className="text-[10px] font-mono font-bold bg-violet-200 dark:bg-violet-900 text-violet-900 dark:text-violet-200 px-1.5 py-0.5 rounded">
                           {msg.approvalItem.riskLevel} Risk
                         </span>
                       </div>
@@ -350,7 +350,7 @@ export default function AIChatBox({ onNavigate }) {
         {/* Typing Animation */}
         {isTyping && (
           <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-blue-600 to-indigo-600 flex items-center justify-center text-white shrink-0 shadow-sm">
+            <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-blue-600 to-blue-600 flex items-center justify-center text-white shrink-0 shadow-sm">
               <Sparkles className="w-4 h-4 animate-spin" />
             </div>
             <div className="p-3.5 rounded-2xl rounded-tl-xs bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 flex items-center gap-1.5">

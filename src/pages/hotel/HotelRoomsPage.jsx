@@ -111,11 +111,11 @@ export default function HotelRoomsPage({ onNavigate }) {
       case 'OCCUPIED':
         return 'border-blue-500/30 hover:border-blue-500';
       case 'CLEANING':
-        return 'border-amber-500/30 hover:border-amber-500';
+        return 'border-violet-500/30 hover:border-violet-500';
       case 'MAINTENANCE':
         return 'border-rose-500/30 hover:border-rose-500';
       case 'RESERVED':
-        return 'border-purple-500/30 hover:border-purple-500';
+        return 'border-orange-500/30 hover:border-orange-500';
       default:
         return 'border-slate-200 dark:border-slate-800';
     }
@@ -124,7 +124,7 @@ export default function HotelRoomsPage({ onNavigate }) {
   return (
     <div className="space-y-6">
       {/* Banner */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 p-6 rounded-3xl bg-gradient-to-r from-sky-700 via-blue-800 to-indigo-800 text-white shadow-xl shadow-sky-500/10">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 p-6 rounded-3xl bg-gradient-to-r from-blue-700 via-blue-800 to-blue-800 text-white shadow-xl shadow-blue-500/10">
         <div>
           <div className="flex items-center gap-2 mb-1">
             <span className="text-xs font-bold uppercase tracking-wider px-3 py-0.5 rounded-full bg-white/20 text-white backdrop-blur-xs">
@@ -235,7 +235,7 @@ export default function HotelRoomsPage({ onNavigate }) {
             onClick={() => setFilterStatus('CLEANING')}
             className={`px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all ${
               filterStatus === 'CLEANING'
-                ? 'bg-amber-600 text-white shadow-md shadow-amber-500/20'
+                ? 'bg-violet-600 text-white shadow-md shadow-violet-500/20'
                 : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'
             }`}
           >
@@ -304,8 +304,8 @@ export default function HotelRoomsPage({ onNavigate }) {
               )}
 
               {room.status === 'RESERVED' && room.guestName && (
-                <div className="mt-3 p-2.5 rounded-xl bg-purple-50/60 dark:bg-purple-950/40 border border-purple-100 dark:border-purple-900/60 text-xs">
-                  <span className="text-purple-400 block text-[10px] uppercase font-bold">Upcoming Arrival</span>
+                <div className="mt-3 p-2.5 rounded-xl bg-orange-50/60 dark:bg-orange-950/40 border border-orange-100 dark:border-orange-900/60 text-xs">
+                  <span className="text-orange-400 block text-[10px] uppercase font-bold">Upcoming Arrival</span>
                   <span className="font-bold text-slate-900 dark:text-white">{room.guestName}</span>
                   {room.checkIn && (
                     <span className="text-slate-500 block text-[11px] mt-0.5">Check-in: {room.checkIn}</span>
@@ -314,9 +314,9 @@ export default function HotelRoomsPage({ onNavigate }) {
               )}
 
               {room.status === 'CLEANING' && (
-                <div className="mt-3 p-2.5 rounded-xl bg-amber-50/60 dark:bg-amber-950/40 border border-amber-100 dark:border-amber-900/60 text-xs flex items-center gap-2">
-                  <Clock className="w-4 h-4 text-amber-600 shrink-0" />
-                  <span className="text-amber-800 dark:text-amber-300 font-medium">Housekeeping turnover in progress</span>
+                <div className="mt-3 p-2.5 rounded-xl bg-violet-50/60 dark:bg-violet-950/40 border border-violet-100 dark:border-violet-900/60 text-xs flex items-center gap-2">
+                  <Clock className="w-4 h-4 text-violet-600 shrink-0" />
+                  <span className="text-violet-800 dark:text-violet-300 font-medium">Housekeeping turnover in progress</span>
                 </div>
               )}
 
@@ -356,7 +356,7 @@ export default function HotelRoomsPage({ onNavigate }) {
                 {room.status !== 'CLEANING' && room.status !== 'MAINTENANCE' && (
                   <button
                     onClick={() => handleStatusChange(room.roomNumber, 'CLEANING')}
-                    className="px-2 py-1 rounded-md text-[10px] font-bold bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-200"
+                    className="px-2 py-1 rounded-md text-[10px] font-bold bg-violet-50 hover:bg-violet-100 text-violet-700 border border-violet-200"
                     title="Send Housekeeping"
                   >
                     Clean

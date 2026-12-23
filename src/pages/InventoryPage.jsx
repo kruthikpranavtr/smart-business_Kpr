@@ -185,16 +185,16 @@ export default function InventoryPage() {
 
       {/* Proactive Low Stock Warning Callout */}
       {stats.lowStockCount > 0 && (
-        <div className="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900/50 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-amber-800 dark:text-amber-300">
+        <div className="p-4 rounded-2xl bg-violet-50 dark:bg-violet-950/30 border border-violet-200 dark:border-violet-900/50 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-violet-800 dark:text-violet-300">
           <div className="flex items-center gap-3">
-            <div className="p-2 rounded-xl bg-amber-500 text-white shrink-0">
+            <div className="p-2 rounded-xl bg-violet-500 text-white shrink-0">
               <AlertTriangle className="w-5 h-5 animate-pulse" />
             </div>
             <div>
               <h4 className="font-bold text-sm">
                 ⚠ INVENTORY BUFFER DEFICIT DETECTED
               </h4>
-              <p className="text-xs text-amber-700 dark:text-amber-400 mt-0.5">
+              <p className="text-xs text-violet-700 dark:text-violet-400 mt-0.5">
                 Dell UltraSharp 4K Monitor stock is below minimum buffer (4 remaining, min 8). HP LaserJet Toner is Out of Stock.
               </p>
             </div>
@@ -204,7 +204,7 @@ export default function InventoryPage() {
             variant="outline"
             size="sm"
             onClick={() => addToast('Procurement Request Sent', 'Purchase requisition #PO-9411 dispatched to vendor.', 'success')}
-            className="shrink-0 text-xs font-semibold border-amber-300 dark:border-amber-800 text-amber-900 dark:text-amber-200"
+            className="shrink-0 text-xs font-semibold border-violet-300 dark:border-violet-800 text-violet-900 dark:text-violet-200"
           >
             Trigger Bulk Restock
           </Button>

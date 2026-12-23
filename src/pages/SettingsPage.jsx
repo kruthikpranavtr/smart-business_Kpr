@@ -346,7 +346,7 @@ export default function SettingsPage() {
                   }`}
                 >
                   <div className="flex items-center gap-3">
-                    <div className="p-2.5 rounded-xl bg-amber-500/10 text-amber-600">
+                    <div className="p-2.5 rounded-xl bg-violet-500/10 text-violet-600">
                       <Sun className="w-5 h-5" />
                     </div>
                     <div>

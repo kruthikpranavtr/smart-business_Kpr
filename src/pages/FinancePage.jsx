@@ -246,8 +246,8 @@ export default function FinancePage({ onNavigate }) {
         {
           label: 'Income',
           data: incomeByMonth,
-          borderColor: '#10b981',
-          backgroundColor: 'rgba(16, 185, 129, 0.1)',
+          borderColor: '#b95410',
+          backgroundColor: 'rgba(185, 84, 16, 0.1)',
           tension: 0.3,
           fill: true
         },
@@ -487,7 +487,7 @@ export default function FinancePage({ onNavigate }) {
                 <button
                   onClick={() => handleOpenVoidModal(t, 'REVERSED')}
                   title="Reverse Transaction"
-                  className="p-1.5 rounded-lg text-slate-400 hover:text-amber-600 hover:bg-amber-50 dark:hover:bg-amber-950/30 transition-colors"
+                  className="p-1.5 rounded-lg text-slate-400 hover:text-violet-600 hover:bg-violet-50 dark:hover:bg-violet-950/30 transition-colors"
                 >
                   <RotateCcw className="w-4 h-4" />
                 </button>
@@ -502,7 +502,7 @@ export default function FinancePage({ onNavigate }) {
   return (
     <div className="space-y-6">
       {/* Header Banner */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 p-5 rounded-2xl bg-gradient-to-r from-emerald-600 via-teal-600 to-cyan-600 text-white shadow-lg shadow-emerald-500/10">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 p-5 rounded-2xl bg-gradient-to-r from-emerald-600 via-orange-600 to-orange-600 text-white shadow-lg shadow-emerald-500/10">
         <div>
           <div className="flex items-center gap-2 mb-1">
             <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-white/20 text-white backdrop-blur-sm">
@@ -888,7 +888,7 @@ export default function FinancePage({ onNavigate }) {
                       datasets: [
                         {
                           data: Object.values(categoryBreakdown.incomeMap),
-                          backgroundColor: ['#10b981', '#06b6d4', '#3b82f6', '#8b5cf6', '#f59e0b']
+                          backgroundColor: ['#b95410', '#d45806', '#3b92f6', '#f69a5c', '#610bf5']
                         }
                       ]
                     }}
@@ -913,7 +913,7 @@ export default function FinancePage({ onNavigate }) {
                       datasets: [
                         {
                           data: Object.values(categoryBreakdown.expenseMap),
-                          backgroundColor: ['#f43f5e', '#fb923c', '#eab308', '#a855f7', '#ec4899']
+                          backgroundColor: ['#f43f5e', '#823cfb', '#5b08ea', '#f79655', '#ec8a48']
                         }
                       ]
                     }}
@@ -1183,7 +1183,7 @@ export default function FinancePage({ onNavigate }) {
             {selectedTxn.notes && (
               <div>
                 <span className="text-slate-400 font-semibold block mb-1">Audit Notes</span>
-                <p className="p-3 rounded-lg bg-amber-50/50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-800 text-amber-900 dark:text-amber-200">
+                <p className="p-3 rounded-lg bg-violet-50/50 dark:bg-violet-950/20 border border-violet-200 dark:border-violet-800 text-violet-900 dark:text-violet-200">
                   {selectedTxn.notes}
                 </p>
               </div>
@@ -1207,8 +1207,8 @@ export default function FinancePage({ onNavigate }) {
       >
         {selectedTxn && (
           <div className="space-y-4 text-xs text-slate-700 dark:text-slate-300">
-            <div className="p-3.5 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-amber-800 dark:text-amber-200 flex items-start gap-2.5">
-              <AlertCircle className="w-5 h-5 flex-shrink-0 text-amber-600 mt-0.5" />
+            <div className="p-3.5 rounded-xl bg-violet-50 dark:bg-violet-950/40 border border-violet-200 dark:border-violet-800 text-violet-800 dark:text-violet-200 flex items-start gap-2.5">
+              <AlertCircle className="w-5 h-5 flex-shrink-0 text-violet-600 mt-0.5" />
               <div>
                 <span className="font-bold block">Immutable Accounting Guard</span>
                 <span>Financial records are never destroyed. Voiding or reversing marks the entry inactive and adjusts ledger balances while maintaining audit history.</span>

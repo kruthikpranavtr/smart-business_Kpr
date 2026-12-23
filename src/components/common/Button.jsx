@@ -29,7 +29,7 @@ export default function Button({
     danger: 'bg-rose-600 hover:bg-rose-700 text-white shadow-sm shadow-rose-500/20 focus:ring-rose-500 border border-transparent',
     success: 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm shadow-emerald-500/20 focus:ring-emerald-500 border border-transparent',
     ghost: 'bg-transparent hover:bg-blue-50 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 focus:ring-blue-400 border border-transparent',
-    gradient: 'bg-gradient-to-r from-blue-600 to-sky-600 hover:from-blue-700 hover:to-sky-700 text-white shadow-md shadow-blue-500/25 border border-transparent'
+    gradient: 'bg-gradient-to-r from-blue-600 to-blue-600 hover:from-blue-700 hover:to-blue-700 text-white shadow-md shadow-blue-500/25 border border-transparent'
   };
 
   return (

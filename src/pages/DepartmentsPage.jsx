@@ -94,7 +94,7 @@ export default function DepartmentsPage() {
                 </div>
                 <div className="w-full bg-slate-100 dark:bg-slate-800 h-2 rounded-full overflow-hidden">
                   <div
-                    className="h-full bg-gradient-to-r from-blue-600 to-sky-400 rounded-full"
+                    className="h-full bg-gradient-to-r from-blue-600 to-blue-400 rounded-full"
                     style={{ width: `${dept.performance}%` }}
                   />
                 </div>

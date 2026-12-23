@@ -197,7 +197,7 @@ export default function EndUserDashboard({ onNavigate }) {
       <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 sm:p-8 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex flex-wrap items-center gap-2 mb-2">
-            <span className="bg-sky-50 dark:bg-sky-950 text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-800 text-[11px] font-mono uppercase tracking-wider px-3 py-1 rounded-full font-bold">
+            <span className="bg-blue-50 dark:bg-blue-950 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800 text-[11px] font-mono uppercase tracking-wider px-3 py-1 rounded-full font-bold">
               Client Portal • Tier 5 Access
             </span>
             <span className="bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 text-[11px] font-mono px-2.5 py-0.5 rounded-full font-semibold flex items-center gap-1">
@@ -456,9 +456,9 @@ export default function EndUserDashboard({ onNavigate }) {
               </Button>
             </div>
 
-            <div className="bg-gradient-to-br from-blue-600 to-indigo-700 text-white rounded-2xl p-6 shadow-md">
+            <div className="bg-gradient-to-br from-blue-600 to-blue-700 text-white rounded-2xl p-6 shadow-md">
               <div className="flex items-center gap-2 mb-2">
-                <Sparkles className="w-5 h-5 text-sky-200" />
+                <Sparkles className="w-5 h-5 text-blue-200" />
                 <h4 className="font-bold">Need Custom Integration?</h4>
               </div>
               <p className="text-xs text-blue-100 leading-relaxed mb-4">

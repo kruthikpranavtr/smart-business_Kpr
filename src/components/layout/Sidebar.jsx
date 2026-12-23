@@ -61,15 +61,15 @@ export default function Sidebar({
   const allNavItems = [
     // Core
     { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard, category: 'Core' },
-    { id: 'ai-assistant', label: 'AI Business Copilot', icon: Bot, category: 'Core', badge: 'AI', badgeColor: 'bg-gradient-to-r from-blue-600 to-sky-500 text-white' },
-    { id: 'knowledge-base', label: 'Knowledge Base', icon: BookOpen, category: 'Core', badge: 'RAG', badgeColor: 'bg-indigo-600 text-white' },
-    { id: 'agent-activity', label: 'Agent Activity', icon: Activity, category: 'Core', badge: 'Agent', badgeColor: 'bg-purple-600 text-white' },
+    { id: 'ai-assistant', label: 'AI Business Copilot', icon: Bot, category: 'Core', badge: 'AI', badgeColor: 'bg-gradient-to-r from-blue-600 to-blue-500 text-white' },
+    { id: 'knowledge-base', label: 'Knowledge Base', icon: BookOpen, category: 'Core', badge: 'RAG', badgeColor: 'bg-blue-600 text-white' },
+    { id: 'agent-activity', label: 'Agent Activity', icon: Activity, category: 'Core', badge: 'Agent', badgeColor: 'bg-orange-600 text-white' },
     { id: 'analytics', label: 'Analytics', icon: BarChart3, category: 'Core' },
 
     // Operations & Revenue
     { id: 'sales', label: 'Sales & Orders', icon: TrendingUp, category: 'Revenue' },
-    { id: 'invoices', label: 'Invoices & Billing', icon: Receipt, category: 'Revenue', badge: stats.pendingInvoicesTotal > 0 ? 'Due' : null, badgeColor: 'bg-amber-500 text-white' },
-    { id: 'inventory', label: 'Inventory & Stock', icon: Package, category: 'Operations', badge: stats.lowStockCount ? `${stats.lowStockCount} Low` : null, badgeColor: 'bg-amber-500 text-white' },
+    { id: 'invoices', label: 'Invoices & Billing', icon: Receipt, category: 'Revenue', badge: stats.pendingInvoicesTotal > 0 ? 'Due' : null, badgeColor: 'bg-violet-500 text-white' },
+    { id: 'inventory', label: 'Inventory & Stock', icon: Package, category: 'Operations', badge: stats.lowStockCount ? `${stats.lowStockCount} Low` : null, badgeColor: 'bg-violet-500 text-white' },
     { id: 'suppliers', label: 'Suppliers & Vendors', icon: Factory, category: 'Operations' },
     { id: 'projects', label: 'Projects & Pipeline', icon: Layers, category: 'Operations' },
     { id: 'appointments', label: 'Appointments', icon: Calendar, category: 'Operations', badge: stats.upcomingAppointmentsCount ? String(stats.upcomingAppointmentsCount) : null },
@@ -99,9 +99,9 @@ export default function Sidebar({
     // 1. Platform Owner
     if (userRole === ROLES.PLATFORM_OWNER) {
       return [
-        { id: 'platform-dashboard', label: 'Platform Console', icon: Crown, badge: 'HQ', badgeColor: 'bg-purple-600 text-white' },
-        { id: 'ai-assistant', label: 'AI Platform Copilot', icon: Bot, badge: 'AI', badgeColor: 'bg-gradient-to-r from-blue-600 to-sky-500 text-white' },
-        { id: 'agent-activity', label: 'Platform Agent Logs', icon: Activity, badge: 'Agent', badgeColor: 'bg-purple-600 text-white' },
+        { id: 'platform-dashboard', label: 'Platform Console', icon: Crown, badge: 'HQ', badgeColor: 'bg-orange-600 text-white' },
+        { id: 'ai-assistant', label: 'AI Platform Copilot', icon: Bot, badge: 'AI', badgeColor: 'bg-gradient-to-r from-blue-600 to-blue-500 text-white' },
+        { id: 'agent-activity', label: 'Platform Agent Logs', icon: Activity, badge: 'Agent', badgeColor: 'bg-orange-600 text-white' },
         { id: 'settings', label: 'System Settings', icon: Settings },
         { id: 'profile', label: 'Owner Profile', icon: UserCheck }
       ];
@@ -115,7 +115,7 @@ export default function Sidebar({
     if (isCollege) {
       if (userRole === 'HOD') {
         return [
-          { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard, badge: 'HOD', badgeColor: 'bg-indigo-600 text-white' },
+          { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard, badge: 'HOD', badgeColor: 'bg-blue-600 text-white' },
           { id: 'my-department', label: 'My Department', icon: Building2 },
           { id: 'employees', label: 'Faculty / Staff', icon: Briefcase },
           { id: 'students', label: 'Students', icon: Users },
@@ -128,13 +128,13 @@ export default function Sidebar({
           { id: 'exams', label: 'Exams', icon: CheckSquare },
           { id: 'results', label: 'Results', icon: Award },
           { id: 'tasks', label: 'Department Tasks', icon: CheckSquare },
-          { id: 'knowledge-base', label: 'Department Documents', icon: BookOpen, badge: 'Docs', badgeColor: 'bg-indigo-600 text-white' },
+          { id: 'knowledge-base', label: 'Department Documents', icon: BookOpen, badge: 'Docs', badgeColor: 'bg-blue-600 text-white' },
           { id: 'notices', label: 'Department Notices', icon: Bell },
           { id: 'reports', label: 'Reports', icon: FileText },
           { id: 'analytics', label: 'Analytics', icon: BarChart3 },
           { id: 'finance', label: 'Finance', icon: Receipt },
           { id: 'notifications', label: 'Notifications', icon: Bell },
-          { id: 'ai-assistant', label: 'AI Assistant', icon: Bot, badge: 'AI', badgeColor: 'bg-gradient-to-r from-blue-600 to-sky-500 text-white' },
+          { id: 'ai-assistant', label: 'AI Assistant', icon: Bot, badge: 'AI', badgeColor: 'bg-gradient-to-r from-blue-600 to-blue-500 text-white' },
           { id: 'settings', label: 'Settings', icon: Settings }
         ];
       }
@@ -145,7 +145,7 @@ export default function Sidebar({
           { id: 'academic', label: 'Curriculum & Exams', icon: GraduationCap },
           { id: 'students', label: 'Enrolled Scholars', icon: Users },
           { id: 'attendance', label: 'Class Attendance', icon: Clock },
-          { id: 'ai-assistant', label: 'AI Teaching Copilot', icon: Bot, badge: 'AI', badgeColor: 'bg-gradient-to-r from-blue-600 to-sky-500 text-white' },
+          { id: 'ai-assistant', label: 'AI Teaching Copilot', icon: Bot, badge: 'AI', badgeColor: 'bg-gradient-to-r from-blue-600 to-blue-500 text-white' },
           { id: 'notifications', label: 'Campus Circulars', icon: Bell },
           { id: 'profile', label: 'My Profile', icon: UserCheck }
         ];
@@ -153,10 +153,10 @@ export default function Sidebar({
 
       if (userRole === 'STUDENT' || userRole === ROLES.END_USER) {
         return [
-          { id: 'dashboard', label: 'My Scholar Portal', icon: GraduationCap, badge: 'Scholar', badgeColor: 'bg-teal-600 text-white' },
+          { id: 'dashboard', label: 'My Scholar Portal', icon: GraduationCap, badge: 'Scholar', badgeColor: 'bg-orange-600 text-white' },
           { id: 'academic', label: 'Exams & Grades', icon: BookOpen },
           { id: 'attendance', label: 'My Attendance', icon: Clock },
-          { id: 'ai-assistant', label: 'AI Study Copilot', icon: Bot, badge: 'AI', badgeColor: 'bg-gradient-to-r from-blue-600 to-sky-500 text-white' },
+          { id: 'ai-assistant', label: 'AI Study Copilot', icon: Bot, badge: 'AI', badgeColor: 'bg-gradient-to-r from-blue-600 to-blue-500 text-white' },
           { id: 'notifications', label: 'Hall Tickets & Notices', icon: Bell },
           { id: 'profile', label: 'My Profile', icon: UserCheck }
         ];
@@ -171,9 +171,9 @@ export default function Sidebar({
         { id: 'departments', label: 'Academic Departments', icon: Building2 },
         { id: 'attendance', label: 'Campus Attendance', icon: Clock },
         { id: 'finance', label: 'College Finance', icon: Receipt },
-        { id: 'ai-assistant', label: 'AI Campus Copilot', icon: Bot, badge: 'AI', badgeColor: 'bg-gradient-to-r from-blue-600 to-sky-500 text-white' },
-        { id: 'knowledge-base', label: 'Institutional Docs', icon: BookOpen, badge: 'RAG', badgeColor: 'bg-indigo-600 text-white' },
-        { id: 'agent-activity', label: 'Agent Automations', icon: Activity, badge: 'Agent', badgeColor: 'bg-purple-600 text-white' },
+        { id: 'ai-assistant', label: 'AI Campus Copilot', icon: Bot, badge: 'AI', badgeColor: 'bg-gradient-to-r from-blue-600 to-blue-500 text-white' },
+        { id: 'knowledge-base', label: 'Institutional Docs', icon: BookOpen, badge: 'RAG', badgeColor: 'bg-blue-600 text-white' },
+        { id: 'agent-activity', label: 'Agent Automations', icon: Activity, badge: 'Agent', badgeColor: 'bg-orange-600 text-white' },
         { id: 'reports', label: 'Accreditation Reports', icon: FileText },
         { id: 'notifications', label: 'Campus Circulars', icon: Bell },
         { id: 'settings', label: 'Campus Settings', icon: Settings },
@@ -188,11 +188,11 @@ export default function Sidebar({
 
       if (userRole === ROLES.STAFF && (deptLower.includes('front desk') || desigLower.includes('front desk') || desigLower.includes('receptionist'))) {
         return [
-          { id: 'front-desk', label: 'Front Desk Console', icon: ConciergeBell, badge: 'Desk', badgeColor: 'bg-sky-600 text-white' },
+          { id: 'front-desk', label: 'Front Desk Console', icon: ConciergeBell, badge: 'Desk', badgeColor: 'bg-blue-600 text-white' },
           { id: 'rooms', label: 'Rooms & Suites', icon: BedDouble },
           { id: 'housekeeping', label: 'Turnover Status', icon: Sparkles },
           { id: 'attendance', label: 'Shift Clock', icon: Clock },
-          { id: 'ai-assistant', label: 'Concierge AI', icon: Bot, badge: 'AI', badgeColor: 'bg-gradient-to-r from-blue-600 to-sky-500 text-white' },
+          { id: 'ai-assistant', label: 'Concierge AI', icon: Bot, badge: 'AI', badgeColor: 'bg-gradient-to-r from-blue-600 to-blue-500 text-white' },
           { id: 'notifications', label: 'Arrival Alerts', icon: Bell },
           { id: 'profile', label: 'My Profile', icon: UserCheck }
         ];
@@ -200,7 +200,7 @@ export default function Sidebar({
 
       if (userRole === ROLES.STAFF && (deptLower.includes('housekeeping') || desigLower.includes('housekeeping'))) {
         return [
-          { id: 'housekeeping', label: 'Housekeeping Grid', icon: Sparkles, badge: 'Clean', badgeColor: 'bg-amber-600 text-white' },
+          { id: 'housekeeping', label: 'Housekeeping Grid', icon: Sparkles, badge: 'Clean', badgeColor: 'bg-violet-600 text-white' },
           { id: 'rooms', label: 'Room Matrix', icon: BedDouble },
           { id: 'attendance', label: 'Shift Clock', icon: Clock },
           { id: 'notifications', label: 'Turnover Alerts', icon: Bell },
@@ -220,7 +220,7 @@ export default function Sidebar({
 
       if (userRole === ROLES.END_USER) {
         return [
-          { id: 'user-dashboard', label: 'Guest Folio', icon: BedDouble, badge: 'Guest', badgeColor: 'bg-teal-600 text-white' },
+          { id: 'user-dashboard', label: 'Guest Folio', icon: BedDouble, badge: 'Guest', badgeColor: 'bg-orange-600 text-white' },
           { id: 'notifications', label: 'Property Notices', icon: Bell },
           { id: 'profile', label: 'My Account', icon: Settings }
         ];
@@ -235,9 +235,9 @@ export default function Sidebar({
         { id: 'employees', label: 'Staff & Associates', icon: Briefcase },
         { id: 'departments', label: 'Property Divisions', icon: Building2 },
         { id: 'expenses', label: 'Operating Expenses', icon: Receipt },
-        { id: 'ai-assistant', label: 'Resort AI Copilot', icon: Bot, badge: 'AI', badgeColor: 'bg-gradient-to-r from-blue-600 to-sky-500 text-white' },
-        { id: 'knowledge-base', label: 'SOPs & Safety', icon: BookOpen, badge: 'RAG', badgeColor: 'bg-indigo-600 text-white' },
-        { id: 'agent-activity', label: 'Guest Automations', icon: Activity, badge: 'Agent', badgeColor: 'bg-purple-600 text-white' },
+        { id: 'ai-assistant', label: 'Resort AI Copilot', icon: Bot, badge: 'AI', badgeColor: 'bg-gradient-to-r from-blue-600 to-blue-500 text-white' },
+        { id: 'knowledge-base', label: 'SOPs & Safety', icon: BookOpen, badge: 'RAG', badgeColor: 'bg-blue-600 text-white' },
+        { id: 'agent-activity', label: 'Guest Automations', icon: Activity, badge: 'Agent', badgeColor: 'bg-orange-600 text-white' },
         { id: 'reports', label: 'Occupancy Reports', icon: FileText },
         { id: 'notifications', label: 'Property Alerts', icon: Bell },
         { id: 'settings', label: 'Property Settings', icon: Settings },
@@ -248,12 +248,12 @@ export default function Sidebar({
     // 4. ENTERPRISE / COMPANY PORTAL NAVIGATION
     if (userRole === ROLES.DEPARTMENT_MANAGER) {
       return [
-        { id: 'department-dashboard', label: 'Department Console', icon: Briefcase, badge: 'Lead', badgeColor: 'bg-sky-600 text-white' },
+        { id: 'department-dashboard', label: 'Department Console', icon: Briefcase, badge: 'Lead', badgeColor: 'bg-blue-600 text-white' },
         { id: 'sales', label: 'Department Sales', icon: TrendingUp },
         { id: 'tasks', label: 'Team Tasks', icon: CheckSquare, badge: stats.pendingTasksLive ? String(stats.pendingTasksLive) : null },
         { id: 'analytics', label: 'Department Analytics', icon: BarChart3 },
-        { id: 'ai-assistant', label: 'AI Business Copilot', icon: Bot, badge: 'AI', badgeColor: 'bg-gradient-to-r from-blue-600 to-sky-500 text-white' },
-        { id: 'knowledge-base', label: 'Knowledge Base', icon: BookOpen, badge: 'RAG', badgeColor: 'bg-indigo-600 text-white' },
+        { id: 'ai-assistant', label: 'AI Business Copilot', icon: Bot, badge: 'AI', badgeColor: 'bg-gradient-to-r from-blue-600 to-blue-500 text-white' },
+        { id: 'knowledge-base', label: 'Knowledge Base', icon: BookOpen, badge: 'RAG', badgeColor: 'bg-blue-600 text-white' },
         { id: 'notifications', label: 'Notifications', icon: Bell },
         { id: 'profile', label: 'My Profile', icon: UserCheck }
       ];
@@ -263,7 +263,7 @@ export default function Sidebar({
       return [
         { id: 'staff-dashboard', label: 'Staff Console', icon: Briefcase, badge: 'Shift', badgeColor: 'bg-emerald-600 text-white' },
         { id: 'tasks', label: 'My Work Tasks', icon: CheckSquare, badge: stats.pendingTasksLive ? String(stats.pendingTasksLive) : null },
-        { id: 'knowledge-base', label: 'Org Knowledge Base', icon: BookOpen, badge: 'SOPs', badgeColor: 'bg-indigo-600 text-white' },
+        { id: 'knowledge-base', label: 'Org Knowledge Base', icon: BookOpen, badge: 'SOPs', badgeColor: 'bg-blue-600 text-white' },
         { id: 'attendance', label: 'My Clock & Logs', icon: Clock },
         { id: 'notifications', label: 'Alerts', icon: Bell },
         { id: 'profile', label: 'My Profile', icon: UserCheck }
@@ -272,7 +272,7 @@ export default function Sidebar({
 
     if (userRole === ROLES.END_USER) {
       return [
-        { id: 'user-dashboard', label: 'My Client Portal', icon: UserCheck, badge: 'Client', badgeColor: 'bg-teal-600 text-white' },
+        { id: 'user-dashboard', label: 'My Client Portal', icon: UserCheck, badge: 'Client', badgeColor: 'bg-orange-600 text-white' },
         { id: 'notifications', label: 'Updates & Alerts', icon: Bell },
         { id: 'profile', label: 'Account Profile', icon: Settings }
       ];
@@ -343,13 +343,13 @@ export default function Sidebar({
             className="flex items-center gap-3 cursor-pointer overflow-hidden select-none"
           >
             {/* Logo Mark */}
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 via-blue-500 to-sky-400 flex items-center justify-center shadow-md shadow-blue-500/25 shrink-0">
+            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 via-blue-500 to-blue-400 flex items-center justify-center shadow-md shadow-blue-500/25 shrink-0">
               <Sparkles className="w-5 h-5 text-white" />
             </div>
 
             {!isCollapsed && (
               <div className="leading-tight truncate">
-                <span className="font-extrabold text-lg tracking-tight bg-gradient-to-r from-blue-600 via-blue-500 to-sky-500 bg-clip-text text-transparent">
+                <span className="font-extrabold text-lg tracking-tight bg-gradient-to-r from-blue-600 via-blue-500 to-blue-500 bg-clip-text text-transparent">
                   SMARTORA
                 </span>
                 <span className="block text-[10px] font-semibold text-slate-400 dark:text-slate-500 tracking-wider uppercase">
@@ -373,35 +373,35 @@ export default function Sidebar({
         {!isCollapsed && (
           <div className="px-3 pt-3 pb-1">
             {userRole === ROLES.PLATFORM_OWNER ? (
-              <div className="p-2.5 rounded-xl bg-gradient-to-r from-purple-50 to-indigo-50 dark:from-purple-950/40 dark:to-indigo-950/30 border border-purple-200 dark:border-purple-900/50 flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-lg bg-purple-600 text-white flex items-center justify-center shrink-0 shadow-sm shadow-purple-500/20">
+              <div className="p-2.5 rounded-xl bg-gradient-to-r from-orange-50 to-blue-50 dark:from-orange-950/40 dark:to-blue-950/30 border border-orange-200 dark:border-orange-900/50 flex items-center gap-2.5">
+                <div className="w-8 h-8 rounded-lg bg-orange-600 text-white flex items-center justify-center shrink-0 shadow-sm shadow-orange-500/20">
                   <Crown className="w-4 h-4" />
                 </div>
                 <div className="min-w-0 flex-1">
                   <p className="text-xs font-bold text-slate-900 dark:text-white truncate">
                     Platform Owner HQ
                   </p>
-                  <span className="text-[10px] text-purple-600 dark:text-purple-400 font-semibold truncate block">
+                  <span className="text-[10px] text-orange-600 dark:text-orange-400 font-semibold truncate block">
                     Global Multi-Tenancy Root
                   </span>
                 </div>
               </div>
             ) : userRole === ROLES.END_USER ? (
-              <div className="p-2.5 rounded-xl bg-gradient-to-r from-teal-50 to-emerald-50 dark:from-teal-950/40 dark:to-emerald-950/30 border border-teal-200 dark:border-teal-900/50 flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-lg bg-teal-600 text-white flex items-center justify-center shrink-0 shadow-sm shadow-teal-500/20">
+              <div className="p-2.5 rounded-xl bg-gradient-to-r from-orange-50 to-emerald-50 dark:from-orange-950/40 dark:to-emerald-950/30 border border-orange-200 dark:border-orange-900/50 flex items-center gap-2.5">
+                <div className="w-8 h-8 rounded-lg bg-orange-600 text-white flex items-center justify-center shrink-0 shadow-sm shadow-orange-500/20">
                   <UserCheck className="w-4 h-4" />
                 </div>
                 <div className="min-w-0 flex-1">
                   <p className="text-xs font-bold text-slate-900 dark:text-white truncate">
                     Client Portal
                   </p>
-                  <span className="text-[10px] text-teal-600 dark:text-teal-400 font-semibold truncate block">
+                  <span className="text-[10px] text-orange-600 dark:text-orange-400 font-semibold truncate block">
                     {currentOrganization?.name}
                   </span>
                 </div>
               </div>
             ) : (
-              <div className="p-2.5 rounded-xl bg-gradient-to-r from-blue-50 to-sky-50/50 dark:from-blue-950/40 dark:to-sky-950/20 border border-blue-100 dark:border-blue-900/40 flex items-center gap-2.5">
+              <div className="p-2.5 rounded-xl bg-gradient-to-r from-blue-50 to-blue-50/50 dark:from-blue-950/40 dark:to-blue-950/20 border border-blue-100 dark:border-blue-900/40 flex items-center gap-2.5">
                 <div className="w-8 h-8 rounded-lg bg-blue-600 text-white flex items-center justify-center shrink-0 shadow-sm shadow-blue-500/20">
                   <OrgIcon className="w-4 h-4" />
                 </div>

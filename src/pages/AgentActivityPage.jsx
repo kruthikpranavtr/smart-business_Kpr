@@ -97,8 +97,8 @@ export default function AgentActivityPage({ onNavigate }) {
       <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 sm:p-8 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex flex-wrap items-center gap-2 mb-2">
-            <span className="bg-purple-50 dark:bg-purple-950 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-800 text-[11px] font-mono uppercase tracking-wider px-3 py-1 rounded-full font-bold flex items-center gap-1.5">
-              <Cpu className="w-3.5 h-3.5 text-purple-600" />
+            <span className="bg-orange-50 dark:bg-orange-950 text-orange-700 dark:text-orange-300 border border-orange-200 dark:border-orange-800 text-[11px] font-mono uppercase tracking-wider px-3 py-1 rounded-full font-bold flex items-center gap-1.5">
+              <Cpu className="w-3.5 h-3.5 text-orange-600" />
               Autonomous Agent Orchestrator
             </span>
             <span className="bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 text-[11px] font-mono px-2.5 py-0.5 rounded-full font-semibold flex items-center gap-1">
@@ -106,7 +106,7 @@ export default function AgentActivityPage({ onNavigate }) {
             </span>
           </div>
           <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white flex items-center gap-2.5">
-            <Activity className="w-7 h-7 text-purple-600 dark:text-purple-400" />
+            <Activity className="w-7 h-7 text-orange-600 dark:text-orange-400" />
             Agent Activity & Reasoning Log
           </h1>
           <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
@@ -119,7 +119,7 @@ export default function AgentActivityPage({ onNavigate }) {
             variant="primary"
             icon={Play}
             onClick={() => setIsDispatchModalOpen(true)}
-            className="bg-purple-600 hover:bg-purple-700 shadow-purple-500/20"
+            className="bg-orange-600 hover:bg-orange-700 shadow-orange-500/20"
           >
             Dispatch Agent Task
           </Button>
@@ -128,15 +128,15 @@ export default function AgentActivityPage({ onNavigate }) {
 
       {/* Pending Human Approvals Queue Callout */}
       {pendingApprovals.filter(a => a.status === 'Pending').length > 0 && (
-        <div className="bg-amber-50/80 dark:bg-amber-950/40 border-2 border-amber-300 dark:border-amber-800 rounded-2xl p-5 shadow-sm space-y-3">
+        <div className="bg-violet-50/80 dark:bg-violet-950/40 border-2 border-violet-300 dark:border-violet-800 rounded-2xl p-5 shadow-sm space-y-3">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <AlertCircle className="w-5 h-5 text-amber-600 animate-pulse" />
+              <AlertCircle className="w-5 h-5 text-violet-600 animate-pulse" />
               <h3 className="font-bold text-sm text-slate-900 dark:text-white">
                 Pending Human Approvals Required ({pendingApprovals.filter(a => a.status === 'Pending').length})
               </h3>
             </div>
-            <span className="text-xs text-amber-700 dark:text-amber-300 font-semibold">
+            <span className="text-xs text-violet-700 dark:text-violet-300 font-semibold">
               High-Risk Action Boundary Active
             </span>
           </div>
@@ -148,11 +148,11 @@ export default function AgentActivityPage({ onNavigate }) {
             {pendingApprovals.filter(a => a.status === 'Pending').map((appr) => (
               <div
                 key={appr.id}
-                className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-amber-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-xs"
+                className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-violet-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-xs"
               >
                 <div>
                   <div className="flex items-center gap-2 mb-1">
-                    <span className="font-mono text-xs font-bold text-amber-700 dark:text-amber-400">{appr.id}</span>
+                    <span className="font-mono text-xs font-bold text-violet-700 dark:text-violet-400">{appr.id}</span>
                     <Badge variant="warning">{appr.category}</Badge>
                     <span className="text-xs text-slate-400">• Requested: {appr.requestedAt}</span>
                   </div>
@@ -203,7 +203,7 @@ export default function AgentActivityPage({ onNavigate }) {
               onClick={() => setFilterStatus(st)}
               className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
                 filterStatus === st
-                  ? 'bg-purple-600 text-white shadow-xs'
+                  ? 'bg-orange-600 text-white shadow-xs'
                   : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-700 hover:bg-slate-50'
               }`}
             >
@@ -235,7 +235,7 @@ export default function AgentActivityPage({ onNavigate }) {
             <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
               {filteredRuns.map((run) => (
                 <tr key={run.id} className="hover:bg-slate-50/50 dark:hover:bg-slate-800/50">
-                  <td className="py-3.5 px-4 font-mono font-bold text-xs text-purple-600 dark:text-purple-400">
+                  <td className="py-3.5 px-4 font-mono font-bold text-xs text-orange-600 dark:text-orange-400">
                     {run.id}
                   </td>
                   <td className="py-3.5 px-4 max-w-xs truncate">
@@ -262,7 +262,7 @@ export default function AgentActivityPage({ onNavigate }) {
                   </td>
                   <td className="py-3.5 px-4">
                     <span className={`text-xs font-semibold ${
-                      run.status === 'Completed' ? 'text-emerald-600' : 'text-amber-600'
+                      run.status === 'Completed' ? 'text-emerald-600' : 'text-violet-600'
                     }`}>
                       {run.status}
                     </span>
@@ -273,7 +273,7 @@ export default function AgentActivityPage({ onNavigate }) {
                   <td className="py-3.5 px-4 text-right">
                     <button
                       onClick={() => setSelectedRun(run)}
-                      className="p-1.5 text-slate-400 hover:text-purple-600 hover:bg-purple-50 dark:hover:bg-purple-950 rounded-lg transition-colors"
+                      className="p-1.5 text-slate-400 hover:text-orange-600 hover:bg-orange-50 dark:hover:bg-orange-950 rounded-lg transition-colors"
                       title="Inspect Reasoning Plan & Tools"
                     >
                       <Eye className="w-4 h-4" />
@@ -313,21 +313,21 @@ export default function AgentActivityPage({ onNavigate }) {
               <button
                 type="button"
                 onClick={() => setDispatchGoal('Find low-stock products and create tasks for the inventory team.')}
-                className="text-[11px] bg-slate-100 dark:bg-slate-800 hover:bg-purple-50 hover:text-purple-600 px-2 py-1 rounded text-slate-600 dark:text-slate-300 text-left"
+                className="text-[11px] bg-slate-100 dark:bg-slate-800 hover:bg-orange-50 hover:text-orange-600 px-2 py-1 rounded text-slate-600 dark:text-slate-300 text-left"
               >
                 • Find low-stock and create tasks
               </button>
               <button
                 type="button"
                 onClick={() => setDispatchGoal('Analyze my business and tell me what needs attention.')}
-                className="text-[11px] bg-slate-100 dark:bg-slate-800 hover:bg-purple-50 hover:text-purple-600 px-2 py-1 rounded text-slate-600 dark:text-slate-300 text-left"
+                className="text-[11px] bg-slate-100 dark:bg-slate-800 hover:bg-orange-50 hover:text-orange-600 px-2 py-1 rounded text-slate-600 dark:text-slate-300 text-left"
               >
                 • Holistic business diagnostic
               </button>
               <button
                 type="button"
                 onClick={() => setDispatchGoal('Prepare Purchase Order draft for ₹48,500 server buffer components.')}
-                className="text-[11px] bg-slate-100 dark:bg-slate-800 hover:bg-purple-50 hover:text-purple-600 px-2 py-1 rounded text-slate-600 dark:text-slate-300 text-left"
+                className="text-[11px] bg-slate-100 dark:bg-slate-800 hover:bg-orange-50 hover:text-orange-600 px-2 py-1 rounded text-slate-600 dark:text-slate-300 text-left"
               >
                 • Purchase order draft (Approval required)
               </button>
@@ -346,7 +346,7 @@ export default function AgentActivityPage({ onNavigate }) {
               type="submit"
               variant="primary"
               disabled={isExecuting || !dispatchGoal.trim()}
-              className="bg-purple-600 hover:bg-purple-700"
+              className="bg-orange-600 hover:bg-orange-700"
             >
               {isExecuting ? 'Planning & Executing...' : 'Execute Agent Plan'}
             </Button>
@@ -392,7 +392,7 @@ export default function AgentActivityPage({ onNavigate }) {
               </span>
               <div className="flex flex-wrap gap-1.5">
                 {selectedRun.toolsUsed?.map((tool, idx) => (
-                  <span key={idx} className="text-xs font-mono bg-purple-50 dark:bg-purple-950 text-purple-700 dark:text-purple-300 px-2 py-1 rounded border border-purple-200 dark:border-purple-800">
+                  <span key={idx} className="text-xs font-mono bg-orange-50 dark:bg-orange-950 text-orange-700 dark:text-orange-300 px-2 py-1 rounded border border-orange-200 dark:border-orange-800">
                     {tool}()
                   </span>
                 ))}

@@ -180,7 +180,7 @@ export default function UsersPage() {
             title={u.status === 'Active' ? 'Deactivate User' : 'Activate User'}
             className={`p-1.5 rounded-lg transition-colors ${
               u.status === 'Active'
-                ? 'text-slate-400 hover:text-amber-500 hover:bg-amber-50 dark:hover:bg-amber-950/30'
+                ? 'text-slate-400 hover:text-violet-500 hover:bg-violet-50 dark:hover:bg-violet-950/30'
                 : 'text-emerald-500 hover:text-emerald-600 hover:bg-emerald-50 dark:hover:bg-emerald-950/30'
             }`}
           >

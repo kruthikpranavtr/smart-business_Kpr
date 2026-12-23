@@ -183,9 +183,9 @@ export default function AppointmentsPage() {
         <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm">
           <div className="flex items-center justify-between text-slate-500 dark:text-slate-400 mb-1">
             <span className="text-xs font-semibold">Pending Approval</span>
-            <Clock className="w-4 h-4 text-amber-500" />
+            <Clock className="w-4 h-4 text-violet-500" />
           </div>
-          <p className="text-xl font-extrabold text-amber-600 dark:text-amber-400">
+          <p className="text-xl font-extrabold text-violet-600 dark:text-violet-400">
             {metrics.pendingCount}
           </p>
           <span className="text-[11px] text-slate-500 mt-1 block">
@@ -237,7 +237,7 @@ export default function AppointmentsPage() {
               onClick={() => setStatusFilter('Pending')}
               className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
                 statusFilter === 'Pending'
-                  ? 'bg-white dark:bg-slate-900 text-amber-600 dark:text-amber-400 shadow-sm'
+                  ? 'bg-white dark:bg-slate-900 text-violet-600 dark:text-violet-400 shadow-sm'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900'
               }`}
             >

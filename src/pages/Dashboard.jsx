@@ -326,8 +326,8 @@ export default function Dashboard({ onNavigate }) {
       {
         label: `Revenue (${curr})`,
         data: [420000, 490000, 560000, 680000, 750000, 845000],
-        borderColor: '#2563eb',
-        backgroundColor: 'rgba(37, 99, 235, 0.12)',
+        borderColor: '#2581eb',
+        backgroundColor: 'rgba(37, 129, 235, 0.12)',
         fill: true,
         tension: 0.4,
         borderWidth: 2.5
@@ -350,7 +350,7 @@ export default function Dashboard({ onNavigate }) {
     datasets: [
       {
         data: [38, 24, 18, 12, 8],
-        backgroundColor: ['#2563eb', '#0ea5e9', '#10b981', '#f59e0b', '#8b5cf6'],
+        backgroundColor: ['#2581eb', '#e9660e', '#b95410', '#610bf5', '#f69a5c'],
         borderWidth: 0
       }
     ]
@@ -363,7 +363,7 @@ export default function Dashboard({ onNavigate }) {
       {
         label: 'Orders Count',
         data: [18, 22, 27, 25, 34, 48, 42],
-        backgroundColor: '#2563eb',
+        backgroundColor: '#2581eb',
         borderRadius: 8
       }
     ]
@@ -379,7 +379,7 @@ export default function Dashboard({ onNavigate }) {
           invoices.filter(i => i.status === 'Pending').length || 4,
           invoices.filter(i => i.status === 'Overdue').length || 2
         ],
-        backgroundColor: ['#10b981', '#f59e0b', '#f43f5e'],
+        backgroundColor: ['#b95410', '#610bf5', '#f43f5e'],
         borderWidth: 0
       }
     ]
@@ -392,7 +392,7 @@ export default function Dashboard({ onNavigate }) {
     <div className="space-y-6">
       
       {/* Welcome Banner */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 p-6 rounded-3xl bg-gradient-to-r from-blue-600 via-blue-700 to-sky-600 text-white shadow-xl shadow-blue-500/20">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 p-6 rounded-3xl bg-gradient-to-r from-blue-600 via-blue-700 to-blue-600 text-white shadow-xl shadow-blue-500/20">
         <div>
           <div className="flex items-center gap-2 mb-1">
             <span className="text-xs font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-white/20 text-white backdrop-blur-xs tracking-wider">

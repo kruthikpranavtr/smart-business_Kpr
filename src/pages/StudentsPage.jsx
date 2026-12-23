@@ -260,7 +260,7 @@ export default function StudentsPage() {
       key: 'id',
       label: 'Customer ID',
       sortable: true,
-      render: (c) => <span className="font-mono text-xs font-semibold text-cyan-600 dark:text-cyan-400">{c.id}</span>
+      render: (c) => <span className="font-mono text-xs font-semibold text-orange-600 dark:text-orange-400">{c.id}</span>
     },
     {
       key: 'name',
@@ -330,7 +330,7 @@ export default function StudentsPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-2.5">
-            {isInstitution ? <GraduationCap className="w-6 h-6 text-blue-600" /> : <Users className="w-6 h-6 text-cyan-600" />}
+            {isInstitution ? <GraduationCap className="w-6 h-6 text-blue-600" /> : <Users className="w-6 h-6 text-orange-600" />}
             {isInstitution ? 'Student Management' : 'Customer & Client CRM'}
           </h1>
           <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
@@ -357,7 +357,7 @@ export default function StudentsPage() {
               onClick={() => toggleViewMode('business')}
               className={`px-3 py-1.5 rounded-lg transition-all ${
                 !isInstitution
-                  ? 'bg-white dark:bg-slate-900 text-cyan-600 dark:text-cyan-400 shadow-xs'
+                  ? 'bg-white dark:bg-slate-900 text-orange-600 dark:text-orange-400 shadow-xs'
                   : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
               }`}
             >

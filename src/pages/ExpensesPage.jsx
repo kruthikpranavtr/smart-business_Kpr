@@ -156,13 +156,13 @@ export default function ExpensesPage() {
       {
         data: Object.values(categoryTotals),
         backgroundColor: [
-          '#6366f1', // Salary - Indigo
-          '#3b82f6', // Rent - Blue
-          '#f59e0b', // Electricity - Amber
-          '#ec4899', // Marketing - Pink
-          '#06b6d4', // Transport - Cyan
-          '#10b981', // Maintenance - Emerald
-          '#8b5cf6'  // Other - Purple
+          '#63a5f1', // Salary - Indigo
+          '#3b92f6', // Rent - Blue
+          '#610bf5', // Electricity - Amber
+          '#ec8a48', // Marketing - Pink
+          '#d45806', // Transport - Cyan
+          '#b95410', // Maintenance - Emerald
+          '#f69a5c'  // Other - Purple
         ],
         borderWidth: 0
       }
@@ -520,7 +520,7 @@ export default function ExpensesPage() {
         >
           <div className="space-y-4 text-xs">
             {/* Top Voucher Banner */}
-            <div className="p-4 rounded-2xl bg-gradient-to-r from-rose-500/10 via-amber-500/10 to-blue-500/10 border border-rose-200 dark:border-rose-900/40 flex items-center justify-between">
+            <div className="p-4 rounded-2xl bg-gradient-to-r from-rose-500/10 via-violet-500/10 to-blue-500/10 border border-rose-200 dark:border-rose-900/40 flex items-center justify-between">
               <div>
                 <span className="text-[10px] font-extrabold uppercase tracking-wider text-rose-600 dark:text-rose-400">
                   Disbursed Amount

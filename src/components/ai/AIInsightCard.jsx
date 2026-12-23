@@ -39,7 +39,7 @@ export default function AIInsightCard({ onOpenAnalysis }) {
       {
         id: 2,
         icon: stats.lowStockCount > 0 ? AlertTriangle : CheckCircle,
-        color: stats.lowStockCount > 0 ? 'text-amber-400 bg-amber-500/10' : 'text-emerald-400 bg-emerald-500/10',
+        color: stats.lowStockCount > 0 ? 'text-violet-400 bg-violet-500/10' : 'text-emerald-400 bg-emerald-500/10',
         title: 'Inventory Buffer Health',
         text: stats.lowStockCount > 0
           ? `Alert: ${stats.lowStockCount} products are below configured minimum safety thresholds.`
@@ -50,7 +50,7 @@ export default function AIInsightCard({ onOpenAnalysis }) {
       {
         id: 3,
         icon: stats.pendingInvoicesTotal > 0 ? AlertTriangle : CheckCircle,
-        color: stats.pendingInvoicesTotal > 0 ? 'text-rose-400 bg-rose-500/10' : 'text-sky-400 bg-sky-500/10',
+        color: stats.pendingInvoicesTotal > 0 ? 'text-rose-400 bg-rose-500/10' : 'text-blue-400 bg-blue-500/10',
         title: 'Accounts Receivable',
         text: stats.pendingInvoicesTotal > 0
           ? `${curr}${stats.pendingInvoicesTotal.toLocaleString('en-IN')} pending in unpaid invoices requiring accounts follow-up.`
@@ -61,7 +61,7 @@ export default function AIInsightCard({ onOpenAnalysis }) {
       {
         id: 4,
         icon: Zap,
-        color: 'text-cyan-400 bg-cyan-500/10',
+        color: 'text-orange-400 bg-orange-500/10',
         title: 'Automation & Workflow Velocity',
         text: `${stats.activeRulesCount || 7} automated rules online • ${stats.pendingTasksLive || 0} active deliverables on schedule.`,
         actionLabel: 'Run Agent Diagnostic',
@@ -81,14 +81,14 @@ export default function AIInsightCard({ onOpenAnalysis }) {
   return (
     <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-blue-900 via-blue-950 to-slate-950 text-white p-6 shadow-xl border border-blue-500/30">
       {/* Ambient background glow */}
-      <div className="absolute top-0 right-0 -mr-16 -mt-16 w-64 h-64 rounded-full bg-cyan-500/10 blur-3xl pointer-events-none" />
+      <div className="absolute top-0 right-0 -mr-16 -mt-16 w-64 h-64 rounded-full bg-orange-500/10 blur-3xl pointer-events-none" />
       <div className="absolute bottom-0 left-1/3 -mb-16 w-64 h-64 rounded-full bg-blue-500/20 blur-3xl pointer-events-none" />
 
       <div className="relative z-10">
         {/* Card Header */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
           <div className="flex items-center gap-2.5">
-            <div className="p-2 rounded-xl bg-gradient-to-tr from-blue-500 to-cyan-400 text-white shadow-md shadow-blue-500/30">
+            <div className="p-2 rounded-xl bg-gradient-to-tr from-blue-500 to-orange-400 text-white shadow-md shadow-blue-500/30">
               <Sparkles className="w-5 h-5 animate-pulse" />
             </div>
             <div>
@@ -96,7 +96,7 @@ export default function AIInsightCard({ onOpenAnalysis }) {
                 <h3 className="font-bold text-lg tracking-tight text-white uppercase">
                   AI INSIGHTS & ANOMALIES
                 </h3>
-                <span className="text-[10px] font-mono tracking-wider font-bold bg-blue-500/30 text-cyan-300 px-2.5 py-0.5 rounded-full border border-blue-500/40">
+                <span className="text-[10px] font-mono tracking-wider font-bold bg-blue-500/30 text-orange-300 px-2.5 py-0.5 rounded-full border border-blue-500/40">
                   {currentOrganization?.name || 'SMARTORA WORKSPACE'}
                 </span>
               </div>
@@ -110,7 +110,7 @@ export default function AIInsightCard({ onOpenAnalysis }) {
             variant="gradient"
             size="sm"
             onClick={() => onOpenAnalysis && onOpenAnalysis()}
-            className="font-semibold shrink-0 shadow-lg shadow-blue-500/30 hover:scale-[1.02] bg-gradient-to-r from-blue-500 to-cyan-400 text-slate-950 font-bold"
+            className="font-semibold shrink-0 shadow-lg shadow-blue-500/30 hover:scale-[1.02] bg-gradient-to-r from-blue-500 to-orange-400 text-slate-950 font-bold"
           >
             <span>Ask AI Assistant</span>
             <ArrowRight className="w-3.5 h-3.5 ml-1" />
@@ -131,7 +131,7 @@ export default function AIInsightCard({ onOpenAnalysis }) {
                     <Icon className="w-4 h-4" />
                   </div>
                   <div>
-                    <span className="text-[11px] font-bold text-cyan-300 uppercase tracking-wider block">
+                    <span className="text-[11px] font-bold text-orange-300 uppercase tracking-wider block">
                       {item.title}
                     </span>
                     <p className="text-xs text-slate-200 leading-relaxed font-normal mt-0.5">
@@ -143,7 +143,7 @@ export default function AIInsightCard({ onOpenAnalysis }) {
                 <div className="mt-3 pt-2 border-t border-white/5 flex justify-end">
                   <button
                     onClick={() => handleActionClick(item.query)}
-                    className="text-[11px] font-bold text-cyan-300 hover:text-white flex items-center gap-1 group-hover:underline"
+                    className="text-[11px] font-bold text-orange-300 hover:text-white flex items-center gap-1 group-hover:underline"
                   >
                     <span>{item.actionLabel}</span>
                     <ArrowRight className="w-3 h-3" />

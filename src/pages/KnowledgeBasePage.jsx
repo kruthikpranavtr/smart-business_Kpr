@@ -127,8 +127,8 @@ export default function KnowledgeBasePage({ onNavigate }) {
       <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 sm:p-8 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex flex-wrap items-center gap-2 mb-2">
-            <span className="bg-teal-50 dark:bg-teal-950 text-teal-700 dark:text-teal-300 border border-teal-200 dark:border-teal-800 text-[11px] font-mono uppercase tracking-wider px-3 py-1 rounded-full font-bold flex items-center gap-1.5">
-              <Sparkles className="w-3.5 h-3.5 text-teal-600" />
+            <span className="bg-orange-50 dark:bg-orange-950 text-orange-700 dark:text-orange-300 border border-orange-200 dark:border-orange-800 text-[11px] font-mono uppercase tracking-wider px-3 py-1 rounded-full font-bold flex items-center gap-1.5">
+              <Sparkles className="w-3.5 h-3.5 text-orange-600" />
               SMARTORA RAG Architecture
             </span>
             <span className="bg-blue-50 dark:bg-blue-950 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800 text-[11px] font-mono px-2.5 py-0.5 rounded-full font-semibold flex items-center gap-1">
@@ -156,7 +156,7 @@ export default function KnowledgeBasePage({ onNavigate }) {
       </div>
 
       {/* RAG Interactive Test Sandbox Banner */}
-      <div className="bg-gradient-to-r from-blue-50 via-sky-50 to-indigo-50 dark:from-blue-950/40 dark:via-sky-950/30 dark:to-indigo-950/40 border border-blue-200 dark:border-blue-900/50 rounded-2xl p-5 shadow-xs">
+      <div className="bg-gradient-to-r from-blue-50 via-blue-50 to-blue-50 dark:from-blue-950/40 dark:via-blue-950/30 dark:to-blue-950/40 border border-blue-200 dark:border-blue-900/50 rounded-2xl p-5 shadow-xs">
         <div className="flex items-center justify-between mb-2">
           <span className="text-xs font-bold uppercase tracking-wider text-blue-700 dark:text-blue-300 flex items-center gap-1.5">
             <Sparkles className="w-4 h-4 text-blue-600" />

@@ -488,7 +488,7 @@ http://localhost:3000/#/login
                 {tab.label}
                 {tab.badge && (
                   <span className={`text-[10px] px-1.5 py-0.5 rounded-full font-mono font-bold ${
-                    active ? 'bg-amber-100 text-amber-800' : 'bg-amber-500/30 text-amber-200 border border-amber-400/40'
+                    active ? 'bg-violet-100 text-violet-800' : 'bg-violet-500/30 text-violet-200 border border-violet-400/40'
                   }`}>
                     {tab.badge}
                   </span>
@@ -872,7 +872,7 @@ http://localhost:3000/#/login
                         <Button
                           variant="outline"
                           size="sm"
-                          className="text-xs px-2.5 py-1 text-amber-600 border-amber-300 dark:border-amber-800 hover:bg-amber-50 dark:hover:bg-amber-950/40"
+                          className="text-xs px-2.5 py-1 text-violet-600 border-violet-300 dark:border-violet-800 hover:bg-violet-50 dark:hover:bg-violet-950/40"
                           onClick={() => handleResetAdminPasswordAction(comp)}
                           title="Generate temporary password for Admin"
                         >
@@ -1068,14 +1068,14 @@ http://localhost:3000/#/login
                 </div>
                 <div className="text-[10px] text-slate-500 mt-0.5">All applications</div>
               </div>
-              <div className="p-3.5 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900/50">
-                <div className="text-amber-700 dark:text-amber-400 text-[11px] font-medium flex items-center gap-1">
+              <div className="p-3.5 rounded-xl bg-violet-50 dark:bg-violet-950/30 border border-violet-200 dark:border-violet-900/50">
+                <div className="text-violet-700 dark:text-violet-400 text-[11px] font-medium flex items-center gap-1">
                   <Clock4 className="w-3 h-3" /> Pending Review
                 </div>
-                <div className="text-xl font-bold text-amber-900 dark:text-amber-200 mt-1">
+                <div className="text-xl font-bold text-violet-900 dark:text-violet-200 mt-1">
                   {verificationStats?.pendingCount || 0}
                 </div>
-                <div className="text-[10px] text-amber-600 dark:text-amber-400 mt-0.5">Awaiting triage</div>
+                <div className="text-[10px] text-violet-600 dark:text-violet-400 mt-0.5">Awaiting triage</div>
               </div>
               <div className="p-3.5 rounded-xl bg-blue-50 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-900/50">
                 <div className="text-blue-700 dark:text-blue-400 text-[11px] font-medium flex items-center gap-1">
@@ -1095,14 +1095,14 @@ http://localhost:3000/#/login
                 </div>
                 <div className="text-[10px] text-emerald-600 dark:text-emerald-400 mt-0.5">Active & licensed</div>
               </div>
-              <div className="p-3.5 rounded-xl bg-orange-50 dark:bg-orange-950/30 border border-orange-200 dark:border-orange-900/50">
-                <div className="text-orange-700 dark:text-orange-400 text-[11px] font-medium flex items-center gap-1">
+              <div className="p-3.5 rounded-xl bg-violet-50 dark:bg-violet-950/30 border border-violet-200 dark:border-violet-900/50">
+                <div className="text-violet-700 dark:text-violet-400 text-[11px] font-medium flex items-center gap-1">
                   <HelpCircle className="w-3 h-3" /> Needs Info
                 </div>
-                <div className="text-xl font-bold text-orange-900 dark:text-orange-200 mt-1">
+                <div className="text-xl font-bold text-violet-900 dark:text-violet-200 mt-1">
                   {verificationStats?.needsInfoCount || 0}
                 </div>
-                <div className="text-[10px] text-orange-600 dark:text-orange-400 mt-0.5">Applicant action</div>
+                <div className="text-[10px] text-violet-600 dark:text-violet-400 mt-0.5">Applicant action</div>
               </div>
               <div className="p-3.5 rounded-xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-900/50">
                 <div className="text-rose-700 dark:text-rose-400 text-[11px] font-medium flex items-center gap-1">
@@ -1218,8 +1218,8 @@ http://localhost:3000/#/login
                               </span>
                             )}
                             {check?.result === 'PARTIAL_MATCH' && (
-                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300 border border-amber-200 dark:border-amber-800">
-                                <AlertCircle className="w-3 h-3 text-amber-500" /> Partial Match
+                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-violet-50 text-violet-700 dark:bg-violet-950/40 dark:text-violet-300 border border-violet-200 dark:border-violet-800">
+                                <AlertCircle className="w-3 h-3 text-violet-500" /> Partial Match
                               </span>
                             )}
                             {(!check || check.result === 'UNAVAILABLE' || check.result === 'NOT_CHECKED') && (
@@ -1236,7 +1236,7 @@ http://localhost:3000/#/login
                           </td>
                           <td className="py-3">
                             {req.verification_status === 'PENDING' && (
-                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800 dark:bg-amber-950/50 dark:text-amber-300 border border-amber-300 dark:border-amber-800">
+                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-violet-100 text-violet-800 dark:bg-violet-950/50 dark:text-violet-300 border border-violet-300 dark:border-violet-800">
                                 <Clock4 className="w-3 h-3" /> PENDING
                               </span>
                             )}
@@ -1251,7 +1251,7 @@ http://localhost:3000/#/login
                               </span>
                             )}
                             {req.verification_status === 'NEEDS_MORE_INFORMATION' && (
-                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-orange-100 text-orange-800 dark:bg-orange-950/50 dark:text-orange-300 border border-orange-300 dark:border-orange-800">
+                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-violet-100 text-violet-800 dark:bg-violet-950/50 dark:text-violet-300 border border-violet-300 dark:border-violet-800">
                                 <HelpCircle className="w-3 h-3" /> NEEDS MORE INFO
                               </span>
                             )}
@@ -1400,9 +1400,9 @@ http://localhost:3000/#/login
                         {summary.company_admin_count}
                       </span>
                     </div>
-                    <div className="p-3 bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-900 rounded-xl text-center">
-                      <span className="text-[10px] text-sky-600 dark:text-sky-400 block font-semibold">Dept Managers</span>
-                      <span className="text-xl font-bold text-sky-900 dark:text-white">
+                    <div className="p-3 bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-900 rounded-xl text-center">
+                      <span className="text-[10px] text-blue-600 dark:text-blue-400 block font-semibold">Dept Managers</span>
+                      <span className="text-xl font-bold text-blue-900 dark:text-white">
                         {summary.department_manager_count}
                       </span>
                     </div>
@@ -1412,15 +1412,15 @@ http://localhost:3000/#/login
                         {summary.staff_count}
                       </span>
                     </div>
-                    <div className="p-3 bg-purple-50 dark:bg-purple-950/40 border border-purple-200 dark:border-purple-900 rounded-xl text-center">
-                      <span className="text-[10px] text-purple-600 dark:text-purple-400 block font-semibold">End Users</span>
-                      <span className="text-xl font-bold text-purple-900 dark:text-white">
+                    <div className="p-3 bg-orange-50 dark:bg-orange-950/40 border border-orange-200 dark:border-orange-900 rounded-xl text-center">
+                      <span className="text-[10px] text-orange-600 dark:text-orange-400 block font-semibold">End Users</span>
+                      <span className="text-xl font-bold text-orange-900 dark:text-white">
                         {summary.end_user_count}
                       </span>
                     </div>
-                    <div className="p-3 bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-900 rounded-xl text-center">
-                      <span className="text-[10px] text-indigo-600 dark:text-indigo-400 block font-semibold">Total Accounts</span>
-                      <span className="text-xl font-bold text-indigo-900 dark:text-white">
+                    <div className="p-3 bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-900 rounded-xl text-center">
+                      <span className="text-[10px] text-blue-600 dark:text-blue-400 block font-semibold">Total Accounts</span>
+                      <span className="text-xl font-bold text-blue-900 dark:text-white">
                         {summary.total_user_count}
                       </span>
                     </div>
@@ -1624,7 +1624,7 @@ http://localhost:3000/#/login
                       <Button
                         variant="outline"
                         size="sm"
-                        className="text-amber-600 border-amber-300 dark:border-amber-800 hover:bg-amber-50"
+                        className="text-violet-600 border-violet-300 dark:border-violet-800 hover:bg-violet-50"
                         onClick={() => handleResetAdminPasswordAction(selectedCompanyDetails)}
                       >
                         <KeyRound className="w-3.5 h-3.5 mr-1.5" /> Reset Admin Password
@@ -1812,7 +1812,7 @@ http://localhost:3000/#/login
         >
           <div className="space-y-4">
             <div className="text-center py-2">
-              <div className="w-12 h-12 rounded-full bg-amber-100 dark:bg-amber-950 text-amber-600 dark:text-amber-400 flex items-center justify-center mx-auto mb-2">
+              <div className="w-12 h-12 rounded-full bg-violet-100 dark:bg-violet-950 text-violet-600 dark:text-violet-400 flex items-center justify-center mx-auto mb-2">
                 <KeyRound className="w-6 h-6" />
               </div>
               <h3 className="text-base font-bold text-slate-900 dark:text-white">
@@ -1839,7 +1839,7 @@ http://localhost:3000/#/login
               <div className="flex justify-between items-center pt-2 border-t border-slate-200 dark:border-slate-700">
                 <span className="text-slate-500">Temporary Password:</span>
                 <div className="flex items-center gap-2">
-                  <span className="font-mono font-bold bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-200 px-2.5 py-1 rounded">
+                  <span className="font-mono font-bold bg-violet-100 dark:bg-violet-950 text-violet-800 dark:text-violet-200 px-2.5 py-1 rounded">
                     {resetAdminModalResult.tempPassword}
                   </span>
                   <button
@@ -2083,7 +2083,7 @@ http://localhost:3000/#/login
               <div className="flex justify-between items-center">
                 <span className="text-xs text-slate-500">Temporary Password:</span>
                 <div className="flex items-center gap-2">
-                  <span className="text-xs font-mono font-bold bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-200 px-2 py-0.5 rounded">
+                  <span className="text-xs font-mono font-bold bg-violet-100 dark:bg-violet-950 text-violet-800 dark:text-violet-200 px-2 py-0.5 rounded">
                     {createdCompanyResult.tempPassword}
                   </span>
                   <button
@@ -2096,8 +2096,8 @@ http://localhost:3000/#/login
               </div>
             </div>
 
-            <div className="bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900 rounded-xl p-3 text-[11px] text-amber-800 dark:text-amber-200 flex items-center gap-2">
-              <AlertTriangle className="w-4 h-4 shrink-0 text-amber-600" />
+            <div className="bg-violet-50 dark:bg-violet-950/40 border border-violet-200 dark:border-violet-900 rounded-xl p-3 text-[11px] text-violet-800 dark:text-violet-200 flex items-center gap-2">
+              <AlertTriangle className="w-4 h-4 shrink-0 text-violet-600" />
               <span>
                 For security, this temporary password must be changed by the Company Admin on first login.
               </span>
@@ -2437,39 +2437,39 @@ http://localhost:3000/#/login
                 </div>
 
                 {/* AI OCR Extraction Assistant Panel */}
-                <div className="p-4 bg-gradient-to-br from-indigo-50/50 to-blue-50/50 dark:from-indigo-950/20 dark:to-blue-950/20 rounded-xl border border-indigo-200/60 dark:border-indigo-900/40 space-y-3">
+                <div className="p-4 bg-gradient-to-br from-blue-50/50 to-blue-50/50 dark:from-blue-950/20 dark:to-blue-950/20 rounded-xl border border-blue-200/60 dark:border-blue-900/40 space-y-3">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                      <Sparkles className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
-                      <h4 className="text-xs font-bold text-indigo-950 dark:text-indigo-200 uppercase tracking-wider">
+                      <Sparkles className="w-4 h-4 text-blue-600 dark:text-blue-400" />
+                      <h4 className="text-xs font-bold text-blue-950 dark:text-blue-200 uppercase tracking-wider">
                         AI Document Extraction Assistant
                       </h4>
                     </div>
-                    <span className="text-[10px] font-mono font-bold bg-indigo-100 dark:bg-indigo-900 text-indigo-700 dark:text-indigo-300 px-2 py-0.5 rounded-full">
+                    <span className="text-[10px] font-mono font-bold bg-blue-100 dark:bg-blue-900 text-blue-700 dark:text-blue-300 px-2 py-0.5 rounded-full">
                       Confidence: {selectedVerificationReq.aiAnalysis?.confidence || '94%'}
                     </span>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
-                    <div className="p-2.5 bg-white/80 dark:bg-slate-900/80 rounded-lg border border-indigo-100 dark:border-indigo-900/50">
+                    <div className="p-2.5 bg-white/80 dark:bg-slate-900/80 rounded-lg border border-blue-100 dark:border-blue-900/50">
                       <span className="text-[10px] text-slate-400 block font-semibold">OCR EXTRACTED LEGAL NAME</span>
                       <span className="font-bold text-slate-800 dark:text-slate-200">
                         {selectedVerificationReq.aiAnalysis?.extractedData?.organizationName || selectedVerificationReq.name}
                       </span>
                     </div>
-                    <div className="p-2.5 bg-white/80 dark:bg-slate-900/80 rounded-lg border border-indigo-100 dark:border-indigo-900/50">
+                    <div className="p-2.5 bg-white/80 dark:bg-slate-900/80 rounded-lg border border-blue-100 dark:border-blue-900/50">
                       <span className="text-[10px] text-slate-400 block font-semibold">OCR EXTRACTED REGISTRATION #</span>
                       <span className="font-mono font-bold text-slate-800 dark:text-slate-200">
                         {selectedVerificationReq.aiAnalysis?.extractedData?.registrationNumber || selectedVerificationReq.registrationNumber}
                       </span>
                     </div>
-                    <div className="p-2.5 bg-white/80 dark:bg-slate-900/80 rounded-lg border border-indigo-100 dark:border-indigo-900/50">
+                    <div className="p-2.5 bg-white/80 dark:bg-slate-900/80 rounded-lg border border-blue-100 dark:border-blue-900/50">
                       <span className="text-[10px] text-slate-400 block font-semibold">OCR EXTRACTED ISSUE / INCORPORATION DATE</span>
                       <span className="font-medium text-slate-800 dark:text-slate-200">
                         {selectedVerificationReq.aiAnalysis?.extractedData?.issueDate || '14-Apr-2018'}
                       </span>
                     </div>
-                    <div className="p-2.5 bg-white/80 dark:bg-slate-900/80 rounded-lg border border-indigo-100 dark:border-indigo-900/50">
+                    <div className="p-2.5 bg-white/80 dark:bg-slate-900/80 rounded-lg border border-blue-100 dark:border-blue-900/50">
                       <span className="text-[10px] text-slate-400 block font-semibold">OCR ISSUING AUTHORITY SEAL</span>
                       <span className="font-medium text-slate-800 dark:text-slate-200">
                         {selectedVerificationReq.aiAnalysis?.extractedData?.issuingAuthority || 'Registrar of Companies / State Dept'}
@@ -2478,8 +2478,8 @@ http://localhost:3000/#/login
                   </div>
 
                   {/* MANDATORY STATUTORY AI DISCLAIMER */}
-                  <div className="p-3 bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900 rounded-lg text-[11px] text-amber-800 dark:text-amber-200 flex items-start gap-2">
-                    <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+                  <div className="p-3 bg-violet-50 dark:bg-violet-950/40 border border-violet-200 dark:border-violet-900 rounded-lg text-[11px] text-violet-800 dark:text-violet-200 flex items-start gap-2">
+                    <AlertTriangle className="w-4 h-4 text-violet-600 shrink-0 mt-0.5" />
                     <div>
                       <strong>Statutory Non-Authoritative Notice:</strong> AI OCR extraction is an assistive convenience tool and does <em>NOT</em> constitute official certification, legal validation, or statutory proof of authenticity. Final compliance determinations must be validated against official government registries.
                     </div>
@@ -2538,7 +2538,7 @@ http://localhost:3000/#/login
                       size="sm"
                       icon={HelpCircle}
                       onClick={() => handleOpenPrompt('more_info')}
-                      className="text-orange-600 border-orange-300 hover:bg-orange-50 dark:border-orange-800"
+                      className="text-violet-600 border-violet-300 hover:bg-violet-50 dark:border-violet-800"
                     >
                       Request More Info
                     </Button>
@@ -2619,7 +2619,7 @@ http://localhost:3000/#/login
               </div>
               <div className="flex justify-between items-center">
                 <span className="text-slate-400">Temporary Password:</span>
-                <div className="flex items-center gap-1.5 font-bold text-amber-700 dark:text-amber-300 bg-amber-100 dark:bg-amber-950 px-2 py-0.5 rounded">
+                <div className="flex items-center gap-1.5 font-bold text-violet-700 dark:text-violet-300 bg-violet-100 dark:bg-violet-950 px-2 py-0.5 rounded">
                   <span>{approvedCredsModal.tempPassword}</span>
                   <button onClick={() => handleCopyText(approvedCredsModal.tempPassword, 'Temporary Password')} className="text-slate-400 hover:text-slate-600">
                     <Copy className="w-3.5 h-3.5" />
@@ -2628,7 +2628,7 @@ http://localhost:3000/#/login
               </div>
             </div>
 
-            <div className="text-[11px] text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/30 p-2.5 rounded-lg border border-amber-200 dark:border-amber-900 flex items-center gap-2">
+            <div className="text-[11px] text-violet-700 dark:text-violet-300 bg-violet-50 dark:bg-violet-950/30 p-2.5 rounded-lg border border-violet-200 dark:border-violet-900 flex items-center gap-2">
               <AlertTriangle className="w-4 h-4 shrink-0" />
               <span>Admin will be prompted to change their temporary password upon first login.</span>
             </div>

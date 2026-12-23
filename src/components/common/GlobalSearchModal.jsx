@@ -240,7 +240,7 @@ export default function GlobalSearchModal({ isOpen, onClose, onNavigate }) {
               {results.students.length > 0 && (
                 <div>
                   <div className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2 flex items-center gap-1.5">
-                    <BookOpen className="w-3.5 h-3.5 text-sky-500" /> Students ({results.students.length})
+                    <BookOpen className="w-3.5 h-3.5 text-blue-500" /> Students ({results.students.length})
                   </div>
                   <div className="space-y-1">
                     {results.students.map(s => (
@@ -334,7 +334,7 @@ export default function GlobalSearchModal({ isOpen, onClose, onNavigate }) {
               {results.subjects && results.subjects.length > 0 && (
                 <div>
                   <div className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2 flex items-center gap-1.5">
-                    <BookOpen className="w-3.5 h-3.5 text-cyan-500" /> Subjects & Modules ({results.subjects.length})
+                    <BookOpen className="w-3.5 h-3.5 text-orange-500" /> Subjects & Modules ({results.subjects.length})
                   </div>
                   <div className="space-y-1">
                     {results.subjects.map(s => (
@@ -363,7 +363,7 @@ export default function GlobalSearchModal({ isOpen, onClose, onNavigate }) {
               {results.exams && results.exams.length > 0 && (
                 <div>
                   <div className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2 flex items-center gap-1.5">
-                    <Calendar className="w-3.5 h-3.5 text-amber-500" /> Examinations ({results.exams.length})
+                    <Calendar className="w-3.5 h-3.5 text-violet-500" /> Examinations ({results.exams.length})
                   </div>
                   <div className="space-y-1">
                     {results.exams.map(e => (
@@ -392,7 +392,7 @@ export default function GlobalSearchModal({ isOpen, onClose, onNavigate }) {
               {results.notices && results.notices.length > 0 && (
                 <div>
                   <div className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2 flex items-center gap-1.5">
-                    <Bell className="w-3.5 h-3.5 text-purple-500" /> Academic Notices ({results.notices.length})
+                    <Bell className="w-3.5 h-3.5 text-orange-500" /> Academic Notices ({results.notices.length})
                   </div>
                   <div className="space-y-1">
                     {results.notices.map(n => (
@@ -421,7 +421,7 @@ export default function GlobalSearchModal({ isOpen, onClose, onNavigate }) {
               {results.products.length > 0 && (
                 <div>
                   <div className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2 flex items-center gap-1.5">
-                    <Package className="w-3.5 h-3.5 text-amber-500" /> Inventory ({results.products.length})
+                    <Package className="w-3.5 h-3.5 text-violet-500" /> Inventory ({results.products.length})
                   </div>
                   <div className="space-y-1">
                     {results.products.map(p => (
@@ -473,7 +473,7 @@ export default function GlobalSearchModal({ isOpen, onClose, onNavigate }) {
                         <span className={`text-xs px-2 py-0.5 rounded-full font-medium ${
                           inv.status === 'Paid' ? 'bg-emerald-100 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400' :
                           inv.status === 'Overdue' ? 'bg-rose-100 dark:bg-rose-950 text-rose-600 dark:text-rose-400' :
-                          'bg-amber-100 dark:bg-amber-950 text-amber-600 dark:text-amber-400'
+                          'bg-violet-100 dark:bg-violet-950 text-violet-600 dark:text-violet-400'
                         }`}>
                           {inv.status}
                         </span>
@@ -487,7 +487,7 @@ export default function GlobalSearchModal({ isOpen, onClose, onNavigate }) {
               {results.suppliers.length > 0 && (
                 <div>
                   <div className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2 flex items-center gap-1.5">
-                    <Truck className="w-3.5 h-3.5 text-indigo-500" /> Suppliers ({results.suppliers.length})
+                    <Truck className="w-3.5 h-3.5 text-blue-500" /> Suppliers ({results.suppliers.length})
                   </div>
                   <div className="space-y-1">
                     {results.suppliers.map(s => (
@@ -518,7 +518,7 @@ export default function GlobalSearchModal({ isOpen, onClose, onNavigate }) {
               {results.projects.length > 0 && (
                 <div>
                   <div className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2 flex items-center gap-1.5">
-                    <FolderKanban className="w-3.5 h-3.5 text-cyan-500" /> Projects ({results.projects.length})
+                    <FolderKanban className="w-3.5 h-3.5 text-orange-500" /> Projects ({results.projects.length})
                   </div>
                   <div className="space-y-1">
                     {results.projects.map(pr => (
@@ -549,7 +549,7 @@ export default function GlobalSearchModal({ isOpen, onClose, onNavigate }) {
               {results.reports.length > 0 && (
                 <div>
                   <div className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2 flex items-center gap-1.5">
-                    <FileText className="w-3.5 h-3.5 text-sky-500" /> Reports ({results.reports.length})
+                    <FileText className="w-3.5 h-3.5 text-blue-500" /> Reports ({results.reports.length})
                   </div>
                   <div className="space-y-1">
                     {results.reports.map(r => (

@@ -82,7 +82,7 @@ export default function HotelHousekeepingPage({ onNavigate }) {
   return (
     <div className="space-y-6">
       {/* Banner */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 p-6 rounded-3xl bg-gradient-to-r from-sky-700 via-blue-800 to-indigo-800 text-white shadow-xl shadow-sky-500/10">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 p-6 rounded-3xl bg-gradient-to-r from-blue-700 via-blue-800 to-blue-800 text-white shadow-xl shadow-blue-500/10">
         <div>
           <div className="flex items-center gap-2 mb-1">
             <span className="text-xs font-bold uppercase tracking-wider px-3 py-0.5 rounded-full bg-white/20 text-white backdrop-blur-xs">
@@ -175,7 +175,7 @@ export default function HotelHousekeepingPage({ onNavigate }) {
             onClick={() => setActiveFilter('IN_PROGRESS')}
             className={`px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all ${
               activeFilter === 'IN_PROGRESS'
-                ? 'bg-amber-600 text-white shadow-md shadow-amber-500/20'
+                ? 'bg-violet-600 text-white shadow-md shadow-violet-500/20'
                 : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'
             }`}
           >
