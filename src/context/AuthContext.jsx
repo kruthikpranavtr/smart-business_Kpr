@@ -55,6 +55,8 @@ export function AuthProvider({ children }) {
     const user = authService.loginDemo(roleType);
     setCurrentUser(user);
     setIsAuthenticated(true);
+    // Load the pages again once the server has accepted the login
+    authService.demoReady?.then(res => { if (res.success) setCurrentUser(current => current && { ...current }); });
     return user;
   };
 

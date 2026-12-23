@@ -1,5 +1,6 @@
 import mongoose from 'mongoose';
 import { diskStore } from '../config/db.js';
+import { seedCollection } from '../utils/seedMongo.js';
 
 const organizationSchema = new mongoose.Schema({
   id: { type: String, required: true, unique: true, index: true },
@@ -113,6 +114,8 @@ const INITIAL_ORGANIZATIONS = [
 ];
 
 export const OrganizationModel = {
+  seed: () => seedCollection(MongooseOrg, 'id', diskStore.readCollection('organizations', INITIAL_ORGANIZATIONS)),
+
   getAll: async () => {
     try {
       if (mongoose.connection.readyState === 1) {
@@ -153,7 +156,7 @@ export const OrganizationModel = {
 
     try {
       if (mongoose.connection.readyState === 1) {
-        await MongooseOrg.findOneAndUpdate({ id: current.id }, { $set: sanitized }, { new: true, upsert: true });
+        await MongooseOrg.updateOne({ id: current.id }, { $set: sanitized }, { upsert: true });
       }
     } catch (e) {
       console.error('[Org Model] MongoDB update error:', e.message);

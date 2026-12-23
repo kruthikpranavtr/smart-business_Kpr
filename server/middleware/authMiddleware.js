@@ -1,4 +1,5 @@
 import { UserModel } from '../models/User.js';
+import { isTokenOf, readTokenUserId } from '../utils/token.js';
 
 export async function authenticate(req, res, next) {
   try {
@@ -10,26 +11,11 @@ export async function authenticate(req, res, next) {
       });
     }
 
-    // Token format: Bearer smartora_<userId>_<timestamp> or Bearer <userId> or <userId>
-    let userId = null;
-    let tokenStr = authHeader.startsWith('Bearer ') ? authHeader.slice(7).trim() : authHeader.trim();
-    if (tokenStr.startsWith('smartora_')) {
-      const remainder = tokenStr.slice(9);
-      const lastUnderscore = remainder.lastIndexOf('_');
-      userId = lastUnderscore > 0 ? remainder.slice(0, lastUnderscore) : remainder;
-    } else if (tokenStr.includes(':')) {
-      userId = tokenStr.split(':')[0];
-    } else {
-      userId = tokenStr;
-    }
-
-    if (!userId) {
-      return res.status(401).json({ success: false, message: 'Invalid authentication credential format.' });
-    }
-
-    const user = await UserModel.findByUserId(userId);
-    if (!user) {
-      return res.status(401).json({ success: false, message: 'Authenticated user account does not exist or was removed.' });
+    const token = authHeader.startsWith('Bearer ') ? authHeader.slice(7).trim() : authHeader.trim();
+    const userId = readTokenUserId(token);
+    const user = userId ? await UserModel.findByUserId(userId) : null;
+    if (!user || !isTokenOf(token, user)) {
+      return res.status(401).json({ success: false, message: 'Your session is not valid any more. Please log in again.' });
     }
 
     // Account Status Guard

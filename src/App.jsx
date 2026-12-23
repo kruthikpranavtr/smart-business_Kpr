@@ -115,6 +115,11 @@ export default function App() {
     return <Register onNavigate={navigateTo} />;
   }
 
+  // Every other page belongs to an account
+  if (!isAuthenticated || !currentUser) {
+    return <Login onNavigate={navigateTo} />;
+  }
+
   // Render Authenticated Dashboard Pages inside Reusable App Shell
   const renderCurrentPage = () => {
     switch (currentPage) {

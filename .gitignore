@@ -75,3 +75,6 @@ scratch/
 *.sw?
 .DS_Store
 Thumbs.db
+
+# Session key of the server
+server/data/.session_secret

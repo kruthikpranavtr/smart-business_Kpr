@@ -1,5 +1,8 @@
 import mongoose from 'mongoose';
 import { diskStore } from '../config/db.js';
+import { seedCollection } from '../utils/seedMongo.js';
+
+const exactly = (text) => new RegExp(`^${text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`, 'i');
 import { matchesTenant } from '../utils/tenantUtils.js';
 
 const employeeSchema = new mongoose.Schema({
@@ -31,6 +34,8 @@ const employeeSchema = new mongoose.Schema({
 const MongooseEmployee = mongoose.models.Employee || mongoose.model('Employee', employeeSchema);
 
 export const EmployeeModel = {
+  seed: () => seedCollection(MongooseEmployee, 'employeeId', diskStore.readCollection('employees', [])),
+
   getAll: async (orgId = null) => {
     try {
       if (mongoose.connection.readyState === 1) {
@@ -60,9 +65,9 @@ export const EmployeeModel = {
       if (mongoose.connection.readyState === 1) {
         const query = {
           $or: [
-            { employeeId: { $regex: new RegExp(`^${norm}$`, 'i') } },
-            { userId: { $regex: new RegExp(`^${norm}$`, 'i') } },
-            { id: { $regex: new RegExp(`^${norm}$`, 'i') } }
+            { employeeId: { $regex: exactly(norm) } },
+            { userId: { $regex: exactly(norm) } },
+            { id: { $regex: exactly(norm) } }
           ]
         };
         const emp = await MongooseEmployee.findOne(query).lean();
@@ -107,10 +112,10 @@ export const EmployeeModel = {
 
     try {
       if (mongoose.connection.readyState === 1) {
-        await MongooseEmployee.findOneAndUpdate(
+        await MongooseEmployee.updateOne(
           { employeeId: record.employeeId },
           record,
-          { upsert: true, new: true }
+          { upsert: true }
         );
       }
     } catch (e) {
@@ -148,7 +153,7 @@ export const EmployeeModel = {
 
     try {
       if (mongoose.connection.readyState === 1) {
-        await MongooseEmployee.findOneAndUpdate(
+        await MongooseEmployee.updateOne(
           { employeeId: allEmps[idx].employeeId },
           { $set: sanitized }
         );
@@ -178,7 +183,7 @@ export const EmployeeModel = {
 
     try {
       if (mongoose.connection.readyState === 1) {
-        await MongooseEmployee.findOneAndDelete({ employeeId: { $regex: new RegExp(`^${norm}$`, 'i') } });
+        await MongooseEmployee.deleteOne({ employeeId: { $regex: exactly(norm) } });
       }
     } catch (e) {
       console.error('[Employee Model] MongoDB delete error:', e.message);

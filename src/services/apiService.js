@@ -159,7 +159,9 @@ export const apiService = {
         },
         body: JSON.stringify({ currentPassword, newPassword })
       });
-      return await response.json();
+      const data = await response.json();
+      if (data.token) apiService.setToken(data.token);
+      return data;
     } catch (err) {
       return { success: false, message: 'Error changing password.' };
     }
@@ -360,6 +362,7 @@ export const apiService = {
 
   // --- FINANCE TRANSACTIONS & P&L ---
   getTransactions: async (params = {}) => {
+    if (!apiService.getToken()) return { success: false, transactions: [] };
     try {
       const qs = new URLSearchParams(params).toString();
       const res = await fetch(`${API_BASE}/finance/transactions?${qs}`, {

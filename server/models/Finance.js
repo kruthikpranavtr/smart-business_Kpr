@@ -1,5 +1,6 @@
 import mongoose from 'mongoose';
 import { diskStore } from '../config/db.js';
+import { seedCollection } from '../utils/seedMongo.js';
 import { matchesTenant } from '../utils/tenantUtils.js';
 
 const financialTransactionSchema = new mongoose.Schema({
@@ -202,6 +203,8 @@ const INITIAL_TRANSACTIONS = [
 ];
 
 export const FinanceModel = {
+  seed: () => seedCollection(MongooseFinance, 'transactionId', diskStore.readCollection('financial_transactions', INITIAL_TRANSACTIONS)),
+
   /**
    * Get all transactions strictly matching tenant organization
    */
@@ -317,7 +320,7 @@ export const FinanceModel = {
               notes: notes ? notes : undefined
             }
           },
-          { new: true }
+          { returnDocument: 'after' }
         ).lean();
         if (updated) return updated;
       }

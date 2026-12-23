@@ -17,7 +17,7 @@ router.get('/', authenticate, async (req, res) => {
 });
 
 // Update Company Details
-router.put('/:id', authenticate, async (req, res) => {
+router.put('/:id', authenticate, requireRole(['PLATFORM_OWNER', 'COMPANY_ADMIN']), async (req, res) => {
   const targetId = req.params.id;
 
   // Strict Tenant Guard
@@ -27,7 +27,12 @@ router.put('/:id', authenticate, async (req, res) => {
     }
   }
 
-  const updated = await OrganizationModel.updateCompany(targetId, req.body);
+  const changes = { ...req.body };
+  if (req.user.role !== 'PLATFORM_OWNER') {
+    // A company cannot approve itself
+    for (const field of ['verification_status', 'status', 'plan', 'subscription']) delete changes[field];
+  }
+  const updated = await OrganizationModel.updateCompany(targetId, changes);
   if (!updated) {
     return res.status(404).json({ success: false, message: 'Company record not found.' });
   }

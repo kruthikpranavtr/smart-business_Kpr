@@ -5,6 +5,12 @@ import { authenticate } from '../middleware/authMiddleware.js';
 
 const router = express.Router();
 
+// Clients, students and ordinary staff do not see the company's money
+const canSeeFinance = (user) => ['PLATFORM_OWNER', 'COMPANY_ADMIN', 'DEPARTMENT_MANAGER', 'HOD'].includes(user.role) ||
+  user.permissions?.some(p => p.startsWith('finance.'));
+router.use(authenticate, (req, res, next) => canSeeFinance(req.user) ? next()
+  : res.status(403).json({ success: false, message: 'Permission denied. Your role has no access to finance.' }));
+
 /**
  * Standard category presets by organization type
  */
@@ -136,7 +142,10 @@ router.post('/transactions', authenticate, async (req, res) => {
       attachmentUrl
     } = req.body;
 
-    if (!transactionType || !amount || !category || !description) {
+    if (!['INCOME', 'EXPENSE'].includes(String(transactionType).toUpperCase()) || !(Number(amount) > 0) || !Number.isFinite(Number(amount))) {
+      return res.status(400).json({ success: false, message: 'Choose income or expense and enter an amount above 0.' });
+    }
+    if (!category || !description) {
       return res.status(400).json({
         success: false,
         message: 'Transaction type, amount, category, and description are required.'

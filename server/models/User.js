@@ -1,5 +1,8 @@
 import mongoose from 'mongoose';
 import { diskStore } from '../config/db.js';
+import { seedCollection } from '../utils/seedMongo.js';
+
+const exactly = (text) => new RegExp(`^${text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`, 'i');
 import { matchesTenant } from '../utils/tenantUtils.js';
 
 const userSchema = new mongoose.Schema({
@@ -213,6 +216,8 @@ const INITIAL_USERS = [
 ];
 
 export const UserModel = {
+  seed: () => seedCollection(MongooseUser, 'userId', diskStore.readCollection('users', INITIAL_USERS)),
+
   // Strips passwords, hashes, and secrets from user objects
   toSafeUser: (user) => {
     if (!user) return null;
@@ -245,9 +250,9 @@ export const UserModel = {
       if (mongoose.connection.readyState === 1) {
         const user = await MongooseUser.findOne({
           $or: [
-            { userId: { $regex: new RegExp(`^${normalizedId}$`, 'i') } },
-            { id: { $regex: new RegExp(`^${normalizedId}$`, 'i') } },
-            { email: { $regex: new RegExp(`^${normalizedId}$`, 'i') } }
+            { userId: { $regex: exactly(normalizedId) } },
+            { id: { $regex: exactly(normalizedId) } },
+            { email: { $regex: exactly(normalizedId) } }
           ]
         }).select('+passwordHash +salt').lean();
         if (user) return user;
@@ -272,6 +277,11 @@ export const UserModel = {
       (normalizedId === 'stf-001' && (u.userId === 'usr-staff-001' || u.role === 'STAFF')) ||
       (normalizedId === 'usr-001' && (u.userId === 'usr-client-001' || u.role === 'END_USER'))
     ) || null;
+  },
+
+  emailInUse: async (email, exceptUserId = null) => {
+    const wanted = String(email || '').trim().toLowerCase();
+    return (await UserModel.getAll()).some(u => String(u.email || '').toLowerCase() === wanted && u.userId !== exceptUserId);
   },
 
   updateProfile: async (userId, allowedUpdates) => {
@@ -309,10 +319,10 @@ export const UserModel = {
     // Sync with MongoDB if connected
     try {
       if (mongoose.connection.readyState === 1) {
-        await MongooseUser.findOneAndUpdate(
+        await MongooseUser.updateOne(
           { userId: current.userId },
           { $set: sanitized },
-          { new: true, upsert: true }
+          { upsert: true }
         );
       }
     } catch (e) {
@@ -341,7 +351,7 @@ export const UserModel = {
 
     try {
       if (mongoose.connection.readyState === 1) {
-        await MongooseUser.findOneAndUpdate(
+        await MongooseUser.updateOne(
           { userId: users[index].userId },
           { $set: { passwordHash: newHash, salt: newSalt, mustChangePassword: false } }
         );
@@ -365,7 +375,7 @@ export const UserModel = {
 
     try {
       if (mongoose.connection.readyState === 1) {
-        await MongooseUser.findOneAndUpdate({ userId: userData.userId }, userData, { upsert: true, new: true });
+        await MongooseUser.updateOne({ userId: userData.userId }, userData, { upsert: true });
       }
     } catch (e) {
       console.error('[User Model] MongoDB saveUser error:', e.message);
@@ -395,7 +405,7 @@ export const UserModel = {
 
     try {
       if (mongoose.connection.readyState === 1) {
-        await MongooseUser.findOneAndDelete({ userId: { $regex: new RegExp(`^${normalizedId}$`, 'i') } });
+        await MongooseUser.deleteOne({ userId: { $regex: exactly(normalizedId) } });
       }
     } catch (e) {
       console.error('[User Model] MongoDB deleteUser error:', e.message);
@@ -427,7 +437,7 @@ export const UserModel = {
 
     try {
       if (mongoose.connection.readyState === 1) {
-        await MongooseUser.findOneAndUpdate(
+        await MongooseUser.updateOne(
           { userId: users[index].userId },
           { $set: { status } }
         );

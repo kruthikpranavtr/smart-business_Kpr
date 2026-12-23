@@ -9,7 +9,11 @@ import { authenticate } from '../middleware/authMiddleware.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-const UPLOADS_DIR = path.join(__dirname, '..', '..', 'uploads', 'profiles');
+const UPLOADS_DIR = path.join(process.env.SMARTORA_UPLOADS_DIR || path.join(__dirname, '..', '..', 'uploads'), 'profiles');
+
+// The type decides the file name. SVG and HTML files could run scripts when someone opens them.
+const PHOTO_TYPES = { 'image/png': '.png', 'image/jpeg': '.jpg', 'image/webp': '.webp', 'image/gif': '.gif' };
+const badPhoto = () => Object.assign(new Error('Only PNG, JPG, WebP and GIF pictures are allowed.'), { status: 400 });
 
 if (!fs.existsSync(UPLOADS_DIR)) {
   fs.mkdirSync(UPLOADS_DIR, { recursive: true });
@@ -21,7 +25,7 @@ const storage = multer.diskStorage({
     cb(null, UPLOADS_DIR);
   },
   filename: (req, file, cb) => {
-    const ext = path.extname(file.originalname).toLowerCase() || '.jpg';
+    const ext = PHOTO_TYPES[file.mimetype];
     const cleanUserId = (req.user?.userId || 'user').replace(/[^a-zA-Z0-9_-]/g, '');
     const uniqueKey = `photo-${cleanUserId}-${Date.now()}${ext}`;
     cb(null, uniqueKey);
@@ -32,10 +36,10 @@ const upload = multer({
   storage,
   limits: { fileSize: 10 * 1024 * 1024 }, // 10MB limit
   fileFilter: (req, file, cb) => {
-    if (file.mimetype.startsWith('image/')) {
+    if (PHOTO_TYPES[file.mimetype]) {
       cb(null, true);
     } else {
-      cb(new Error('Only image files (PNG, JPG, JPEG, WebP, GIF) are allowed.'));
+      cb(badPhoto());
     }
   }
 });
@@ -68,6 +72,10 @@ router.put('/', authenticate, async (req, res) => {
 
     if (updates.name && !updates.name.trim()) {
       return res.status(400).json({ success: false, message: 'Name cannot be blank.' });
+    }
+
+    if (updates.email && updates.email.toLowerCase() !== String(req.user.email).toLowerCase() && await UserModel.emailInUse(updates.email, req.user.userId)) {
+      return res.status(400).json({ success: false, message: 'Another account already uses this email address.' });
     }
 
     const updatedUser = await UserModel.updateProfile(req.user.userId, updates);
@@ -109,10 +117,11 @@ router.post('/photo', authenticate, upload.single('photo'), async (req, res) => 
         const matches = req.body.photoData.match(/^data:([A-Za-z-+\/]+);base64,(.+)$/);
         if (matches && matches.length === 3) {
           const mimeType = matches[1];
-          const ext = mimeType.split('/')[1] || 'jpg';
+          const ext = PHOTO_TYPES[mimeType];
+          if (!ext) return res.status(400).json({ success: false, message: badPhoto().message });
           const buffer = Buffer.from(matches[2], 'base64');
           const cleanUserId = (req.user?.userId || 'user').replace(/[^a-zA-Z0-9_-]/g, '');
-          const storageKey = `photo-${cleanUserId}-${Date.now()}.${ext}`;
+          const storageKey = `photo-${cleanUserId}-${Date.now()}${ext}`;
           const filePath = path.join(UPLOADS_DIR, storageKey);
           fs.writeFileSync(filePath, buffer);
 

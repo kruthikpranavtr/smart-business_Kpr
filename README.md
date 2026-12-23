@@ -13,10 +13,21 @@ React 18, Vite, Tailwind CSS, Chart.js, Express, MongoDB (Mongoose)
 ## Run locally
 ```bash
 npm install
-node server/index.js   # API on port 5000, needs MongoDB (MONGODB_URI)
+node server/index.js   # API on port 5000; uses MongoDB if MONGODB_URI is reachable, otherwise JSON files
 npm run dev            # web app, in a second terminal
 ```
 
 General questions are answered with Gemini and live Google Search when `VITE_GEMINI_API_KEY` is set. Business figures always come from the records in the app.
 
 > Note: `VITE_GEMINI_API_KEY` is visible to anyone using the built site. Keep real keys on a server.
+
+## Server settings
+
+| Variable | Meaning |
+|---|---|
+| `MONGODB_URI` | Database address. On the first start the sample data is copied into an empty database. |
+| `SESSION_SECRET` | Long random text that signs the logins. Set it when you put the server online. |
+| `OWNER_PASSWORD` | Sets the password of the platform owner `kruthikpranavtr` at start. |
+| `NODE_ENV=production` | Switches off the sample password `admin` of the demo accounts (`DEMO_LOGIN=on` keeps it). |
+
+Run the server tests with `npm test`. Add `TEST_MONGODB_URI=mongodb://...` to test a MongoDB database too.

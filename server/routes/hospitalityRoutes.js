@@ -18,6 +18,7 @@ router.get('/rooms', authenticate, async (req, res) => {
  * PUT /api/hospitality/rooms/:roomId/status
  */
 router.put('/rooms/:roomId/status', authenticate, async (req, res) => {
+  if (req.user.role === 'END_USER') return res.status(403).json({ success: false, message: 'Only staff can change the room status.' });
   try {
     const { status } = req.body;
     const orgId = req.user.role === 'PLATFORM_OWNER' ? null : req.user.organization_id;

@@ -76,14 +76,14 @@ router.post('/students', authenticate, async (req, res) => {
     }
 
     // Role check: Only College Admin or HOD can create student accounts
-    if (req.user.role !== 'COLLEGE_ADMIN' && req.user.role !== 'HOD' && req.user.role !== 'PLATFORM_OWNER') {
+    if (!['COMPANY_ADMIN', 'COLLEGE_ADMIN', 'HOD', 'PLATFORM_OWNER'].includes(req.user.role)) {
       return res.status(403).json({ success: false, message: 'Forbidden. Only College Admin or HOD can enroll students.' });
     }
 
     const existingStudents = await AcademicModel.getStudents(orgId);
     const studentId = req.body.studentId && req.body.studentId.includes('-')
       ? req.body.studentId.trim().toUpperCase()
-      : generateStudentId(name, department || 'CS', 2026, existingStudents);
+      : generateStudentId(name, department || 'CS', new Date().getFullYear(), existingStudents);
 
     const tempPassword = req.body.tempPassword || `Campus#${Math.floor(1000 + Math.random() * 9000)}`;
     const salt = generateSalt();
@@ -98,8 +98,8 @@ router.post('/students', authenticate, async (req, res) => {
       semester: semester || 'Semester 5',
       section: section || 'A',
       phone: phone || '+91 98450 00000',
-      attendance: 90,
-      gpa: '8.5',
+      attendance: 0, // nothing recorded yet
+      gpa: '–',
       status: 'Regular',
       pendingFees: '₹0',
       organizationId: orgId

@@ -2,6 +2,7 @@ import express from 'express';
 import { UserModel } from '../models/User.js';
 import { AuditModel } from '../models/AuditLog.js';
 import { authenticate } from '../middleware/authMiddleware.js';
+import { createToken } from '../utils/token.js';
 import { verifyPassword, hashPassword, generateSalt } from '../utils/crypto.js';
 
 const router = express.Router();
@@ -28,7 +29,7 @@ router.post('/login', async (req, res) => {
     if (!user) {
       return res.status(401).json({
         success: false,
-        message: `No account found matching User ID "${identifier}".`
+        message: 'Invalid User ID or password.'
       });
     }
 
@@ -45,12 +46,12 @@ router.post('/login', async (req, res) => {
     if (!isMatch) {
       return res.status(401).json({
         success: false,
-        message: 'Invalid password. Authentication failed.'
+        message: 'Invalid User ID or password.'
       });
     }
 
     // 4. Generate persistent session token
-    const token = `smartora_${user.userId}_${Date.now()}`;
+    const token = createToken(user);
 
     // 5. Log audit event
     await AuditModel.log({
@@ -144,7 +145,9 @@ router.post('/change-password', authenticate, async (req, res) => {
       status: 'Success'
     });
 
-    return res.json({ success: true, message: 'Password changed successfully and securely hashed.' });
+    // The old token ends with the old password: give this session a new one
+    const token = createToken({ ...req.rawUser, passwordHash: newHash });
+    return res.json({ success: true, message: 'Password changed.', token });
   } catch (err) {
     console.error('[Change Password Error]:', err);
     return res.status(500).json({ success: false, message: 'Failed to update password.' });

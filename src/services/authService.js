@@ -277,7 +277,8 @@ export const authService = {
       }
       return saved;
     }
-    return DEMO_USERS.owner;
+    // Nobody is logged in. This used to be the platform owner, even after logging out.
+    return null;
   },
 
   setCurrentUser: (user) => {
@@ -426,7 +427,9 @@ export const authService = {
       storageService.setItem(keys.ACTIVE_ORG_ID, user.organization_id);
     }
     // Also set token if demo login
-    apiService.setToken(`smartora_${user.userId || user.id}_${Date.now()}`);
+    // The server gives out the token. Without a server the demo works on the data in this browser.
+    apiService.clearToken();
+    authService.demoReady = apiService.login(user.userId || user.id, 'admin');
     return user;
   },
 

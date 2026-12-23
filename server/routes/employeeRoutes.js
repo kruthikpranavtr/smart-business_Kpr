@@ -8,6 +8,7 @@ import { hashPassword, generateSalt } from '../utils/crypto.js';
 import { canCreateRole } from '../config/portalCategories.js';
 
 const router = express.Router();
+const MANAGERS = ['PLATFORM_OWNER', 'COMPANY_ADMIN', 'DEPARTMENT_MANAGER', 'HOD'];
 
 /**
  * GET /api/employees
@@ -22,7 +23,13 @@ router.get('/', authenticate, async (req, res) => {
       return res.status(403).json({ success: false, message: 'No organization attached to session.' });
     }
 
-    const employees = await EmployeeModel.getAll(targetOrgId);
+    if (['END_USER', 'STUDENT'].includes(req.user.role)) {
+      return res.status(403).json({ success: false, message: 'Only staff can see the employee list.' });
+    }
+
+    const everyone = await EmployeeModel.getAll(targetOrgId);
+    // Salaries are for administrators and managers
+    const employees = MANAGERS.includes(req.user.role) ? everyone : everyone.map(({ salary, ...rest }) => rest);
     return res.json({ success: true, employees, count: employees.length });
   } catch (err) {
     console.error('[Employee Routes] GET / error:', err);
@@ -76,6 +83,10 @@ router.post('/', authenticate, async (req, res) => {
         success: false,
         message: `Employee ID "${employeeId}" already exists in this organization.`
       });
+    }
+
+    if (await UserModel.emailInUse(email)) {
+      return res.status(400).json({ success: false, message: 'Another account already uses this email address.' });
     }
 
     // Temporary password & salted SHA-256 hash
@@ -154,6 +165,13 @@ router.put('/:employeeId', authenticate, async (req, res) => {
   try {
     const { employeeId } = req.params;
     const targetOrgId = req.user.role === 'PLATFORM_OWNER' ? null : req.user.organization_id;
+
+    if (!MANAGERS.includes(req.user.role)) {
+      return res.status(403).json({ success: false, message: 'Permission denied. Only managers can edit employees.' });
+    }
+    if (req.body.role && !canCreateRole(req.user.role, req.body.role, req.user.organizationType)) {
+      return res.status(403).json({ success: false, message: `Permission denied. You cannot give the role "${req.body.role}".` });
+    }
 
     const updated = await EmployeeModel.update(employeeId, req.body, targetOrgId);
     if (!updated) {
