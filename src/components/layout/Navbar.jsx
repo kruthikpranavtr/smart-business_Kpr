@@ -146,10 +146,10 @@ export default function Navbar({
   };
 
   return (
-    <header className="sticky top-0 z-30 h-16 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 px-4 lg:px-6 flex items-center justify-between gap-4">
+    <header className="sticky top-0 z-30 h-16 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 px-2 sm:px-4 lg:px-6 flex items-center justify-between gap-1 sm:gap-4">
       
       {/* Left Area: Mobile Menu + Org Switcher + Global Search Bar */}
-      <div className="flex items-center gap-3 flex-1 max-w-2xl">
+      <div className="flex items-center gap-1 sm:gap-3 flex-1 min-w-0 max-w-2xl">
         {/* Mobile menu trigger */}
         <button
           onClick={onOpenMobile}
@@ -163,7 +163,7 @@ export default function Navbar({
         <div className="relative" ref={orgRef}>
           <button
             onClick={() => setIsOrgDropdownOpen(!isOrgDropdownOpen)}
-            className="flex items-center gap-2 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-800/60 hover:bg-blue-50/60 dark:hover:bg-slate-800 text-left transition-all"
+            className="flex items-center gap-2 px-1.5 sm:px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-800/60 hover:bg-blue-50/60 dark:hover:bg-slate-800 text-left transition-all"
             title="Switch Active Business Workspace"
           >
             <div className="w-6 h-6 rounded-lg bg-blue-600 text-white flex items-center justify-center shrink-0">
@@ -177,12 +177,12 @@ export default function Navbar({
                 {currentOrganization?.type || 'Technology Services'}
               </span>
             </div>
-            <ChevronDown className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+            <ChevronDown className="hidden sm:block w-3.5 h-3.5 text-slate-400 shrink-0" />
           </button>
 
           {/* Org Dropdown Menu */}
           {isOrgDropdownOpen && (
-            <div className="absolute left-0 mt-2 w-72 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-xl overflow-hidden animate-in fade-in zoom-in-95 duration-150 z-50">
+            <div className="fixed inset-x-2 top-16 mt-1 sm:absolute sm:inset-x-auto sm:left-0 sm:top-full sm:mt-2 sm:w-72 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-xl overflow-hidden animate-in fade-in zoom-in-95 duration-150 z-50">
               <div className="p-3 border-b border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/40">
                 <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
                   Switch Active Business Workspace
@@ -253,36 +253,37 @@ export default function Navbar({
         {/* Global Search Trigger */}
         <button
           onClick={onOpenSearch}
-          className="w-full flex items-center justify-between px-3.5 py-2 rounded-xl bg-slate-100/80 dark:bg-slate-800/60 hover:bg-slate-200/70 dark:hover:bg-slate-800 text-slate-500 dark:text-slate-400 text-xs sm:text-sm border border-transparent hover:border-slate-300 dark:hover:border-slate-700 transition-all group"
+          aria-label="Search"
+          className="min-w-0 sm:w-full flex items-center justify-between p-2.5 sm:px-3.5 sm:py-2 rounded-xl bg-slate-100/80 dark:bg-slate-800/60 hover:bg-slate-200/70 dark:hover:bg-slate-800 text-slate-500 dark:text-slate-400 text-xs sm:text-sm border border-transparent hover:border-slate-300 dark:hover:border-slate-700 transition-all group"
         >
-          <div className="flex items-center gap-2">
-            <Search className="w-4 h-4 text-slate-400 group-hover:text-blue-500 transition-colors" />
-            <span className="truncate">Search products, invoices, customers...</span>
+          <div className="flex items-center gap-2 min-w-0">
+            <Search className="w-4 h-4 shrink-0 text-slate-400 group-hover:text-blue-500 transition-colors" />
+            <span className="hidden sm:inline truncate">Search products, invoices, customers...</span>
           </div>
-          <kbd className="hidden sm:inline-flex items-center gap-1 font-mono text-[10px] bg-white dark:bg-slate-700 px-2 py-0.5 rounded border border-slate-200 dark:border-slate-600 text-slate-500 dark:text-slate-300 shadow-2xs">
+          <kbd className="hidden xl:inline-flex whitespace-nowrap items-center gap-1 font-mono text-[10px] bg-white dark:bg-slate-700 px-2 py-0.5 rounded border border-slate-200 dark:border-slate-600 text-slate-500 dark:text-slate-300 shadow-2xs">
             Ctrl K
           </kbd>
         </button>
       </div>
 
       {/* Right Area: Role Badge + Quick Role Switcher + Tour + Theme + Alerts + Profile */}
-      <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
+      <div className="flex items-center gap-0.5 sm:gap-2.5 shrink-0">
         
         {/* Quick Role Switcher for Hackathon Evaluation */}
         <div className="relative" ref={roleRef}>
           <button
             onClick={() => setIsRoleDropdownOpen(!isRoleDropdownOpen)}
-            className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border text-xs font-bold transition-all shadow-xs ${roleMeta.badgeClass}`}
+            className={`flex items-center gap-1.5 px-2 sm:px-2.5 py-1.5 rounded-xl border text-xs font-bold transition-all shadow-xs ${roleMeta.badgeClass}`}
             title="Switch Role to test 5-Tier RBAC & Tenant Data Isolation"
           >
             <CurrentRoleIcon className="w-3.5 h-3.5" />
-            <span className="hidden sm:inline">{roleMeta.label}</span>
-            <ChevronDown className="w-3 h-3 opacity-70" />
+            <span className="hidden xl:inline">{roleMeta.label}</span>
+            <ChevronDown className="hidden sm:block w-3 h-3 opacity-70" />
           </button>
 
           {/* Quick Role Dropdown */}
           {isRoleDropdownOpen && (
-            <div className="absolute right-0 mt-2 w-80 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-xl overflow-hidden animate-in fade-in zoom-in-95 duration-150 z-50">
+            <div className="fixed inset-x-2 top-16 mt-1 sm:absolute sm:inset-x-auto sm:right-0 sm:top-full sm:mt-2 sm:w-80 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-xl overflow-hidden animate-in fade-in zoom-in-95 duration-150 z-50">
               <div className="p-3 border-b border-slate-100 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/50">
                 <div className="flex items-center justify-between">
                   <span className="text-[10px] font-extrabold uppercase tracking-wider text-blue-600 dark:text-blue-400 flex items-center gap-1">
@@ -463,7 +464,7 @@ export default function Navbar({
 
           {/* Notifications Flyout Panel */}
           {isNotifOpen && (
-            <div className="absolute right-0 mt-2 w-80 sm:w-96 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-xl overflow-hidden animate-in fade-in zoom-in-95 duration-150 z-50">
+            <div className="fixed inset-x-2 top-16 mt-1 sm:absolute sm:inset-x-auto sm:right-0 sm:top-full sm:mt-2 sm:w-96 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-xl overflow-hidden animate-in fade-in zoom-in-95 duration-150 z-50">
               <div className="p-3.5 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <h4 className="font-semibold text-sm text-slate-900 dark:text-white">Smart Alerts</h4>

@@ -24,6 +24,13 @@ import { aiService } from '../../services/aiService';
 import { useData } from '../../context/DataContext';
 import { useToast } from '../../context/ToastContext';
 
+// Shows **bold** and _italic_ from the assistant as text styles, never as HTML
+const withBold = (text) =>
+  String(text || '')
+    .replace(/^#{1,6}\s+/gm, '')
+    .split(/(\*\*[^*]+\*\*)/g)
+    .map((part, i) => (/^\*\*[^*]+\*\*$/.test(part) ? <strong key={i}>{part.slice(2, -2)}</strong> : part.replace(/(^|\s)_([^_\n]+)_(?=\s|$|[.,])/g, '$1$2')));
+
 export default function AIChatBox({ onNavigate }) {
   const { currentOrganization, approveAgentAction, rejectAgentAction } = useData();
   const { addToast } = useToast();
@@ -90,6 +97,9 @@ export default function AIChatBox({ onNavigate }) {
         requiresApproval: response.requiresApproval,
         approvalItem: response.approvalItem,
         actions: response.actions,
+        live: response.live,
+        links: response.links,
+        searchHtml: response.searchHtml,
         timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
       };
 
@@ -147,7 +157,7 @@ export default function AIChatBox({ onNavigate }) {
     "What is our casual leave policy?",
     "Find low-stock products and create tasks for the inventory team.",
     "Analyze my business and tell me what needs attention.",
-    "Prepare Purchase Order draft for ₹48,500 server buffer components.",
+    "Prepare a purchase order draft for low-stock products.",
     "What were our sales this month?",
     "Show me our pending invoices."
   ];
@@ -226,7 +236,27 @@ export default function AIChatBox({ onNavigate }) {
                       : 'bg-slate-100 dark:bg-slate-800/80 text-slate-800 dark:text-slate-200 border border-slate-200/60 dark:border-slate-700/60 rounded-tl-xs'
                   }`}
                 >
-                  <p className="whitespace-pre-line">{msg.text}</p>
+                  <p className="whitespace-pre-line break-words">{isUser ? msg.text : withBold(msg.text)}</p>
+
+                  {msg.live === false && (
+                    <p className="mt-3 pt-2 border-t border-slate-300 dark:border-slate-600 text-xs">Not checked on the web. Facts that change may be out of date.</p>
+                  )}
+                  {msg.links?.length > 0 && (
+                    <p className="mt-3 pt-2 border-t border-slate-300 dark:border-slate-600 text-xs break-words">
+                      Sources:{' '}
+                      {msg.links.map((l) => (
+                        <a key={l.url} href={l.url} target="_blank" rel="noopener noreferrer" className="underline mr-3">{l.title}</a>
+                      ))}
+                    </p>
+                  )}
+                  {msg.searchHtml && (
+                    <iframe
+                      title="Google Search suggestions"
+                      sandbox="allow-popups allow-popups-to-escape-sandbox"
+                      srcDoc={`<base target="_blank">${msg.searchHtml}`}
+                      className="mt-2 w-full h-14 border-0 rounded-lg bg-white"
+                    />
+                  )}
 
                   {/* RAG Grounded Source Citations */}
                   {msg.sources && msg.sources.length > 0 && (

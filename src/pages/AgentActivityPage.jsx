@@ -326,7 +326,7 @@ export default function AgentActivityPage({ onNavigate }) {
               </button>
               <button
                 type="button"
-                onClick={() => setDispatchGoal('Prepare Purchase Order draft for ₹48,500 server buffer components.')}
+                onClick={() => setDispatchGoal('Prepare a purchase order draft for low-stock products.')}
                 className="text-[11px] bg-slate-100 dark:bg-slate-800 hover:bg-orange-50 hover:text-orange-600 px-2 py-1 rounded text-slate-600 dark:text-slate-300 text-left"
               >
                 • Purchase order draft (Approval required)

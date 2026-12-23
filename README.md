@@ -17,4 +17,6 @@ node server/index.js   # API on port 5000, needs MongoDB (MONGODB_URI)
 npm run dev            # web app, in a second terminal
 ```
 
+General questions are answered with Gemini and live Google Search when `VITE_GEMINI_API_KEY` is set. Business figures always come from the records in the app.
+
 > Note: `VITE_GEMINI_API_KEY` is visible to anyone using the built site. Keep real keys on a server.

@@ -125,24 +125,29 @@ export const agentOrchestrator = {
         '3. Formulate Purchase Order draft proposal.',
         '4. Dispatch Human Approval Card to executive queue.'
       ];
-      toolsUsed = ['createPurchaseOrderDraft', 'requestHumanApproval'];
+      toolsUsed = ['getInventory', 'createPurchaseOrderDraft', 'requestHumanApproval'];
 
-      const draftRes = agentTools.createPurchaseOrderDraft({
-        supplier: 'Dell Enterprise India Ltd',
-        amount: 48500,
-        itemName: 'Enterprise Cloud Server Arrays & Storage Modules',
-        qty: 3,
-        unitPrice: 16166
-      }, { ...userContext, runId });
+      // The draft is built from the products that are really low, for the supplier with the most of them
+      const lowItems = agentTools.getInventory({}, userContext).lowStockItems;
+      const bySupplier = {};
+      for (const item of lowItems) (bySupplier[item.supplier || 'Supplier not set'] ||= []).push(item);
+      const [supplier, products] = Object.entries(bySupplier).sort((x, y) => y[1].length - x[1].length)[0] || [];
 
-      requiresApproval = true;
-      approvalItem = draftRes.approvalItem;
-      status = 'Pending Approval';
+      if (!products) {
+        actions.push('Checked stock: no product is below its minimum.');
+        summary = 'No product is below its minimum stock, so there is nothing to order. No purchase order was created.';
+      } else {
+        const items = products.map(p => ({ name: p.name, qty: Math.max(1, (p.minStock || 10) * 2 - p.stock), unitPrice: p.price || 0 }));
+        const amount = items.reduce((sum, i) => sum + i.qty * i.unitPrice, 0);
+        const draftRes = agentTools.createPurchaseOrderDraft({ supplier, amount, items }, { ...userContext, runId });
 
-      actions.push('Constructed Purchase Order draft PO-2025-08.');
-      actions.push('Flagged financial authorization card for human approval.');
-
-      summary = `I prepared a **Purchase Order Draft for ₹48,500** for **Dell Enterprise India Ltd**.\n\nBecause financial commitments over ₹25,000 represent a high-risk action, this order requires your explicit authorization before transmission to suppliers. Please review and approve below:`;
+        requiresApproval = true;
+        approvalItem = draftRes.approvalItem;
+        status = 'Pending Approval';
+        actions.push(`Drafted an order of ${items.length} low-stock product(s) for ${supplier}.`);
+        actions.push('Added it to the approval queue.');
+        summary = `I prepared a **purchase order draft** for **${supplier}**, about **${userContext.currencySymbol || '₹'}${amount.toLocaleString('en-IN')}** at the listed prices:\n\n${items.map(i => `• ${i.name}: ${i.qty}`).join('\n')}\n\nQuantities bring each product to twice its minimum stock. Nothing is ordered until you approve it below.`;
+      }
     }
 
     // --- WORKFLOW 5: AUTOMATION RULE CREATION (High-Risk Proposal) ---

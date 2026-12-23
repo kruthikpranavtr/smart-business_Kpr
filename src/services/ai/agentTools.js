@@ -5,6 +5,10 @@
 import { storageService } from '../storageService';
 import { matchesTenant } from '../../utils/tenantUtils';
 
+// Ids made in the same millisecond must still differ
+let idCounter = 0;
+const newIdPart = () => `${Date.now().toString().slice(-6)}${idCounter++}`;
+
 export const agentTools = {
   // --- READ TOOLS (Zero risk, directly queries live tenant database with strict isolation) ---
 
@@ -40,7 +44,7 @@ export const agentTools = {
       totalCatalog: tenantProducts.length,
       lowStockCount: lowStock.length,
       outOfStockCount: outOfStock.length,
-      lowStockItems: lowStock.map(p => ({ id: p.id, name: p.name, stock: p.stock, minStock: p.minStock, price: p.price })),
+      lowStockItems: lowStock.map(p => ({ id: p.id, name: p.name, stock: p.stock, minStock: p.minStock, price: p.price, supplier: p.supplier })),
       outOfStockItems: outOfStock.map(p => ({ id: p.id, name: p.name, price: p.price }))
     };
   },
@@ -97,6 +101,9 @@ export const agentTools = {
     return {
       success: true,
       totalExpenses: totalAmount,
+      topCategories: Object.entries(
+        tenantExpenses.reduce((sums, e) => ({ ...sums, [e.category || 'Other']: (sums[e.category || 'Other'] || 0) + (e.amount || 0) }), {})
+      ).sort((a, b) => b[1] - a[1]).slice(0, 3),
       recentExpenses: tenantExpenses.slice(0, 5)
     };
   },
@@ -263,7 +270,7 @@ export const agentTools = {
     const tasks = storageService.getItem(keys.TASKS, []);
 
     const newTask = {
-      id: `TSK-${Date.now().toString().slice(-4)}`,
+      id: `TSK-${newIdPart()}`,
       organization_id: orgId,
       title: params.title || 'Automated Agent Task Assignment',
       department: params.department || context.department || 'Operations',
@@ -290,7 +297,7 @@ export const agentTools = {
     const notifs = storageService.getItem(keys.NOTIFICATIONS, []);
 
     const newNotif = {
-      id: `NOTIF-${Date.now().toString().slice(-4)}`,
+      id: `NOTIF-${newIdPart()}`,
       title: params.title || 'SMARTORA Agent Dispatch',
       message: params.message || 'Action executed by autonomous agent.',
       time: 'Just now',
@@ -312,7 +319,7 @@ export const agentTools = {
     const rules = storageService.getItem(keys.AUTOMATION_RULES, []);
 
     const newRule = {
-      id: `RUL-${Date.now().toString().slice(-4)}`,
+      id: `RUL-${newIdPart()}`,
       name: params.name || 'Autonomous Event Trigger',
       category: params.category || 'Operations',
       trigger: params.trigger || 'Task Status Changed to Overdue',
@@ -340,8 +347,8 @@ export const agentTools = {
     const orgId = context.organization_id || 'org-001';
 
     const approvalItem = {
-      id: `APV-${Date.now().toString().slice(-4)}`,
-      runId: context.runId || `RUN-${Date.now().toString().slice(-4)}`,
+      id: `APV-${newIdPart()}`,
+      runId: context.runId || `RUN-${newIdPart()}`,
       organization_id: orgId,
       title: `Purchase Order Authorization: ₹${(params.amount || 48500).toLocaleString('en-IN')} for ${params.supplier || 'Primary Supplier'}`,
       category: 'Financial / Procurement',

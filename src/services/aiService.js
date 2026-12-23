@@ -131,7 +131,7 @@ export const aiService = {
         route: 'DATABASE_QUERY',
         badge: 'Live Database',
         color: 'blue',
-        text: `Financial turnover for **${userContext.organizationName}**:\n\n• **Total Sales Revenue**: **${curr}${salesData.totalRevenue.toLocaleString('en-IN')}** across ${salesData.count} transactions.\n• **Average Transaction Value**: ${curr}${avgTicket.toLocaleString('en-IN')} per order.\n• **Tenant Logical Isolation**: Strictly filtered to organization **${userContext.organizationName}** (${userContext.organization_id}). Zero cross-tenant leakage.\n• **Performance Trajectory**: Healthy growth trajectory with 100% data partition isolation.`,
+        text: `Financial turnover for **${userContext.organizationName}**:\n\n• **Total Sales Revenue**: **${curr}${salesData.totalRevenue.toLocaleString('en-IN')}** across ${salesData.count} transactions.\n• **Average Transaction Value**: ${curr}${avgTicket.toLocaleString('en-IN')} per order.\n• **Tenant Logical Isolation**: Strictly filtered to organization **${userContext.organizationName}** (${userContext.organization_id}). Zero cross-tenant leakage.`,
         actions: [
           { label: 'View Sales Log', page: 'sales' },
           { label: 'Open Analytics', page: 'analytics' }
@@ -163,7 +163,7 @@ export const aiService = {
         route: 'DATABASE_QUERY',
         badge: 'Live Database',
         color: 'blue',
-        text: `Operating expense breakdown for **${userContext.organizationName}**:\n\n• **Total Recorded Expenses**: **${curr}${expData.totalExpenses.toLocaleString('en-IN')}** MTD.\n• **Top Cost Centers**: Infrastructure licenses, facility utilities, and operational supplies.\n• **Budget Variance**: Aligned with quarterly financial targets.`,
+        text: `Operating expense breakdown for **${userContext.organizationName}**:\n\n• **Total Recorded Expenses**: **${curr}${expData.totalExpenses.toLocaleString('en-IN')}**\n• **Top categories**: ${expData.topCategories.map(([name, sum]) => `${name} (${curr}${sum.toLocaleString('en-IN')})`).join(', ') || 'None'}`,
         actions: [
           { label: 'Review Expenses Log', page: 'expenses' },
           { label: 'Export Financial Report', page: 'reports' }
@@ -207,7 +207,28 @@ export const aiService = {
       };
     }
 
-    // --- 4. DEFAULT CONVERSATIONAL SUMMARY ---
+    // --- 4. ANY OTHER QUESTION ---
+    const isGreeting = !q || /^(hi|hello|hey|vanakkam|help|good (morning|afternoon|evening)|what can you do)\b/.test(q);
+    if (!isGreeting) {
+      const base = { route: 'NORMAL_CHAT', badge: 'General Question', color: 'sky', actions: [] };
+      if (!llmProvider.isExternalAvailable()) {
+        return {
+          ...base,
+          text: 'I can answer from your business records and knowledge base: sales, stock, invoices, expenses, tasks, students, rooms and policies.\n\nThis question needs the Gemini AI, which is not set up here (VITE_GEMINI_API_KEY is missing).'
+        };
+      }
+      try {
+        const reply = await llmProvider.answer(
+          query,
+          `You are the assistant of the business app SMARTORA, used by ${userContext.organizationName}. You cannot see its records here, so never state figures about this business. Answer briefly.`
+        );
+        return { ...base, ...reply };
+      } catch (err) {
+        return { ...base, text: err.message };
+      }
+    }
+
+    // --- 5. GREETING: SNAPSHOT OF THE RECORDS ---
     const summaryData = agentTools.getBusinessSummary({}, userContext);
 
     if (summaryData.category === 'College') {
