@@ -14,10 +14,11 @@ export const llmProvider = {
 
     if (apiKey) {
       try {
-        const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${apiKey}`;
+        // Note: a VITE_ key is visible to everyone who opens the site. Use it for local demos only.
+        const url = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent';
         const response = await fetch(url, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
           body: JSON.stringify({
             contents: [
               {
@@ -29,14 +30,14 @@ export const llmProvider = {
             ],
             generationConfig: {
               temperature: 0.2,
-              maxOutputTokens: 800
+              maxOutputTokens: 2048
             }
           })
         });
 
         if (response.ok) {
           const data = await response.json();
-          const candidateText = data.candidates?.[0]?.content?.parts?.[0]?.text;
+          const candidateText = (data.candidates?.[0]?.content?.parts || []).filter((p) => p.text && !p.thought).map((p) => p.text).join('');
           if (candidateText) {
             return candidateText;
           }
