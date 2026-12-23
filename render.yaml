@@ -1,0 +1,21 @@
+# Hosting on Render: dashboard.render.com > New > Blueprint > choose this repository.
+# Render asks for the values marked "sync: false". Without MONGODB_URI the data is lost at every restart.
+services:
+  - type: web
+    name: smart-business
+    runtime: node
+    plan: free
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: 22
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: OWNER_PASSWORD # password of the owner account
+        sync: false
+      - key: MONGODB_URI # free cluster from MongoDB Atlas
+        sync: false

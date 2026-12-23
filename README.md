@@ -31,3 +31,8 @@ General questions are answered with Gemini and live Google Search when `VITE_GEM
 | `NODE_ENV=production` | Switches off the sample password `admin` of the demo accounts (`DEMO_LOGIN=on` keeps it). |
 
 Run the server tests with `npm test`. Add `TEST_MONGODB_URI=mongodb://...` to test a MongoDB database too.
+
+## Put it online
+
+[Deploy to Render](https://render.com/deploy?repo=https://github.com/kruthikpranavtr/smart-business_Kpr) reads `render.yaml` and starts the site with its server. Render asks for `OWNER_PASSWORD` (your owner password) and `MONGODB_URI` (MongoDB Atlas).
+The free plan sleeps after 15 minutes without visitors, so the first page can take about a minute.

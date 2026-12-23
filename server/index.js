@@ -62,6 +62,13 @@ app.get('/api/audit-logs', authenticate, requireRole(['PLATFORM_OWNER', 'COMPANY
   res.json({ success: true, logs });
 });
 
+// The built website, when `npm run build` has been run: one server for the site and the API
+const DIST_DIR = path.join(__dirname, '..', 'dist');
+app.use(express.static(DIST_DIR));
+app.get(/^\/(?!api\/|uploads\/).*/, (req, res, next) => {
+  res.sendFile(path.join(DIST_DIR, 'index.html'), err => err && next());
+});
+
 // Global Error Handler
 app.use((err, req, res, next) => {
   console.error('[Server Uncaught Error]:', err);

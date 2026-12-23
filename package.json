@@ -8,6 +8,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "server": "node server/index.js",
+    "start": "node server/index.js",
     "test": "node --test server/test/api.test.js"
   },
   "dependencies": {
