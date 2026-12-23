@@ -43,6 +43,7 @@ export default function EndUserDashboard({ onNavigate }) {
   const [isBookModalOpen, setIsBookModalOpen] = useState(false);
   const [isPayModalOpen, setIsPayModalOpen] = useState(false);
   const [selectedInvoice, setSelectedInvoice] = useState(null);
+  const [paymentMode, setPaymentMode] = useState('neft');
 
   // Booking Form State
   const [bookingForm, setBookingForm] = useState({
@@ -832,13 +833,17 @@ export default function EndUserDashboard({ onNavigate }) {
               <div className="grid grid-cols-2 gap-2">
                 <button
                   type="button"
-                  className="p-3 border-2 border-blue-500 rounded-lg bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 font-medium text-center"
+                  onClick={() => setPaymentMode('neft')}
+                  aria-pressed={paymentMode === 'neft'}
+                  className={`p-3 rounded-lg font-medium text-center ${paymentMode === 'neft' ? 'border-2 border-blue-500 bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300' : 'border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300'}`}
                 >
                   Corporate NEFT / RTGS
                 </button>
                 <button
                   type="button"
-                  className="p-3 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-700 dark:text-slate-300 font-medium text-center"
+                  onClick={() => setPaymentMode('upi')}
+                  aria-pressed={paymentMode === 'upi'}
+                  className={`p-3 rounded-lg font-medium text-center ${paymentMode === 'upi' ? 'border-2 border-blue-500 bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300' : 'border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300'}`}
                 >
                   UPI / Corporate Card
                 </button>
