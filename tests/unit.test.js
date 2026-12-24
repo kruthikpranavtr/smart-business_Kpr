@@ -1,6 +1,7 @@
 // Rules, figures and start data, without a browser. Run: node --test tests/unit.test.js
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import * as seed from '../src/data/seed.js';
 import { runRules } from '../src/services/automationEngine.js';
@@ -81,4 +82,12 @@ test('passwords: real SHA-256, and "admin" opens only the sample users', () => {
   for (const text of ['', 'abc', 'நன்றி', 'x'.repeat(200)]) assert.equal(sha256(text), createHash('sha256').update(text).digest('hex'));
   const hash = hashPasswordSync('Kadai#2026', 'salt');
   assert.deepEqual([verifyPassword('Kadai#2026', hash, 'salt'), verifyPassword('admin', hash, 'salt'), verifyPassword(hash, hash, 'salt'), verifyPassword('admin', 'admin'), verifyPassword('x', 'admin')], [true, false, false, true, false]);
+});
+
+test('every demo account of the login page exists on the server', () => {
+  const server = JSON.parse(readFileSync(new URL('../server/data/users.json', import.meta.url))).map(u => u.userId);
+  const page = readFileSync(new URL('../src/pages/Login.jsx', import.meta.url), 'utf8');
+  const shown = [...page.matchAll(/roleKey: '[^']+',\s*id: '([^']+)'/g)].map(m => m[1]);
+  assert.ok(shown.length >= 13);
+  assert.deepEqual(shown.filter(id => !server.includes(id)), []);
 });
