@@ -33,6 +33,7 @@ import { useData } from '../context/DataContext';
 import { useToast } from '../context/ToastContext';
 import { ROLES } from '../data/mockData';
 import { generateStaffId, generateTempPassword } from '../services/cryptoService';
+import { avatarOf } from '../utils/avatar';
 
 export default function EmployeesPage() {
   const {
@@ -107,7 +108,7 @@ export default function EmployeesPage() {
         department: u.department || 'Operations',
         status: u.status || 'Active',
         mustChangePassword: !!u.mustChangePassword,
-        attendance: matchingEmp?.attendance || 95,
+        attendance: matchingEmp?.attendance ?? null,
         tasks: matchingEmp?.tasks || 0,
         performance: matchingEmp?.performance || 'Good',
         joined: u.joinedDate || matchingEmp?.joined || '2024-01-15',
@@ -135,7 +136,7 @@ export default function EmployeesPage() {
             department: emp.department || 'Operations',
             status: emp.status || 'Active',
             mustChangePassword: false,
-            attendance: emp.attendance || 90,
+            attendance: emp.attendance ?? null,
             tasks: emp.tasks || 0,
             performance: emp.performance || 'Good',
             joined: emp.joined || '2024-01-01',
@@ -416,7 +417,8 @@ export default function EmployeesPage() {
       render: (s) => (
         <div className="flex items-center gap-3">
           <img
-            src={s.avatar || `https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150`}
+            src={avatarOf(s)}
+            onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = avatarOf({ name: s.name }); }}
             alt={s.name}
             className="w-9 h-9 rounded-xl object-cover ring-1 ring-slate-200 dark:ring-slate-700 shrink-0"
           />
@@ -463,12 +465,12 @@ export default function EmployeesPage() {
         <div className="flex items-center gap-2">
           <div className="w-14 bg-slate-200 dark:bg-slate-700 h-1.5 rounded-full overflow-hidden">
             <div
-              className={`h-full rounded-full ${s.attendance < 80 ? 'bg-rose-500' : 'bg-emerald-500'}`}
+              className={`h-full rounded-full ${(s.attendance ?? 100) < 80 ? 'bg-rose-500' : 'bg-emerald-500'}`}
               style={{ width: `${s.attendance}%` }}
             />
           </div>
-          <span className={`text-xs font-semibold ${s.attendance < 80 ? 'text-rose-600' : 'text-slate-700 dark:text-slate-300'}`}>
-            {s.attendance}%
+          <span className={`text-xs font-semibold ${(s.attendance ?? 100) < 80 ? 'text-rose-600' : 'text-slate-700 dark:text-slate-300'}`}>
+            {s.attendance === null ? '–' : `${s.attendance}%`}
           </span>
         </div>
       )
@@ -1038,7 +1040,7 @@ export default function EmployeesPage() {
           <div className="space-y-4">
             <div className="flex items-center gap-4 p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
               <img
-                src={selectedStaff.avatar || `https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150`}
+                src={avatarOf(selectedStaff)}
                 alt={selectedStaff.name}
                 className="w-16 h-16 rounded-2xl object-cover ring-2 ring-blue-500/20"
               />
@@ -1101,7 +1103,7 @@ export default function EmployeesPage() {
               <div className="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/40 border border-slate-100 dark:border-slate-800">
                 <span className="text-slate-400 block font-semibold uppercase text-[10px]">Attendance</span>
                 <span className="font-bold text-slate-800 dark:text-slate-200 text-sm mt-0.5 block">
-                  {selectedStaff.attendance}%
+                  {selectedStaff.attendance === null ? 'No marks yet' : `${selectedStaff.attendance}%`}
                 </span>
               </div>
               <div className="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/40 border border-slate-100 dark:border-slate-800">

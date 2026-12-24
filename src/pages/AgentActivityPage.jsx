@@ -151,7 +151,7 @@ export default function AgentActivityPage({ onNavigate }) {
                 className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-violet-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-xs"
               >
                 <div>
-                  <div className="flex items-center gap-2 mb-1">
+                  <div className="flex flex-wrap items-center gap-2 mb-1">
                     <span className="font-mono text-xs font-bold text-violet-700 dark:text-violet-400">{appr.id}</span>
                     <Badge variant="warning">{appr.category}</Badge>
                     <span className="text-xs text-slate-400">• Requested: {appr.requestedAt}</span>
@@ -195,8 +195,8 @@ export default function AgentActivityPage({ onNavigate }) {
       )}
 
       {/* Filter Tabs */}
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-2">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           {['All', 'Completed', 'Pending Approval', 'Autonomous'].map((st) => (
             <button
               key={st}

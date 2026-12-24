@@ -1065,93 +1065,93 @@ export const INITIAL_USERS = [
 ];
 
 export const INITIAL_CUSTOMERS = [
-  { id: 'CUST-101', orgId: 'org-001', name: 'Apex Tech Solutions', contactPerson: 'Suresh Kumar', email: 'procure@apextech.in', phone: '+91 98450 11223', city: 'Bengaluru', orders: 18, totalSpent: 425000, status: 'VIP Enterprise', joinedDate: '2025-01-15' },
-  { id: 'CUST-102', orgId: 'org-001', name: 'Nexus BioLabs', contactPerson: 'Dr. Anita Roy', email: 'accounts@nexusbio.com', phone: '+91 98860 44556', city: 'Bengaluru', orders: 12, totalSpent: 280000, status: 'Gold Member', joinedDate: '2025-02-10' },
-  { id: 'CUST-103', orgId: 'org-001', name: 'Horizon Residency Residents Welfare', contactPerson: 'Col. Sanjeev Rao', email: 'rwa@horizonresidency.in', phone: '+91 99001 77889', city: 'Bengaluru', orders: 24, totalSpent: 640000, status: 'VIP Enterprise', joinedDate: '2024-11-20' },
-  { id: 'CUST-104', orgId: 'org-001', name: 'Zenith Logistics Hub', contactPerson: 'Karan Malik', email: 'operations@zenithlog.com', phone: '+91 97411 33445', city: 'Bengaluru', orders: 9, totalSpent: 145000, status: 'Silver Member', joinedDate: '2025-03-05' },
-  { id: 'CUST-105', orgId: 'org-001', name: 'CloudScale Co-Working Space', contactPerson: 'Pooja Hegde', email: 'facility@cloudscale.io', phone: '+91 96112 88990', city: 'Bengaluru', orders: 15, totalSpent: 390000, status: 'VIP Enterprise', joinedDate: '2025-01-28' },
-  { id: 'CUST-106', orgId: 'org-001', name: 'Sterling Cafe & Bakery', contactPerson: 'Varun Grover', email: 'kitchen@sterlingcafe.in', phone: '+91 94480 22334', city: 'Bengaluru', orders: 8, totalSpent: 182000, status: 'Gold Member', joinedDate: '2025-04-12' },
-  { id: 'CUST-107', orgId: 'org-001', name: 'Indus Creative Studio', contactPerson: 'Sneha Kapur', email: 'studio@indusart.com', phone: '+91 98220 55667', city: 'Bengaluru', orders: 7, totalSpent: 95000, status: 'Silver Member', joinedDate: '2025-05-18' },
-  { id: 'CUST-108', orgId: 'org-001', name: 'PrimeCare Daycare & Clinic', contactPerson: 'Dr. Vivek Menon', email: 'admin@primecare.org', phone: '+91 99160 99881', city: 'Bengaluru', orders: 16, totalSpent: 510000, status: 'VIP Enterprise', joinedDate: '2024-10-15' },
-  { id: 'CUST-109', orgId: 'org-001', name: 'Ramesh Patel', contactPerson: 'Ramesh Patel', email: 'ramesh.patel@gmail.com', phone: '+91 98234 11200', city: 'Bengaluru', orders: 32, totalSpent: 78500, status: 'Gold Member', joinedDate: '2024-09-01' },
-  { id: 'CUST-110', orgId: 'org-001', name: 'Sunita & Deepak Verma', contactPerson: 'Sunita Verma', email: 'sunita.v@outlook.com', phone: '+91 98451 22345', city: 'Bengaluru', orders: 41, totalSpent: 112000, status: 'VIP Enterprise', joinedDate: '2024-08-14' },
-  { id: 'CUST-111', orgId: 'org-001', name: 'Vikramaditya Hegde', contactPerson: 'Vikram Hegde', email: 'v.hegde@techcorp.in', phone: '+91 97312 33456', city: 'Bengaluru', orders: 19, totalSpent: 48000, status: 'Regular', joinedDate: '2025-02-22' },
-  { id: 'CUST-112', orgId: 'org-001', name: 'Meera & Anand Sen', contactPerson: 'Meera Sen', email: 'meera.sen88@yahoo.com', phone: '+91 96200 44567', city: 'Bengaluru', orders: 27, totalSpent: 67500, status: 'Gold Member', joinedDate: '2024-12-05' },
-  { id: 'CUST-113', orgId: 'org-001', name: 'Rajesh & Kavitha Kumar', contactPerson: 'Rajesh Kumar', email: 'rajesh.k@gmail.com', phone: '+91 98862 55678', city: 'Bengaluru', orders: 36, totalSpent: 94200, status: 'Gold Member', joinedDate: '2024-10-30' },
-  { id: 'CUST-114', orgId: 'org-001', name: 'Priya Nambiar', contactPerson: 'Priya Nambiar', email: 'priya.nam@hotmail.com', phone: '+91 99003 66789', city: 'Bengaluru', orders: 14, totalSpent: 36800, status: 'Regular', joinedDate: '2025-03-14' },
-  { id: 'CUST-115', orgId: 'org-001', name: 'Anand Joshi', contactPerson: 'Anand Joshi', email: 'anand.joshi@wipro.com', phone: '+91 98452 77890', city: 'Bengaluru', orders: 22, totalSpent: 59400, status: 'Silver Member', joinedDate: '2025-01-08' },
-  { id: 'CUST-116', orgId: 'org-001', name: 'Divya & Karthik Balaji', contactPerson: 'Divya Balaji', email: 'divya.balaji@gmail.com', phone: '+91 97413 88901', city: 'Bengaluru', orders: 29, totalSpent: 81200, status: 'Gold Member', joinedDate: '2024-11-12' },
-  { id: 'CUST-117', orgId: 'org-001', name: 'Sanjay Dutt Sharma', contactPerson: 'Sanjay Sharma', email: 'sanjaysharma@infosys.com', phone: '+91 96114 99012', city: 'Bengaluru', orders: 11, totalSpent: 29500, status: 'Regular', joinedDate: '2025-04-01' },
-  { id: 'CUST-118', orgId: 'org-001', name: 'Swati & Nitin Joshi', contactPerson: 'Swati Joshi', email: 'swati.josh@rediffmail.com', phone: '+91 94482 10123', city: 'Bengaluru', orders: 25, totalSpent: 63000, status: 'Silver Member', joinedDate: '2025-01-19' },
-  { id: 'CUST-119', orgId: 'org-001', name: 'Manish Chawla', contactPerson: 'Manish Chawla', email: 'manish.chawla@gmail.com', phone: '+91 98222 21234', city: 'Bengaluru', orders: 17, totalSpent: 44200, status: 'Regular', joinedDate: '2025-02-17' },
-  { id: 'CUST-120', orgId: 'org-001', name: 'Shreya & Rohan Ghoshal', contactPerson: 'Shreya Ghoshal', email: 'shreya.g@soundart.in', phone: '+91 99162 32345', city: 'Bengaluru', orders: 30, totalSpent: 88900, status: 'Gold Member', joinedDate: '2024-09-18' },
-  { id: 'CUST-121', orgId: 'org-001', name: 'Gautam Banerjee', contactPerson: 'Gautam Banerjee', email: 'gautam.b@tcs.com', phone: '+91 98453 43456', city: 'Bengaluru', orders: 13, totalSpent: 31500, status: 'Regular', joinedDate: '2025-03-29' },
-  { id: 'CUST-122', orgId: 'org-001', name: 'Deepika Sen', contactPerson: 'Deepika Sen', email: 'deepika.sen@designhub.in', phone: '+91 98864 54567', city: 'Bengaluru', orders: 21, totalSpent: 52000, status: 'Silver Member', joinedDate: '2025-02-04' },
-  { id: 'CUST-123', orgId: 'org-001', name: 'Tanmay & Rhea Bhat', contactPerson: 'Tanmay Bhat', email: 'tanmay.bhat@mediaworks.com', phone: '+91 99005 65678', city: 'Bengaluru', orders: 38, totalSpent: 104500, status: 'VIP Enterprise', joinedDate: '2024-08-25' },
-  { id: 'CUST-124', orgId: 'org-001', name: 'Aditya & Neha Kulkarni', contactPerson: 'Aditya Kulkarni', email: 'aditya.k@gmail.com', phone: '+91 97314 76789', city: 'Bengaluru', orders: 16, totalSpent: 41200, status: 'Regular', joinedDate: '2025-04-10' },
-  { id: 'CUST-125', orgId: 'org-001', name: 'Harish & Rekha Babu', contactPerson: 'Harish Babu', email: 'harishbabu@realestate.in', phone: '+91 96202 87890', city: 'Bengaluru', orders: 26, totalSpent: 73000, status: 'Gold Member', joinedDate: '2024-11-04' }
+  { id: 'CUST-101', orgId: 'org-004', name: 'Apex Tech Solutions', contactPerson: 'Suresh Kumar', email: 'procure@apextech.in', phone: '+91 98450 11223', city: 'Bengaluru', orders: 18, totalSpent: 425000, status: 'VIP Enterprise', joinedDate: '2025-01-15' },
+  { id: 'CUST-102', orgId: 'org-004', name: 'Nexus BioLabs', contactPerson: 'Dr. Anita Roy', email: 'accounts@nexusbio.com', phone: '+91 98860 44556', city: 'Bengaluru', orders: 12, totalSpent: 280000, status: 'Gold Member', joinedDate: '2025-02-10' },
+  { id: 'CUST-103', orgId: 'org-004', name: 'Horizon Residency Residents Welfare', contactPerson: 'Col. Sanjeev Rao', email: 'rwa@horizonresidency.in', phone: '+91 99001 77889', city: 'Bengaluru', orders: 24, totalSpent: 640000, status: 'VIP Enterprise', joinedDate: '2024-11-20' },
+  { id: 'CUST-104', orgId: 'org-004', name: 'Zenith Logistics Hub', contactPerson: 'Karan Malik', email: 'operations@zenithlog.com', phone: '+91 97411 33445', city: 'Bengaluru', orders: 9, totalSpent: 145000, status: 'Silver Member', joinedDate: '2025-03-05' },
+  { id: 'CUST-105', orgId: 'org-004', name: 'CloudScale Co-Working Space', contactPerson: 'Pooja Hegde', email: 'facility@cloudscale.io', phone: '+91 96112 88990', city: 'Bengaluru', orders: 15, totalSpent: 390000, status: 'VIP Enterprise', joinedDate: '2025-01-28' },
+  { id: 'CUST-106', orgId: 'org-004', name: 'Sterling Cafe & Bakery', contactPerson: 'Varun Grover', email: 'kitchen@sterlingcafe.in', phone: '+91 94480 22334', city: 'Bengaluru', orders: 8, totalSpent: 182000, status: 'Gold Member', joinedDate: '2025-04-12' },
+  { id: 'CUST-107', orgId: 'org-004', name: 'Indus Creative Studio', contactPerson: 'Sneha Kapur', email: 'studio@indusart.com', phone: '+91 98220 55667', city: 'Bengaluru', orders: 7, totalSpent: 95000, status: 'Silver Member', joinedDate: '2025-05-18' },
+  { id: 'CUST-108', orgId: 'org-004', name: 'PrimeCare Daycare & Clinic', contactPerson: 'Dr. Vivek Menon', email: 'admin@primecare.org', phone: '+91 99160 99881', city: 'Bengaluru', orders: 16, totalSpent: 510000, status: 'VIP Enterprise', joinedDate: '2024-10-15' },
+  { id: 'CUST-109', orgId: 'org-004', name: 'Ramesh Patel', contactPerson: 'Ramesh Patel', email: 'ramesh.patel@gmail.com', phone: '+91 98234 11200', city: 'Bengaluru', orders: 32, totalSpent: 78500, status: 'Gold Member', joinedDate: '2024-09-01' },
+  { id: 'CUST-110', orgId: 'org-004', name: 'Sunita & Deepak Verma', contactPerson: 'Sunita Verma', email: 'sunita.v@outlook.com', phone: '+91 98451 22345', city: 'Bengaluru', orders: 41, totalSpent: 112000, status: 'VIP Enterprise', joinedDate: '2024-08-14' },
+  { id: 'CUST-111', orgId: 'org-004', name: 'Vikramaditya Hegde', contactPerson: 'Vikram Hegde', email: 'v.hegde@techcorp.in', phone: '+91 97312 33456', city: 'Bengaluru', orders: 19, totalSpent: 48000, status: 'Regular', joinedDate: '2025-02-22' },
+  { id: 'CUST-112', orgId: 'org-004', name: 'Meera & Anand Sen', contactPerson: 'Meera Sen', email: 'meera.sen88@yahoo.com', phone: '+91 96200 44567', city: 'Bengaluru', orders: 27, totalSpent: 67500, status: 'Gold Member', joinedDate: '2024-12-05' },
+  { id: 'CUST-113', orgId: 'org-004', name: 'Rajesh & Kavitha Kumar', contactPerson: 'Rajesh Kumar', email: 'rajesh.k@gmail.com', phone: '+91 98862 55678', city: 'Bengaluru', orders: 36, totalSpent: 94200, status: 'Gold Member', joinedDate: '2024-10-30' },
+  { id: 'CUST-114', orgId: 'org-004', name: 'Priya Nambiar', contactPerson: 'Priya Nambiar', email: 'priya.nam@hotmail.com', phone: '+91 99003 66789', city: 'Bengaluru', orders: 14, totalSpent: 36800, status: 'Regular', joinedDate: '2025-03-14' },
+  { id: 'CUST-115', orgId: 'org-004', name: 'Anand Joshi', contactPerson: 'Anand Joshi', email: 'anand.joshi@wipro.com', phone: '+91 98452 77890', city: 'Bengaluru', orders: 22, totalSpent: 59400, status: 'Silver Member', joinedDate: '2025-01-08' },
+  { id: 'CUST-116', orgId: 'org-004', name: 'Divya & Karthik Balaji', contactPerson: 'Divya Balaji', email: 'divya.balaji@gmail.com', phone: '+91 97413 88901', city: 'Bengaluru', orders: 29, totalSpent: 81200, status: 'Gold Member', joinedDate: '2024-11-12' },
+  { id: 'CUST-117', orgId: 'org-004', name: 'Sanjay Dutt Sharma', contactPerson: 'Sanjay Sharma', email: 'sanjaysharma@infosys.com', phone: '+91 96114 99012', city: 'Bengaluru', orders: 11, totalSpent: 29500, status: 'Regular', joinedDate: '2025-04-01' },
+  { id: 'CUST-118', orgId: 'org-004', name: 'Swati & Nitin Joshi', contactPerson: 'Swati Joshi', email: 'swati.josh@rediffmail.com', phone: '+91 94482 10123', city: 'Bengaluru', orders: 25, totalSpent: 63000, status: 'Silver Member', joinedDate: '2025-01-19' },
+  { id: 'CUST-119', orgId: 'org-004', name: 'Manish Chawla', contactPerson: 'Manish Chawla', email: 'manish.chawla@gmail.com', phone: '+91 98222 21234', city: 'Bengaluru', orders: 17, totalSpent: 44200, status: 'Regular', joinedDate: '2025-02-17' },
+  { id: 'CUST-120', orgId: 'org-004', name: 'Shreya & Rohan Ghoshal', contactPerson: 'Shreya Ghoshal', email: 'shreya.g@soundart.in', phone: '+91 99162 32345', city: 'Bengaluru', orders: 30, totalSpent: 88900, status: 'Gold Member', joinedDate: '2024-09-18' },
+  { id: 'CUST-121', orgId: 'org-004', name: 'Gautam Banerjee', contactPerson: 'Gautam Banerjee', email: 'gautam.b@tcs.com', phone: '+91 98453 43456', city: 'Bengaluru', orders: 13, totalSpent: 31500, status: 'Regular', joinedDate: '2025-03-29' },
+  { id: 'CUST-122', orgId: 'org-004', name: 'Deepika Sen', contactPerson: 'Deepika Sen', email: 'deepika.sen@designhub.in', phone: '+91 98864 54567', city: 'Bengaluru', orders: 21, totalSpent: 52000, status: 'Silver Member', joinedDate: '2025-02-04' },
+  { id: 'CUST-123', orgId: 'org-004', name: 'Tanmay & Rhea Bhat', contactPerson: 'Tanmay Bhat', email: 'tanmay.bhat@mediaworks.com', phone: '+91 99005 65678', city: 'Bengaluru', orders: 38, totalSpent: 104500, status: 'VIP Enterprise', joinedDate: '2024-08-25' },
+  { id: 'CUST-124', orgId: 'org-004', name: 'Aditya & Neha Kulkarni', contactPerson: 'Aditya Kulkarni', email: 'aditya.k@gmail.com', phone: '+91 97314 76789', city: 'Bengaluru', orders: 16, totalSpent: 41200, status: 'Regular', joinedDate: '2025-04-10' },
+  { id: 'CUST-125', orgId: 'org-004', name: 'Harish & Rekha Babu', contactPerson: 'Harish Babu', email: 'harishbabu@realestate.in', phone: '+91 96202 87890', city: 'Bengaluru', orders: 26, totalSpent: 73000, status: 'Gold Member', joinedDate: '2024-11-04' }
 ];
 
 export const INITIAL_EMPLOYEES = [
-  { id: 'EMP-01', orgId: 'org-001', name: 'Rajeshwari Iyer', department: 'Store Operations', role: 'General Store Manager', attendance: 98, tasks: 9, performance: 'Outstanding', status: 'Active', salary: '₹65,000/mo', joined: '2022-04-15' },
-  { id: 'EMP-02', orgId: 'org-001', name: 'Manoj Pillai', department: 'Inventory & Stock', role: 'Inventory Controller', attendance: 94, tasks: 7, performance: 'Outstanding', status: 'Active', salary: '₹38,000/mo', joined: '2022-08-10' },
-  { id: 'EMP-03', orgId: 'org-001', name: 'Sunil Gowda', department: 'Billing & Cash', role: 'Head Cashier (Counter 1)', attendance: 96, tasks: 4, performance: 'Good', status: 'Active', salary: '₹28,000/mo', joined: '2023-01-20' },
-  { id: 'EMP-04', orgId: 'org-001', name: 'Kavita Chawla', department: 'Accounts & GST', role: 'Chief Accountant', attendance: 95, tasks: 11, performance: 'Outstanding', status: 'Active', salary: '₹48,000/mo', joined: '2022-11-01' },
-  { id: 'EMP-05', orgId: 'org-001', name: 'Deepak Thadani', department: 'Store Operations', role: 'Floor Supervisor', attendance: 90, tasks: 12, performance: 'Good', status: 'Active', salary: '₹32,000/mo', joined: '2023-03-12' },
-  { id: 'EMP-06', orgId: 'org-001', name: 'Meena Kumari', department: 'Billing & Cash', role: 'POS Cashier (Counter 2)', attendance: 92, tasks: 5, performance: 'Good', status: 'Active', salary: '₹24,000/mo', joined: '2023-06-05' },
-  { id: 'EMP-07', orgId: 'org-001', name: 'Ravi Shankar', department: 'Inventory & Stock', role: 'Stock Assistant (Warehouse)', attendance: 88, tasks: 8, performance: 'Good', status: 'Active', salary: '₹22,000/mo', joined: '2023-09-18' },
-  { id: 'EMP-08', orgId: 'org-001', name: 'Pooja Reddy', department: 'Sales & Customer Care', role: 'Customer Service Lead', attendance: 97, tasks: 6, performance: 'Outstanding', status: 'Active', salary: '₹26,000/mo', joined: '2023-02-14' },
-  { id: 'EMP-09', orgId: 'org-001', name: 'Anand Prakash', department: 'Dispatch & Delivery', role: 'Delivery & Logistics Partner', attendance: 89, tasks: 14, performance: 'Good', status: 'Active', salary: '₹21,000/mo', joined: '2023-05-10' },
-  { id: 'EMP-10', orgId: 'org-001', name: 'Divya Nambiar', department: 'Procurement', role: 'Vendor Relations Specialist', attendance: 95, tasks: 8, performance: 'Outstanding', status: 'Active', salary: '₹36,000/mo', joined: '2023-07-01' },
-  { id: 'EMP-11', orgId: 'org-001', name: 'Siddharth Rao', department: 'IT & POS Systems', role: 'Systems & Network Admin', attendance: 93, tasks: 6, performance: 'Good', status: 'Active', salary: '₹34,000/mo', joined: '2023-10-01' },
-  { id: 'EMP-12', orgId: 'org-001', name: 'Karthik Raja', department: 'Inventory & Stock', role: 'Replenishment Associate', attendance: 91, tasks: 7, performance: 'Good', status: 'Active', salary: '₹22,000/mo', joined: '2024-01-15' },
-  { id: 'EMP-13', orgId: 'org-001', name: 'Naveen Kumar', department: 'Billing & Cash', role: 'POS Cashier (Counter 3)', attendance: 94, tasks: 5, performance: 'Good', status: 'Active', salary: '₹24,000/mo', joined: '2024-02-01' },
-  { id: 'EMP-14', orgId: 'org-001', name: 'Lakshmi Devi', department: 'Facility & Hygiene', role: 'Store Hygiene & Sanitization', attendance: 96, tasks: 3, performance: 'Outstanding', status: 'Active', salary: '₹18,000/mo', joined: '2022-06-01' },
-  { id: 'EMP-15', orgId: 'org-001', name: 'Harish Babu', department: 'Facility & Hygiene', role: 'Security & In-Store Loss Prevention', attendance: 94, tasks: 4, performance: 'Good', status: 'Active', salary: '₹20,000/mo', joined: '2023-04-10' }
+  { id: 'EMP-01', orgId: 'org-004', name: 'Rajeshwari Iyer', department: 'Store Operations', role: 'General Store Manager', attendance: 98, tasks: 9, performance: 'Outstanding', status: 'Active', salary: '₹65,000/mo', joined: '2022-04-15' },
+  { id: 'EMP-02', orgId: 'org-004', name: 'Manoj Pillai', department: 'Inventory & Stock', role: 'Inventory Controller', attendance: 94, tasks: 7, performance: 'Outstanding', status: 'Active', salary: '₹38,000/mo', joined: '2022-08-10' },
+  { id: 'EMP-03', orgId: 'org-004', name: 'Sunil Gowda', department: 'Billing & Cash', role: 'Head Cashier (Counter 1)', attendance: 96, tasks: 4, performance: 'Good', status: 'Active', salary: '₹28,000/mo', joined: '2023-01-20' },
+  { id: 'EMP-04', orgId: 'org-004', name: 'Kavita Chawla', department: 'Accounts & GST', role: 'Chief Accountant', attendance: 95, tasks: 11, performance: 'Outstanding', status: 'Active', salary: '₹48,000/mo', joined: '2022-11-01' },
+  { id: 'EMP-05', orgId: 'org-004', name: 'Deepak Thadani', department: 'Store Operations', role: 'Floor Supervisor', attendance: 90, tasks: 12, performance: 'Good', status: 'Active', salary: '₹32,000/mo', joined: '2023-03-12' },
+  { id: 'EMP-06', orgId: 'org-004', name: 'Meena Kumari', department: 'Billing & Cash', role: 'POS Cashier (Counter 2)', attendance: 92, tasks: 5, performance: 'Good', status: 'Active', salary: '₹24,000/mo', joined: '2023-06-05' },
+  { id: 'EMP-07', orgId: 'org-004', name: 'Ravi Shankar', department: 'Inventory & Stock', role: 'Stock Assistant (Warehouse)', attendance: 88, tasks: 8, performance: 'Good', status: 'Active', salary: '₹22,000/mo', joined: '2023-09-18' },
+  { id: 'EMP-08', orgId: 'org-004', name: 'Pooja Reddy', department: 'Sales & Customer Care', role: 'Customer Service Lead', attendance: 97, tasks: 6, performance: 'Outstanding', status: 'Active', salary: '₹26,000/mo', joined: '2023-02-14' },
+  { id: 'EMP-09', orgId: 'org-004', name: 'Anand Prakash', department: 'Dispatch & Delivery', role: 'Delivery & Logistics Partner', attendance: 89, tasks: 14, performance: 'Good', status: 'Active', salary: '₹21,000/mo', joined: '2023-05-10' },
+  { id: 'EMP-10', orgId: 'org-004', name: 'Divya Nambiar', department: 'Procurement', role: 'Vendor Relations Specialist', attendance: 95, tasks: 8, performance: 'Outstanding', status: 'Active', salary: '₹36,000/mo', joined: '2023-07-01' },
+  { id: 'EMP-11', orgId: 'org-004', name: 'Siddharth Rao', department: 'IT & POS Systems', role: 'Systems & Network Admin', attendance: 93, tasks: 6, performance: 'Good', status: 'Active', salary: '₹34,000/mo', joined: '2023-10-01' },
+  { id: 'EMP-12', orgId: 'org-004', name: 'Karthik Raja', department: 'Inventory & Stock', role: 'Replenishment Associate', attendance: 91, tasks: 7, performance: 'Good', status: 'Active', salary: '₹22,000/mo', joined: '2024-01-15' },
+  { id: 'EMP-13', orgId: 'org-004', name: 'Naveen Kumar', department: 'Billing & Cash', role: 'POS Cashier (Counter 3)', attendance: 94, tasks: 5, performance: 'Good', status: 'Active', salary: '₹24,000/mo', joined: '2024-02-01' },
+  { id: 'EMP-14', orgId: 'org-004', name: 'Lakshmi Devi', department: 'Facility & Hygiene', role: 'Store Hygiene & Sanitization', attendance: 96, tasks: 3, performance: 'Outstanding', status: 'Active', salary: '₹18,000/mo', joined: '2022-06-01' },
+  { id: 'EMP-15', orgId: 'org-004', name: 'Harish Babu', department: 'Facility & Hygiene', role: 'Security & In-Store Loss Prevention', attendance: 94, tasks: 4, performance: 'Good', status: 'Active', salary: '₹20,000/mo', joined: '2023-04-10' }
 ];
 
 export const INITIAL_PRODUCTS = [
   // Groceries & Staples
-  { id: 'PRD-001', orgId: 'org-001', name: 'India Gate Basmati Rice 5kg', category: 'Groceries & Staples', sku: 'GRO-BAS-001', stock: 42, minStock: 15, price: 540, unit: '5kg Bag', status: 'Healthy', supplier: 'ITC Agribusiness Supply' },
-  { id: 'PRD-002', orgId: 'org-001', name: 'Aashirvaad Shudh Chakki Atta 10kg', category: 'Groceries & Staples', sku: 'GRO-ATT-002', stock: 55, minStock: 20, price: 480, unit: '10kg Bag', status: 'Healthy', supplier: 'ITC Agribusiness Supply' },
-  { id: 'PRD-003', orgId: 'org-001', name: 'Fortune Sunlite Refined Oil 5L', category: 'Groceries & Staples', sku: 'GRO-OIL-003', stock: 6, minStock: 12, price: 690, unit: '5L Can', status: 'Low Stock', supplier: 'Adani Wilmar Distributors' },
-  { id: 'PRD-004', orgId: 'org-001', name: 'Tata Salt Vacuum Evaporated 1kg', category: 'Groceries & Staples', sku: 'GRO-SLT-004', stock: 85, minStock: 30, price: 28, unit: '1kg Pouch', status: 'Healthy', supplier: 'Tata Consumer Products' },
-  { id: 'PRD-005', orgId: 'org-001', name: 'Organic Tattva Turmeric Powder 500g', category: 'Groceries & Staples', sku: 'GRO-SP-005', stock: 24, minStock: 10, price: 145, unit: '500g Pack', status: 'Healthy', supplier: 'Organic Organics Hub' },
-  { id: 'PRD-006', orgId: 'org-001', name: 'Tata Sampann Unpolished Toor Dal 2kg', category: 'Groceries & Staples', sku: 'GRO-DAL-006', stock: 3, minStock: 10, price: 290, unit: '2kg Pouch', status: 'Low Stock', supplier: 'Tata Consumer Products' },
-  { id: 'PRD-007', orgId: 'org-001', name: 'Amul Pure Cow Ghee 1L Tin', category: 'Dairy & Breakfast', sku: 'DAI-GHE-007', stock: 18, minStock: 8, price: 640, unit: '1L Tin', status: 'Healthy', supplier: 'Amul Dairy Cooperative' },
-  { id: 'PRD-008', orgId: 'org-001', name: 'Dabur 100% Pure Honey 500g', category: 'Dairy & Breakfast', sku: 'DAI-HON-008', stock: 2, minStock: 8, price: 215, unit: '500g Squeezy', status: 'Low Stock', supplier: 'Dabur Regional Distributors' },
-  { id: 'PRD-009', orgId: 'org-001', name: 'Kellogg\'s Real Almond Honey Corn Flakes 1kg', category: 'Dairy & Breakfast', sku: 'DAI-CRN-009', stock: 16, minStock: 6, price: 360, unit: '1kg Box', status: 'Healthy', supplier: 'Kellogg India Depot' },
-  { id: 'PRD-010', orgId: 'org-001', name: 'Quaker Rolled Oats 1kg Pouch', category: 'Dairy & Breakfast', sku: 'DAI-OAT-010', stock: 22, minStock: 8, price: 190, unit: '1kg Pouch', status: 'Healthy', supplier: 'PepsiCo Food Logistics' },
+  { id: 'PRD-001', orgId: 'org-004', name: 'India Gate Basmati Rice 5kg', category: 'Groceries & Staples', sku: 'GRO-BAS-001', stock: 42, minStock: 15, price: 540, unit: '5kg Bag', status: 'Healthy', supplier: 'ITC Agribusiness Supply' },
+  { id: 'PRD-002', orgId: 'org-004', name: 'Aashirvaad Shudh Chakki Atta 10kg', category: 'Groceries & Staples', sku: 'GRO-ATT-002', stock: 55, minStock: 20, price: 480, unit: '10kg Bag', status: 'Healthy', supplier: 'ITC Agribusiness Supply' },
+  { id: 'PRD-003', orgId: 'org-004', name: 'Fortune Sunlite Refined Oil 5L', category: 'Groceries & Staples', sku: 'GRO-OIL-003', stock: 6, minStock: 12, price: 690, unit: '5L Can', status: 'Low Stock', supplier: 'Adani Wilmar Distributors' },
+  { id: 'PRD-004', orgId: 'org-004', name: 'Tata Salt Vacuum Evaporated 1kg', category: 'Groceries & Staples', sku: 'GRO-SLT-004', stock: 85, minStock: 30, price: 28, unit: '1kg Pouch', status: 'Healthy', supplier: 'Tata Consumer Products' },
+  { id: 'PRD-005', orgId: 'org-004', name: 'Organic Tattva Turmeric Powder 500g', category: 'Groceries & Staples', sku: 'GRO-SP-005', stock: 24, minStock: 10, price: 145, unit: '500g Pack', status: 'Healthy', supplier: 'Organic Organics Hub' },
+  { id: 'PRD-006', orgId: 'org-004', name: 'Tata Sampann Unpolished Toor Dal 2kg', category: 'Groceries & Staples', sku: 'GRO-DAL-006', stock: 3, minStock: 10, price: 290, unit: '2kg Pouch', status: 'Low Stock', supplier: 'Tata Consumer Products' },
+  { id: 'PRD-007', orgId: 'org-004', name: 'Amul Pure Cow Ghee 1L Tin', category: 'Dairy & Breakfast', sku: 'DAI-GHE-007', stock: 18, minStock: 8, price: 640, unit: '1L Tin', status: 'Healthy', supplier: 'Amul Dairy Cooperative' },
+  { id: 'PRD-008', orgId: 'org-004', name: 'Dabur 100% Pure Honey 500g', category: 'Dairy & Breakfast', sku: 'DAI-HON-008', stock: 2, minStock: 8, price: 215, unit: '500g Squeezy', status: 'Low Stock', supplier: 'Dabur Regional Distributors' },
+  { id: 'PRD-009', orgId: 'org-004', name: 'Kellogg\'s Real Almond Honey Corn Flakes 1kg', category: 'Dairy & Breakfast', sku: 'DAI-CRN-009', stock: 16, minStock: 6, price: 360, unit: '1kg Box', status: 'Healthy', supplier: 'Kellogg India Depot' },
+  { id: 'PRD-010', orgId: 'org-004', name: 'Quaker Rolled Oats 1kg Pouch', category: 'Dairy & Breakfast', sku: 'DAI-OAT-010', stock: 22, minStock: 8, price: 190, unit: '1kg Pouch', status: 'Healthy', supplier: 'PepsiCo Food Logistics' },
   
   // Beverages & Snacks
-  { id: 'PRD-011', orgId: 'org-001', name: 'Nescafe Classic Instant Coffee 200g Jar', category: 'Beverages & Snacks', sku: 'BEV-COF-011', stock: 14, minStock: 8, price: 395, unit: '200g Glass Jar', status: 'Healthy', supplier: 'Nestle Wholesale Hub' },
-  { id: 'PRD-012', orgId: 'org-001', name: 'Tata Tea Gold Premium 1kg', category: 'Beverages & Snacks', sku: 'BEV-TEA-012', stock: 35, minStock: 12, price: 560, unit: '1kg Pack', status: 'Healthy', supplier: 'Tata Consumer Products' },
-  { id: 'PRD-013', orgId: 'org-001', name: 'Cadbury Dairy Milk Silk Chocolate 150g', category: 'Beverages & Snacks', sku: 'SNA-CHO-013', stock: 48, minStock: 15, price: 175, unit: '150g Bar', status: 'Healthy', supplier: 'Mondelez India Wholesalers' },
-  { id: 'PRD-014', orgId: 'org-001', name: 'Lay\'s Spanish Tomato Tango 50g (Pack of 5)', category: 'Beverages & Snacks', sku: 'SNA-CHP-014', stock: 0, minStock: 20, price: 100, unit: 'Pack of 5', status: 'Out of Stock', supplier: 'PepsiCo Food Logistics' },
-  { id: 'PRD-015', orgId: 'org-001', name: 'Real Fruit Power Mixed Fruit Juice 1L', category: 'Beverages & Snacks', sku: 'BEV-JUC-015', stock: 26, minStock: 10, price: 130, unit: '1L Tetrapack', status: 'Healthy', supplier: 'Dabur Regional Distributors' },
-  { id: 'PRD-016', orgId: 'org-001', name: 'Epigamia Greek Yogurt Natural 400g', category: 'Dairy & Breakfast', sku: 'DAI-YOG-016', stock: 5, minStock: 10, price: 180, unit: '400g Tub', status: 'Low Stock', supplier: 'Drums Food Wholesale' },
+  { id: 'PRD-011', orgId: 'org-004', name: 'Nescafe Classic Instant Coffee 200g Jar', category: 'Beverages & Snacks', sku: 'BEV-COF-011', stock: 14, minStock: 8, price: 395, unit: '200g Glass Jar', status: 'Healthy', supplier: 'Nestle Wholesale Hub' },
+  { id: 'PRD-012', orgId: 'org-004', name: 'Tata Tea Gold Premium 1kg', category: 'Beverages & Snacks', sku: 'BEV-TEA-012', stock: 35, minStock: 12, price: 560, unit: '1kg Pack', status: 'Healthy', supplier: 'Tata Consumer Products' },
+  { id: 'PRD-013', orgId: 'org-004', name: 'Cadbury Dairy Milk Silk Chocolate 150g', category: 'Beverages & Snacks', sku: 'SNA-CHO-013', stock: 48, minStock: 15, price: 175, unit: '150g Bar', status: 'Healthy', supplier: 'Mondelez India Wholesalers' },
+  { id: 'PRD-014', orgId: 'org-004', name: 'Lay\'s Spanish Tomato Tango 50g (Pack of 5)', category: 'Beverages & Snacks', sku: 'SNA-CHP-014', stock: 0, minStock: 20, price: 100, unit: 'Pack of 5', status: 'Out of Stock', supplier: 'PepsiCo Food Logistics' },
+  { id: 'PRD-015', orgId: 'org-004', name: 'Real Fruit Power Mixed Fruit Juice 1L', category: 'Beverages & Snacks', sku: 'BEV-JUC-015', stock: 26, minStock: 10, price: 130, unit: '1L Tetrapack', status: 'Healthy', supplier: 'Dabur Regional Distributors' },
+  { id: 'PRD-016', orgId: 'org-004', name: 'Epigamia Greek Yogurt Natural 400g', category: 'Dairy & Breakfast', sku: 'DAI-YOG-016', stock: 5, minStock: 10, price: 180, unit: '400g Tub', status: 'Low Stock', supplier: 'Drums Food Wholesale' },
 
   // Personal Care & Hygiene
-  { id: 'PRD-017', orgId: 'org-001', name: 'Dettol Antiseptic Liquid 550ml Bottle', category: 'Personal Care', sku: 'PER-DET-017', stock: 38, minStock: 12, price: 210, unit: '550ml Bottle', status: 'Healthy', supplier: 'Reckitt Benckiser Supply' },
-  { id: 'PRD-018', orgId: 'org-001', name: 'Dove Cream Beauty Bathing Bar 4x100g', category: 'Personal Care', sku: 'PER-SOAP-018', stock: 28, minStock: 10, price: 240, unit: '4-Soap Multipack', status: 'Healthy', supplier: 'Hindustan FMCG Distributors' },
-  { id: 'PRD-019', orgId: 'org-001', name: 'Colgate MaxFresh Spicy Fresh Toothpaste 150g', category: 'Personal Care', sku: 'PER-PST-019', stock: 45, minStock: 15, price: 115, unit: '150g Tube', status: 'Healthy', supplier: 'Colgate-Palmolive Supply' },
-  { id: 'PRD-020', orgId: 'org-001', name: 'Head & Shoulders Cool Menthol Shampoo 650ml', category: 'Personal Care', sku: 'PER-SHM-020', stock: 1, minStock: 6, price: 520, unit: '650ml Pump Bottle', status: 'Low Stock', supplier: 'Procter & Gamble Depot' },
-  { id: 'PRD-021', orgId: 'org-001', name: 'Nivea Soft Light Moisturizing Cream 200ml', category: 'Personal Care', sku: 'PER-CRM-021', stock: 19, minStock: 6, price: 280, unit: '200ml Tub', status: 'Healthy', supplier: 'Beiersdorf Logistics' },
+  { id: 'PRD-017', orgId: 'org-004', name: 'Dettol Antiseptic Liquid 550ml Bottle', category: 'Personal Care', sku: 'PER-DET-017', stock: 38, minStock: 12, price: 210, unit: '550ml Bottle', status: 'Healthy', supplier: 'Reckitt Benckiser Supply' },
+  { id: 'PRD-018', orgId: 'org-004', name: 'Dove Cream Beauty Bathing Bar 4x100g', category: 'Personal Care', sku: 'PER-SOAP-018', stock: 28, minStock: 10, price: 240, unit: '4-Soap Multipack', status: 'Healthy', supplier: 'Hindustan FMCG Distributors' },
+  { id: 'PRD-019', orgId: 'org-004', name: 'Colgate MaxFresh Spicy Fresh Toothpaste 150g', category: 'Personal Care', sku: 'PER-PST-019', stock: 45, minStock: 15, price: 115, unit: '150g Tube', status: 'Healthy', supplier: 'Colgate-Palmolive Supply' },
+  { id: 'PRD-020', orgId: 'org-004', name: 'Head & Shoulders Cool Menthol Shampoo 650ml', category: 'Personal Care', sku: 'PER-SHM-020', stock: 1, minStock: 6, price: 520, unit: '650ml Pump Bottle', status: 'Low Stock', supplier: 'Procter & Gamble Depot' },
+  { id: 'PRD-021', orgId: 'org-004', name: 'Nivea Soft Light Moisturizing Cream 200ml', category: 'Personal Care', sku: 'PER-CRM-021', stock: 19, minStock: 6, price: 280, unit: '200ml Tub', status: 'Healthy', supplier: 'Beiersdorf Logistics' },
 
   // Household & Cleaning
-  { id: 'PRD-022', orgId: 'org-001', name: 'Surf Excel Matic Top Load Detergent 2kg', category: 'Household & Cleaning', sku: 'HOU-DET-022', stock: 31, minStock: 10, price: 450, unit: '2kg Box', status: 'Healthy', supplier: 'Hindustan FMCG Distributors' },
-  { id: 'PRD-023', orgId: 'org-001', name: 'Vim Lemon Dishwash Liquid Gel 750ml', category: 'Household & Cleaning', sku: 'HOU-VIM-023', stock: 25, minStock: 12, price: 155, unit: '750ml Squeeze', status: 'Healthy', supplier: 'Hindustan FMCG Distributors' },
-  { id: 'PRD-024', orgId: 'org-001', name: 'Harpic Power Plus Disinfectant Toilet Cleaner 1L', category: 'Household & Cleaning', sku: 'HOU-HRP-024', stock: 40, minStock: 15, price: 195, unit: '1L Bottle', status: 'Healthy', supplier: 'Reckitt Benckiser Supply' },
-  { id: 'PRD-025', orgId: 'org-001', name: 'Good Knight Gold Flash Liquid Vaporizer Refill (Pack of 2)', category: 'Household & Cleaning', sku: 'HOU-MOS-025', stock: 0, minStock: 12, price: 170, unit: 'Twin Refill Pack', status: 'Out of Stock', supplier: 'Godrej Consumer Products' },
-  { id: 'PRD-026', orgId: 'org-001', name: 'Scotch-Brite Cellulose Sponge Wipe (Pack of 3)', category: 'Household & Cleaning', sku: 'HOU-WIP-026', stock: 30, minStock: 10, price: 110, unit: 'Pack of 3', status: 'Healthy', supplier: '3M India Distributors' },
+  { id: 'PRD-022', orgId: 'org-004', name: 'Surf Excel Matic Top Load Detergent 2kg', category: 'Household & Cleaning', sku: 'HOU-DET-022', stock: 31, minStock: 10, price: 450, unit: '2kg Box', status: 'Healthy', supplier: 'Hindustan FMCG Distributors' },
+  { id: 'PRD-023', orgId: 'org-004', name: 'Vim Lemon Dishwash Liquid Gel 750ml', category: 'Household & Cleaning', sku: 'HOU-VIM-023', stock: 25, minStock: 12, price: 155, unit: '750ml Squeeze', status: 'Healthy', supplier: 'Hindustan FMCG Distributors' },
+  { id: 'PRD-024', orgId: 'org-004', name: 'Harpic Power Plus Disinfectant Toilet Cleaner 1L', category: 'Household & Cleaning', sku: 'HOU-HRP-024', stock: 40, minStock: 15, price: 195, unit: '1L Bottle', status: 'Healthy', supplier: 'Reckitt Benckiser Supply' },
+  { id: 'PRD-025', orgId: 'org-004', name: 'Good Knight Gold Flash Liquid Vaporizer Refill (Pack of 2)', category: 'Household & Cleaning', sku: 'HOU-MOS-025', stock: 0, minStock: 12, price: 170, unit: 'Twin Refill Pack', status: 'Out of Stock', supplier: 'Godrej Consumer Products' },
+  { id: 'PRD-026', orgId: 'org-004', name: 'Scotch-Brite Cellulose Sponge Wipe (Pack of 3)', category: 'Household & Cleaning', sku: 'HOU-WIP-026', stock: 30, minStock: 10, price: 110, unit: 'Pack of 3', status: 'Healthy', supplier: '3M India Distributors' },
 
   // Electronics, Batteries & Utilities
-  { id: 'PRD-027', orgId: 'org-001', name: 'Duracell Ultra Alkaline AA Batteries (Pack of 8)', category: 'Electronics & Utilities', sku: 'ELE-BAT-027', stock: 22, minStock: 8, price: 360, unit: 'Blister Pack of 8', status: 'Healthy', supplier: 'Syska Electronics Wholesalers' },
-  { id: 'PRD-028', orgId: 'org-001', name: 'Portronics Konnect Pro Fast Type-C Cable 1.5m', category: 'Electronics & Utilities', sku: 'ELE-CBL-028', stock: 15, minStock: 5, price: 299, unit: 'Braided Cable', status: 'Healthy', supplier: 'Syska Electronics Wholesalers' },
-  { id: 'PRD-029', orgId: 'org-001', name: 'boAt Bassheads 100 Wired Earphones with Mic', category: 'Electronics & Utilities', sku: 'ELE-AUD-029', stock: 4, minStock: 6, price: 399, unit: 'Unit with Pouch', status: 'Low Stock', supplier: 'Imagine Marketing Hub' },
-  { id: 'PRD-030', orgId: 'org-001', name: 'SanDisk 64GB Ultra Dual USB 3.0 Pen Drive', category: 'Electronics & Utilities', sku: 'ELE-STR-030', stock: 12, minStock: 5, price: 499, unit: 'Unit', status: 'Healthy', supplier: 'Syska Electronics Wholesalers' },
-  { id: 'PRD-031', orgId: 'org-001', name: 'Syska 9W Cool Daylight LED Bulbs (Pack of 4)', category: 'Electronics & Utilities', sku: 'ELE-BLB-031', stock: 28, minStock: 8, price: 320, unit: 'Pack of 4', status: 'Healthy', supplier: 'Syska Electronics Wholesalers' },
-  { id: 'PRD-032', orgId: 'org-001', name: 'Saffola Gold Pro Healthy Lifestyle Edible Oil 2L', category: 'Groceries & Staples', sku: 'GRO-SAF-032', stock: 17, minStock: 8, price: 390, unit: '2L Bottle', status: 'Healthy', supplier: 'Marico Wholesale Partners' }
+  { id: 'PRD-027', orgId: 'org-004', name: 'Duracell Ultra Alkaline AA Batteries (Pack of 8)', category: 'Electronics & Utilities', sku: 'ELE-BAT-027', stock: 22, minStock: 8, price: 360, unit: 'Blister Pack of 8', status: 'Healthy', supplier: 'Syska Electronics Wholesalers' },
+  { id: 'PRD-028', orgId: 'org-004', name: 'Portronics Konnect Pro Fast Type-C Cable 1.5m', category: 'Electronics & Utilities', sku: 'ELE-CBL-028', stock: 15, minStock: 5, price: 299, unit: 'Braided Cable', status: 'Healthy', supplier: 'Syska Electronics Wholesalers' },
+  { id: 'PRD-029', orgId: 'org-004', name: 'boAt Bassheads 100 Wired Earphones with Mic', category: 'Electronics & Utilities', sku: 'ELE-AUD-029', stock: 4, minStock: 6, price: 399, unit: 'Unit with Pouch', status: 'Low Stock', supplier: 'Imagine Marketing Hub' },
+  { id: 'PRD-030', orgId: 'org-004', name: 'SanDisk 64GB Ultra Dual USB 3.0 Pen Drive', category: 'Electronics & Utilities', sku: 'ELE-STR-030', stock: 12, minStock: 5, price: 499, unit: 'Unit', status: 'Healthy', supplier: 'Syska Electronics Wholesalers' },
+  { id: 'PRD-031', orgId: 'org-004', name: 'Syska 9W Cool Daylight LED Bulbs (Pack of 4)', category: 'Electronics & Utilities', sku: 'ELE-BLB-031', stock: 28, minStock: 8, price: 320, unit: 'Pack of 4', status: 'Healthy', supplier: 'Syska Electronics Wholesalers' },
+  { id: 'PRD-032', orgId: 'org-004', name: 'Saffola Gold Pro Healthy Lifestyle Edible Oil 2L', category: 'Groceries & Staples', sku: 'GRO-SAF-032', stock: 17, minStock: 8, price: 390, unit: '2L Bottle', status: 'Healthy', supplier: 'Marico Wholesale Partners' }
 ];
 
 export const INITIAL_SALES = [
@@ -1180,7 +1180,7 @@ export const INITIAL_SALES = [
 export const INITIAL_INVOICES = [
   {
     id: 'INV-2026-001',
-    orgId: 'org-001',
+    orgId: 'org-004',
     invoiceNumber: 'INV-2026-001',
     customer: 'Apex Tech Solutions',
     customerEmail: 'procure@apextech.in',
@@ -1200,7 +1200,7 @@ export const INITIAL_INVOICES = [
   },
   {
     id: 'INV-2026-002',
-    orgId: 'org-001',
+    orgId: 'org-004',
     invoiceNumber: 'INV-2026-002',
     customer: 'Horizon Residency Residents Welfare',
     customerEmail: 'rwa@horizonresidency.in',
@@ -1220,7 +1220,7 @@ export const INITIAL_INVOICES = [
   },
   {
     id: 'INV-2026-003',
-    orgId: 'org-001',
+    orgId: 'org-004',
     invoiceNumber: 'INV-2026-003',
     customer: 'CloudScale Co-Working Space',
     customerEmail: 'facility@cloudscale.io',
@@ -1240,7 +1240,7 @@ export const INITIAL_INVOICES = [
   },
   {
     id: 'INV-2026-004',
-    orgId: 'org-001',
+    orgId: 'org-004',
     invoiceNumber: 'INV-2026-004',
     customer: 'Sterling Cafe & Bakery',
     customerEmail: 'kitchen@sterlingcafe.in',
@@ -1260,7 +1260,7 @@ export const INITIAL_INVOICES = [
   },
   {
     id: 'INV-2026-005',
-    orgId: 'org-001',
+    orgId: 'org-004',
     invoiceNumber: 'INV-2026-005',
     customer: 'PrimeCare Daycare & Clinic',
     customerEmail: 'admin@primecare.org',
@@ -1280,13 +1280,13 @@ export const INITIAL_INVOICES = [
   },
   {
     id: 'INV-2026-006',
-    orgId: 'org-001',
+    orgId: 'org-004',
     invoiceNumber: 'INV-2026-006',
     customer: 'Nexus BioLabs',
     customerEmail: 'accounts@nexusbio.com',
     customerAddress: 'Bio-Innovation Park, Phase 1, Electronic City, Bengaluru',
     date: '2026-09-17',
-    dueDate: '2026-09-24',
+    dueDate: '2026-09-20',
     subtotal: 4739,
     tax: 853,
     total: 5592,
@@ -1300,7 +1300,7 @@ export const INITIAL_INVOICES = [
   },
   {
     id: 'INV-2026-007',
-    orgId: 'org-001',
+    orgId: 'org-004',
     invoiceNumber: 'INV-2026-007',
     customer: 'Zenith Logistics Hub',
     customerEmail: 'operations@zenithlog.com',
@@ -1321,7 +1321,7 @@ export const INITIAL_INVOICES = [
   },
   {
     id: 'INV-2026-008',
-    orgId: 'org-001',
+    orgId: 'org-004',
     invoiceNumber: 'INV-2026-008',
     customer: 'CloudScale Co-Working Space',
     customerEmail: 'facility@cloudscale.io',
@@ -1341,7 +1341,7 @@ export const INITIAL_INVOICES = [
   },
   {
     id: 'INV-2026-009',
-    orgId: 'org-001',
+    orgId: 'org-004',
     invoiceNumber: 'INV-2026-009',
     customer: 'Horizon Residency Residents Welfare',
     customerEmail: 'rwa@horizonresidency.in',
@@ -1361,7 +1361,7 @@ export const INITIAL_INVOICES = [
   },
   {
     id: 'INV-2026-010',
-    orgId: 'org-001',
+    orgId: 'org-004',
     invoiceNumber: 'INV-2026-010',
     customer: 'Indus Creative Studio',
     customerEmail: 'studio@indusart.com',
@@ -1381,7 +1381,7 @@ export const INITIAL_INVOICES = [
   },
   {
     id: 'INV-2026-011',
-    orgId: 'org-001',
+    orgId: 'org-004',
     invoiceNumber: 'INV-2026-011',
     customer: 'Sterling Cafe & Bakery',
     customerEmail: 'kitchen@sterlingcafe.in',
@@ -1402,7 +1402,7 @@ export const INITIAL_INVOICES = [
   },
   {
     id: 'INV-2026-012',
-    orgId: 'org-001',
+    orgId: 'org-004',
     invoiceNumber: 'INV-2026-012',
     customer: 'Apex Tech Solutions',
     customerEmail: 'procure@apextech.in',
@@ -1423,7 +1423,7 @@ export const INITIAL_INVOICES = [
   },
   {
     id: 'INV-2026-013',
-    orgId: 'org-001',
+    orgId: 'org-004',
     invoiceNumber: 'INV-2026-013',
     customer: 'PrimeCare Daycare & Clinic',
     customerEmail: 'admin@primecare.org',
@@ -1444,7 +1444,7 @@ export const INITIAL_INVOICES = [
   },
   {
     id: 'INV-2026-014',
-    orgId: 'org-001',
+    orgId: 'org-004',
     invoiceNumber: 'INV-2026-014',
     customer: 'Sunita & Deepak Verma',
     customerEmail: 'sunita.v@outlook.com',
@@ -1465,7 +1465,7 @@ export const INITIAL_INVOICES = [
   },
   {
     id: 'INV-2026-015',
-    orgId: 'org-001',
+    orgId: 'org-004',
     invoiceNumber: 'INV-2026-015',
     customer: 'Tanmay & Rhea Bhat',
     customerEmail: 'tanmay.bhat@mediaworks.com',
@@ -1486,7 +1486,7 @@ export const INITIAL_INVOICES = [
   },
   {
     id: 'INV-2026-016',
-    orgId: 'org-001',
+    orgId: 'org-004',
     invoiceNumber: 'INV-2026-016',
     customer: 'Shreya & Rohan Ghoshal',
     customerEmail: 'shreya.g@soundart.in',
@@ -1507,7 +1507,7 @@ export const INITIAL_INVOICES = [
   },
   {
     id: 'INV-2026-017',
-    orgId: 'org-001',
+    orgId: 'org-004',
     invoiceNumber: 'INV-2026-017',
     customer: 'Ramesh Patel',
     customerEmail: 'ramesh.patel@gmail.com',
@@ -1528,7 +1528,7 @@ export const INITIAL_INVOICES = [
   },
   {
     id: 'INV-2026-018',
-    orgId: 'org-001',
+    orgId: 'org-004',
     invoiceNumber: 'INV-2026-018',
     customer: 'Vikramaditya Hegde',
     customerEmail: 'v.hegde@techcorp.in',
@@ -1548,7 +1548,7 @@ export const INITIAL_INVOICES = [
   },
   {
     id: 'INV-2026-019',
-    orgId: 'org-001',
+    orgId: 'org-004',
     invoiceNumber: 'INV-2026-019',
     customer: 'Divya & Karthik Balaji',
     customerEmail: 'divya.balaji@gmail.com',
@@ -1569,7 +1569,7 @@ export const INITIAL_INVOICES = [
   },
   {
     id: 'INV-2026-020',
-    orgId: 'org-001',
+    orgId: 'org-004',
     invoiceNumber: 'INV-2026-020',
     customer: 'Rajesh & Kavitha Kumar',
     customerEmail: 'rajesh.k@gmail.com',
@@ -1591,73 +1591,73 @@ export const INITIAL_INVOICES = [
 ];
 
 export const INITIAL_SUPPLIERS = [
-  { id: 'SUP-001', orgId: 'org-001', name: 'Hindustan FMCG Distributors', contactPerson: 'Suresh Menon', phone: '+91 98450 12001', email: 'orders@hindustanfmcg.in', category: 'Personal Care & Detergents', productsSupplied: 'Surf Excel, Dove, Vim, Lifebuoy', paymentStatus: 'Cleared', pendingAmount: 0, rating: 4.9, leadTimeDays: 2 },
-  { id: 'SUP-002', orgId: 'org-001', name: 'ITC Agribusiness Supply', contactPerson: 'Rajeev Singhal', phone: '+91 98860 12002', email: 'sales@itcagri.com', category: 'Staples & Grains', productsSupplied: 'Aashirvaad Atta, Sunfeast, Bingo, Dark Fantasy', paymentStatus: 'Pending', pendingAmount: 34500, rating: 4.8, leadTimeDays: 3 },
-  { id: 'SUP-003', orgId: 'org-001', name: 'Nestle Wholesale Hub', contactPerson: 'Anand Kulkarni', phone: '+91 99001 12003', email: 'wholesale@nestle.in', category: 'Beverages & Dairy', productsSupplied: 'Nescafe Classic, Maggi, KitKat, Everyday', paymentStatus: 'Cleared', pendingAmount: 0, rating: 4.9, leadTimeDays: 2 },
-  { id: 'SUP-004', orgId: 'org-001', name: 'Amul Dairy Cooperative Logistics', contactPerson: 'Mahesh Patel', phone: '+91 97411 12004', email: 'bengaluru.depot@amul.coop', category: 'Dairy & Ghee', productsSupplied: 'Amul Ghee, Butter, Milk, Cheese, Paneer', paymentStatus: 'Due Soon', pendingAmount: 18200, rating: 4.9, leadTimeDays: 1 },
-  { id: 'SUP-005', orgId: 'org-001', name: 'Tata Consumer Products Vendor', contactPerson: 'Sneha Deshpande', phone: '+91 96112 12005', email: 'orders@tataconsumer.com', category: 'Tea, Salt & Pulses', productsSupplied: 'Tata Tea Gold, Tata Salt, Sampann Toor Dal', paymentStatus: 'Cleared', pendingAmount: 0, rating: 4.8, leadTimeDays: 2 },
-  { id: 'SUP-006', orgId: 'org-001', name: 'Adani Wilmar Distributors', contactPerson: 'Girish Shah', phone: '+91 94480 12006', email: 'distrib@adaniwilmar.in', category: 'Edible Oils & Soya', productsSupplied: 'Fortune Sunflower Oil, Fortune Mustard, Soya Chunks', paymentStatus: 'Pending', pendingAmount: 22400, rating: 4.7, leadTimeDays: 3 },
-  { id: 'SUP-007', orgId: 'org-001', name: 'Dabur Regional Distributors', contactPerson: 'Vikas Sharma', phone: '+91 98220 12007', email: 'south.orders@dabur.com', category: 'Health & Juices', productsSupplied: 'Dabur Honey, Real Juice, Chyawanprash', paymentStatus: 'Cleared', pendingAmount: 0, rating: 4.7, leadTimeDays: 2 },
-  { id: 'SUP-008', orgId: 'org-001', name: 'Syska Electronics Wholesalers', contactPerson: 'Nitin Agarwal', phone: '+91 99160 12008', email: 'wholesale@syskaelectro.in', category: 'Electronics & Lighting', productsSupplied: 'Syska LED Bulbs, Extension Boards, Duracell, Cables', paymentStatus: 'Cleared', pendingAmount: 0, rating: 4.6, leadTimeDays: 4 },
-  { id: 'SUP-009', orgId: 'org-001', name: 'Reckitt Benckiser Supply', contactPerson: 'Pooja Nair', phone: '+91 98451 12009', email: 'india.orders@reckitt.com', category: 'Sanitization & Health', productsSupplied: 'Dettol, Harpic, Lizol, Mortein', paymentStatus: 'Due Soon', pendingAmount: 14800, rating: 4.8, leadTimeDays: 2 },
-  { id: 'SUP-010', orgId: 'org-001', name: 'Godrej Consumer Products Hub', contactPerson: 'Farhan Merchant', phone: '+91 98861 12010', email: 'bengaluru@godrejcp.com', category: 'Household Insecticides', productsSupplied: 'Good Knight, Hit Sprays, Godrej No. 1 Soap', paymentStatus: 'Cleared', pendingAmount: 0, rating: 4.7, leadTimeDays: 3 },
-  { id: 'SUP-011', orgId: 'org-001', name: 'PepsiCo Food Logistics', contactPerson: 'Ramanathan Iyer', phone: '+91 99002 12011', email: 'pepsifoods.blore@pepsico.com', category: 'Snacks & Oats', productsSupplied: 'Lay\'s, Kurkure, Quaker Rolled Oats, Doritos', paymentStatus: 'Pending', pendingAmount: 11900, rating: 4.6, leadTimeDays: 2 },
-  { id: 'SUP-012', orgId: 'org-001', name: 'Mondelez India Wholesalers', contactPerson: 'Chetan Rao', phone: '+91 97412 12012', email: 'trade@mondelez.in', category: 'Chocolates & Biscuits', productsSupplied: 'Cadbury Silk, Oreo, Bournvita, 5-Star', paymentStatus: 'Cleared', pendingAmount: 0, rating: 4.9, leadTimeDays: 2 }
+  { id: 'SUP-001', orgId: 'org-004', name: 'Hindustan FMCG Distributors', contactPerson: 'Suresh Menon', phone: '+91 98450 12001', email: 'orders@hindustanfmcg.in', category: 'Personal Care & Detergents', productsSupplied: 'Surf Excel, Dove, Vim, Lifebuoy', paymentStatus: 'Cleared', pendingAmount: 0, rating: 4.9, leadTimeDays: 2 },
+  { id: 'SUP-002', orgId: 'org-004', name: 'ITC Agribusiness Supply', contactPerson: 'Rajeev Singhal', phone: '+91 98860 12002', email: 'sales@itcagri.com', category: 'Staples & Grains', productsSupplied: 'Aashirvaad Atta, Sunfeast, Bingo, Dark Fantasy', paymentStatus: 'Pending', pendingAmount: 34500, rating: 4.8, leadTimeDays: 3 },
+  { id: 'SUP-003', orgId: 'org-004', name: 'Nestle Wholesale Hub', contactPerson: 'Anand Kulkarni', phone: '+91 99001 12003', email: 'wholesale@nestle.in', category: 'Beverages & Dairy', productsSupplied: 'Nescafe Classic, Maggi, KitKat, Everyday', paymentStatus: 'Cleared', pendingAmount: 0, rating: 4.9, leadTimeDays: 2 },
+  { id: 'SUP-004', orgId: 'org-004', name: 'Amul Dairy Cooperative Logistics', contactPerson: 'Mahesh Patel', phone: '+91 97411 12004', email: 'bengaluru.depot@amul.coop', category: 'Dairy & Ghee', productsSupplied: 'Amul Ghee, Butter, Milk, Cheese, Paneer', paymentStatus: 'Due Soon', pendingAmount: 18200, rating: 4.9, leadTimeDays: 1 },
+  { id: 'SUP-005', orgId: 'org-004', name: 'Tata Consumer Products Vendor', contactPerson: 'Sneha Deshpande', phone: '+91 96112 12005', email: 'orders@tataconsumer.com', category: 'Tea, Salt & Pulses', productsSupplied: 'Tata Tea Gold, Tata Salt, Sampann Toor Dal', paymentStatus: 'Cleared', pendingAmount: 0, rating: 4.8, leadTimeDays: 2 },
+  { id: 'SUP-006', orgId: 'org-004', name: 'Adani Wilmar Distributors', contactPerson: 'Girish Shah', phone: '+91 94480 12006', email: 'distrib@adaniwilmar.in', category: 'Edible Oils & Soya', productsSupplied: 'Fortune Sunflower Oil, Fortune Mustard, Soya Chunks', paymentStatus: 'Pending', pendingAmount: 22400, rating: 4.7, leadTimeDays: 3 },
+  { id: 'SUP-007', orgId: 'org-004', name: 'Dabur Regional Distributors', contactPerson: 'Vikas Sharma', phone: '+91 98220 12007', email: 'south.orders@dabur.com', category: 'Health & Juices', productsSupplied: 'Dabur Honey, Real Juice, Chyawanprash', paymentStatus: 'Cleared', pendingAmount: 0, rating: 4.7, leadTimeDays: 2 },
+  { id: 'SUP-008', orgId: 'org-004', name: 'Syska Electronics Wholesalers', contactPerson: 'Nitin Agarwal', phone: '+91 99160 12008', email: 'wholesale@syskaelectro.in', category: 'Electronics & Lighting', productsSupplied: 'Syska LED Bulbs, Extension Boards, Duracell, Cables', paymentStatus: 'Cleared', pendingAmount: 0, rating: 4.6, leadTimeDays: 4 },
+  { id: 'SUP-009', orgId: 'org-004', name: 'Reckitt Benckiser Supply', contactPerson: 'Pooja Nair', phone: '+91 98451 12009', email: 'india.orders@reckitt.com', category: 'Sanitization & Health', productsSupplied: 'Dettol, Harpic, Lizol, Mortein', paymentStatus: 'Due Soon', pendingAmount: 14800, rating: 4.8, leadTimeDays: 2 },
+  { id: 'SUP-010', orgId: 'org-004', name: 'Godrej Consumer Products Hub', contactPerson: 'Farhan Merchant', phone: '+91 98861 12010', email: 'bengaluru@godrejcp.com', category: 'Household Insecticides', productsSupplied: 'Good Knight, Hit Sprays, Godrej No. 1 Soap', paymentStatus: 'Cleared', pendingAmount: 0, rating: 4.7, leadTimeDays: 3 },
+  { id: 'SUP-011', orgId: 'org-004', name: 'PepsiCo Food Logistics', contactPerson: 'Ramanathan Iyer', phone: '+91 99002 12011', email: 'pepsifoods.blore@pepsico.com', category: 'Snacks & Oats', productsSupplied: 'Lay\'s, Kurkure, Quaker Rolled Oats, Doritos', paymentStatus: 'Pending', pendingAmount: 11900, rating: 4.6, leadTimeDays: 2 },
+  { id: 'SUP-012', orgId: 'org-004', name: 'Mondelez India Wholesalers', contactPerson: 'Chetan Rao', phone: '+91 97412 12012', email: 'trade@mondelez.in', category: 'Chocolates & Biscuits', productsSupplied: 'Cadbury Silk, Oreo, Bournvita, 5-Star', paymentStatus: 'Cleared', pendingAmount: 0, rating: 4.9, leadTimeDays: 2 }
 ];
 
 export const INITIAL_PROJECTS = [
-  { id: 'PRJ-101', orgId: 'org-001', title: 'POS Barcode Scanner & Terminal Modernization', client: 'Internal Store Operations', budget: 140000, spent: 85000, progress: 75, deadline: '2026-09-30', status: 'Active', team: ['Siddharth Rao', 'Rajeshwari Iyer', 'Sunil Gowda'] },
-  { id: 'PRJ-102', orgId: 'org-001', title: 'WhatsApp Quick-Order & Local Delivery Pipeline', client: 'Indiranagar Customers Club', budget: 210000, spent: 180000, progress: 90, deadline: '2026-10-05', status: 'Active', team: ['Pooja Reddy', 'Anand Prakash', 'Siddharth Rao'] },
-  { id: 'PRJ-103', orgId: 'org-001', title: 'Commercial Cold Storage Walk-in Chiller Upgrade', client: 'Dairy & Fresh Produce Section', budget: 320000, spent: 290000, progress: 60, deadline: '2026-10-15', status: 'In Progress', team: ['Manoj Pillai', 'Deepak Thadani', 'Harish Babu'] },
-  { id: 'PRJ-104', orgId: 'org-001', title: 'Store Loyalty Points & Smart SMS Receipts Rollout', client: 'Customer Retention Initiative', budget: 85000, spent: 85000, progress: 100, deadline: '2026-09-15', status: 'Completed', team: ['Kavita Chawla', 'Pooja Reddy'] },
-  { id: 'PRJ-105', orgId: 'org-001', title: 'Electronic Shelf Labeling (ESL) Pilot Testing', client: 'Pricing Automation Initiative', budget: 180000, spent: 40000, progress: 30, deadline: '2026-11-01', status: 'Planning', team: ['Manoj Pillai', 'Siddharth Rao'] },
-  { id: 'PRJ-106', orgId: 'org-001', title: 'New Express Kiosk Setup (Koramangala 4th Block)', client: 'Expansion Committee', budget: 650000, spent: 120000, progress: 20, deadline: '2026-12-10', status: 'Planning', team: ['Rajeshwari Iyer', 'Kavita Chawla'] }
+  { id: 'PRJ-101', orgId: 'org-004', title: 'POS Barcode Scanner & Terminal Modernization', client: 'Internal Store Operations', budget: 140000, spent: 85000, progress: 75, deadline: '2026-09-30', status: 'Active', team: ['Siddharth Rao', 'Rajeshwari Iyer', 'Sunil Gowda'] },
+  { id: 'PRJ-102', orgId: 'org-004', title: 'WhatsApp Quick-Order & Local Delivery Pipeline', client: 'Indiranagar Customers Club', budget: 210000, spent: 180000, progress: 90, deadline: '2026-10-05', status: 'Active', team: ['Pooja Reddy', 'Anand Prakash', 'Siddharth Rao'] },
+  { id: 'PRJ-103', orgId: 'org-004', title: 'Commercial Cold Storage Walk-in Chiller Upgrade', client: 'Dairy & Fresh Produce Section', budget: 320000, spent: 290000, progress: 60, deadline: '2026-10-15', status: 'In Progress', team: ['Manoj Pillai', 'Deepak Thadani', 'Harish Babu'] },
+  { id: 'PRJ-104', orgId: 'org-004', title: 'Store Loyalty Points & Smart SMS Receipts Rollout', client: 'Customer Retention Initiative', budget: 85000, spent: 85000, progress: 100, deadline: '2026-09-15', status: 'Completed', team: ['Kavita Chawla', 'Pooja Reddy'] },
+  { id: 'PRJ-105', orgId: 'org-004', title: 'Electronic Shelf Labeling (ESL) Pilot Testing', client: 'Pricing Automation Initiative', budget: 180000, spent: 40000, progress: 30, deadline: '2026-11-01', status: 'Planning', team: ['Manoj Pillai', 'Siddharth Rao'] },
+  { id: 'PRJ-106', orgId: 'org-004', title: 'New Express Kiosk Setup (Koramangala 4th Block)', client: 'Expansion Committee', budget: 650000, spent: 120000, progress: 20, deadline: '2026-12-10', status: 'Planning', team: ['Rajeshwari Iyer', 'Kavita Chawla'] }
 ];
 
 export const INITIAL_APPOINTMENTS = [
-  { id: 'APT-001', orgId: 'org-001', clientName: 'Apex Tech Solutions (Suresh Kumar)', service: 'Monthly Bulk Pantry Order Review', staff: 'Rajeshwari Iyer', date: '2026-09-22', time: '11:00 AM', status: 'Confirmed', notes: 'Reviewing Q4 corporate discount tier and scheduled deliveries.' },
-  { id: 'APT-002', orgId: 'org-001', clientName: 'ITC Agribusiness Supply (Rajeev Singhal)', service: 'Quarterly Vendor Terms & Pricing Review', staff: 'Divya Nambiar', date: '2026-09-23', time: '02:30 PM', status: 'Confirmed', notes: 'Negotiating bulk margins on Aashirvaad Atta and Sunfeast lines.' },
-  { id: 'APT-003', orgId: 'org-001', clientName: 'Horizon Residency RWA (Col. Sanjeev Rao)', service: 'Society Bulk Purchase Contract Renewal', staff: 'Pooja Reddy', date: '2026-09-24', time: '10:00 AM', status: 'Confirmed', notes: 'Contract renewal for 320 resident families.' },
-  { id: 'APT-004', orgId: 'org-001', clientName: 'Syska Wholesalers (Nitin Agarwal)', service: 'Festive Season LED & Utility Display Setup', staff: 'Manoj Pillai', date: '2026-09-25', time: '04:00 PM', status: 'Pending', notes: 'Discussion on end-cap promotional placement in front aisle.' },
-  { id: 'APT-005', orgId: 'org-001', clientName: 'Amul Logistics (Mahesh Patel)', service: 'Cold Chain Delivery Schedule Audit', staff: 'Deepak Thadani', date: '2026-09-21', time: '09:30 AM', status: 'Completed', notes: 'Morning dairy arrival schedule optimized to 6:30 AM.' },
-  { id: 'APT-006', orgId: 'org-001', clientName: 'PrimeCare Daycare (Dr. Vivek Menon)', service: 'Sanitation Supplies Delivery Validation', staff: 'Divya Nambiar', date: '2026-09-20', time: '03:00 PM', status: 'Completed', notes: 'Reconciled September consignment and certified delivery.' }
+  { id: 'APT-001', orgId: 'org-004', clientName: 'Apex Tech Solutions (Suresh Kumar)', service: 'Monthly Bulk Pantry Order Review', staff: 'Rajeshwari Iyer', date: '2026-09-22', time: '11:00 AM', status: 'Confirmed', notes: 'Reviewing Q4 corporate discount tier and scheduled deliveries.' },
+  { id: 'APT-002', orgId: 'org-004', clientName: 'ITC Agribusiness Supply (Rajeev Singhal)', service: 'Quarterly Vendor Terms & Pricing Review', staff: 'Divya Nambiar', date: '2026-09-23', time: '02:30 PM', status: 'Confirmed', notes: 'Negotiating bulk margins on Aashirvaad Atta and Sunfeast lines.' },
+  { id: 'APT-003', orgId: 'org-004', clientName: 'Horizon Residency RWA (Col. Sanjeev Rao)', service: 'Society Bulk Purchase Contract Renewal', staff: 'Pooja Reddy', date: '2026-09-24', time: '10:00 AM', status: 'Confirmed', notes: 'Contract renewal for 320 resident families.' },
+  { id: 'APT-004', orgId: 'org-004', clientName: 'Syska Wholesalers (Nitin Agarwal)', service: 'Festive Season LED & Utility Display Setup', staff: 'Manoj Pillai', date: '2026-09-25', time: '04:00 PM', status: 'Pending', notes: 'Discussion on end-cap promotional placement in front aisle.' },
+  { id: 'APT-005', orgId: 'org-004', clientName: 'Amul Logistics (Mahesh Patel)', service: 'Cold Chain Delivery Schedule Audit', staff: 'Deepak Thadani', date: '2026-09-21', time: '09:30 AM', status: 'Completed', notes: 'Morning dairy arrival schedule optimized to 6:30 AM.' },
+  { id: 'APT-006', orgId: 'org-004', clientName: 'PrimeCare Daycare (Dr. Vivek Menon)', service: 'Sanitation Supplies Delivery Validation', staff: 'Divya Nambiar', date: '2026-09-20', time: '03:00 PM', status: 'Completed', notes: 'Reconciled September consignment and certified delivery.' }
 ];
 
 export const INITIAL_TASKS = [
-  { id: 'TSK-101', orgId: 'org-001', title: 'Complete Bi-Weekly Inventory Audit for Grocery Aisle 1 & 2', assignedTo: 'Manoj Pillai', department: 'Inventory & Stock', priority: 'High', deadline: '2026-09-23', status: 'In Progress', progress: 65 },
-  { id: 'TSK-102', orgId: 'org-001', title: 'Restock Out-of-Stock Lay\'s Chips & Good Knight Twin Vaporizers', assignedTo: 'Ravi Shankar', department: 'Inventory & Stock', priority: 'High', deadline: '2026-09-22', status: 'Pending', progress: 20 },
-  { id: 'TSK-103', orgId: 'org-001', title: 'Prepare GST GSTR-3B Filing for August-September Cycle', assignedTo: 'Kavita Chawla', department: 'Accounts & GST', priority: 'High', deadline: '2026-09-25', status: 'In Progress', progress: 80 },
-  { id: 'TSK-104', orgId: 'org-001', title: 'Update Firmware & Test Zebra 2D Barcode Scanners on POS 1 & 2', assignedTo: 'Siddharth Rao', department: 'IT & POS Systems', priority: 'Medium', deadline: '2026-09-24', status: 'Pending', progress: 0 },
-  { id: 'TSK-105', orgId: 'org-001', title: 'Call 5 VIP Corporate Accounts for Diwali Festive Gift Hamper Bookings', assignedTo: 'Pooja Reddy', department: 'Sales & Customer Care', priority: 'High', deadline: '2026-09-24', status: 'In Progress', progress: 50 },
-  { id: 'TSK-106', orgId: 'org-001', title: 'Reconcile Supplier Credit Ledgers with ITC & Adani Wilmar', assignedTo: 'Kavita Chawla', department: 'Accounts & GST', priority: 'High', deadline: '2026-09-26', status: 'In Progress', progress: 40 },
-  { id: 'TSK-107', orgId: 'org-001', title: 'Audit Fresh Dairy Expiry Dates in Chiller Display Section', assignedTo: 'Deepak Thadani', department: 'Store Operations', priority: 'High', deadline: '2026-09-21', status: 'Completed', progress: 100 },
-  { id: 'TSK-108', orgId: 'org-001', title: 'Print Promotional Price Tags for Weekend FMCG Flash Sale', assignedTo: 'Sunil Gowda', department: 'Billing & Cash', priority: 'Low', deadline: '2026-09-26', status: 'Pending', progress: 0 },
-  { id: 'TSK-109', orgId: 'org-001', title: 'Inspect Fire Extinguishers & Exit Doors for Annual Compliance', assignedTo: 'Harish Babu', department: 'Facility & Hygiene', priority: 'High', deadline: '2026-09-20', status: 'Overdue', progress: 30 },
-  { id: 'TSK-110', orgId: 'org-001', title: 'Process Monthly Staff Payroll and PF/ESI Deductions', assignedTo: 'Rajeshwari Iyer', department: 'Store Operations', priority: 'High', deadline: '2026-09-28', status: 'In Progress', progress: 70 },
-  { id: 'TSK-111', orgId: 'org-001', title: 'Verify Evening Cash Register Settlements & UPI Log Matches', assignedTo: 'Sunil Gowda', department: 'Billing & Cash', priority: 'High', deadline: '2026-09-21', status: 'Completed', progress: 100 },
-  { id: 'TSK-112', orgId: 'org-001', title: 'Setup Aisle End-Cap Promotion for Organic Spices', assignedTo: 'Karthik Raja', department: 'Inventory & Stock', priority: 'Medium', deadline: '2026-09-27', status: 'Pending', progress: 15 },
-  { id: 'TSK-113', orgId: 'org-001', title: 'Follow up on Overdue Invoice #INV-2026-006 with Nexus BioLabs', assignedTo: 'Kavita Chawla', department: 'Accounts & GST', priority: 'High', deadline: '2026-09-22', status: 'Pending', progress: 0 },
-  { id: 'TSK-114', orgId: 'org-001', title: 'Deep Clean & Sanitize Bakery & Fresh Produce Bins', assignedTo: 'Lakshmi Devi', department: 'Facility & Hygiene', priority: 'Medium', deadline: '2026-09-22', status: 'In Progress', progress: 85 },
-  { id: 'TSK-115', orgId: 'org-001', title: 'Review Customer Feedback from WhatsApp Feedback Bot', assignedTo: 'Pooja Reddy', department: 'Sales & Customer Care', priority: 'Low', deadline: '2026-09-27', status: 'Pending', progress: 0 }
+  { id: 'TSK-101', orgId: 'org-004', title: 'Complete Bi-Weekly Inventory Audit for Grocery Aisle 1 & 2', assignedTo: 'Manoj Pillai', department: 'Inventory & Stock', priority: 'High', deadline: '2026-09-23', status: 'In Progress', progress: 65 },
+  { id: 'TSK-102', orgId: 'org-004', title: 'Restock Out-of-Stock Lay\'s Chips & Good Knight Twin Vaporizers', assignedTo: 'Ravi Shankar', department: 'Inventory & Stock', priority: 'High', deadline: '2026-09-22', status: 'Pending', progress: 20 },
+  { id: 'TSK-103', orgId: 'org-004', title: 'Prepare GST GSTR-3B Filing for August-September Cycle', assignedTo: 'Kavita Chawla', department: 'Accounts & GST', priority: 'High', deadline: '2026-09-25', status: 'In Progress', progress: 80 },
+  { id: 'TSK-104', orgId: 'org-004', title: 'Update Firmware & Test Zebra 2D Barcode Scanners on POS 1 & 2', assignedTo: 'Siddharth Rao', department: 'IT & POS Systems', priority: 'Medium', deadline: '2026-09-24', status: 'Pending', progress: 0 },
+  { id: 'TSK-105', orgId: 'org-004', title: 'Call 5 VIP Corporate Accounts for Diwali Festive Gift Hamper Bookings', assignedTo: 'Pooja Reddy', department: 'Sales & Customer Care', priority: 'High', deadline: '2026-09-24', status: 'In Progress', progress: 50 },
+  { id: 'TSK-106', orgId: 'org-004', title: 'Reconcile Supplier Credit Ledgers with ITC & Adani Wilmar', assignedTo: 'Kavita Chawla', department: 'Accounts & GST', priority: 'High', deadline: '2026-09-26', status: 'In Progress', progress: 40 },
+  { id: 'TSK-107', orgId: 'org-004', title: 'Audit Fresh Dairy Expiry Dates in Chiller Display Section', assignedTo: 'Deepak Thadani', department: 'Store Operations', priority: 'High', deadline: '2026-09-21', status: 'Completed', progress: 100 },
+  { id: 'TSK-108', orgId: 'org-004', title: 'Print Promotional Price Tags for Weekend FMCG Flash Sale', assignedTo: 'Sunil Gowda', department: 'Billing & Cash', priority: 'Low', deadline: '2026-09-26', status: 'Pending', progress: 0 },
+  { id: 'TSK-109', orgId: 'org-004', title: 'Inspect Fire Extinguishers & Exit Doors for Annual Compliance', assignedTo: 'Harish Babu', department: 'Facility & Hygiene', priority: 'High', deadline: '2026-09-20', status: 'Overdue', progress: 30 },
+  { id: 'TSK-110', orgId: 'org-004', title: 'Process Monthly Staff Payroll and PF/ESI Deductions', assignedTo: 'Rajeshwari Iyer', department: 'Store Operations', priority: 'High', deadline: '2026-09-28', status: 'In Progress', progress: 70 },
+  { id: 'TSK-111', orgId: 'org-004', title: 'Verify Evening Cash Register Settlements & UPI Log Matches', assignedTo: 'Sunil Gowda', department: 'Billing & Cash', priority: 'High', deadline: '2026-09-21', status: 'Completed', progress: 100 },
+  { id: 'TSK-112', orgId: 'org-004', title: 'Setup Aisle End-Cap Promotion for Organic Spices', assignedTo: 'Karthik Raja', department: 'Inventory & Stock', priority: 'Medium', deadline: '2026-09-27', status: 'Pending', progress: 15 },
+  { id: 'TSK-113', orgId: 'org-004', title: 'Follow up on Overdue Invoice #INV-2026-006 with Nexus BioLabs', assignedTo: 'Kavita Chawla', department: 'Accounts & GST', priority: 'High', deadline: '2026-09-22', status: 'Pending', progress: 0 },
+  { id: 'TSK-114', orgId: 'org-004', title: 'Deep Clean & Sanitize Bakery & Fresh Produce Bins', assignedTo: 'Lakshmi Devi', department: 'Facility & Hygiene', priority: 'Medium', deadline: '2026-09-22', status: 'In Progress', progress: 85 },
+  { id: 'TSK-115', orgId: 'org-004', title: 'Review Customer Feedback from WhatsApp Feedback Bot', assignedTo: 'Pooja Reddy', department: 'Sales & Customer Care', priority: 'Low', deadline: '2026-09-27', status: 'Pending', progress: 0 }
 ];
 
 export const INITIAL_EXPENSES = [
-  { id: 'EXP-501', orgId: 'org-001', title: 'Commercial Store Lease Rent (Indiranagar Facility)', category: 'Rent', amount: 85000, date: '2026-09-01', status: 'Paid', paymentRef: 'RNT-BLR-0901' },
-  { id: 'EXP-502', orgId: 'org-001', title: 'Store Staff & Management Monthly Salaries', category: 'Salary', amount: 145000, date: '2026-09-02', status: 'Paid', paymentRef: 'SAL-SEP-02' },
-  { id: 'EXP-503', orgId: 'org-001', title: 'BESCOM Commercial Power & Cold Storage Chiller Electricity', category: 'Electricity', amount: 24500, date: '2026-09-05', status: 'Paid', paymentRef: 'EB-BESCOM-09' },
-  { id: 'EXP-504', orgId: 'org-001', title: 'Local Social Media Ads & Weekend WhatsApp Promotional Broadcasts', category: 'Marketing', amount: 12400, date: '2026-09-08', status: 'Paid', paymentRef: 'MKT-META-901' },
-  { id: 'EXP-505', orgId: 'org-001', title: 'Store Delivery Van Diesel & Logistics Fuel Expenses', category: 'Transport', amount: 8900, date: '2026-09-10', status: 'Paid', paymentRef: 'TRN-FUEL-10' },
-  { id: 'EXP-506', orgId: 'org-001', title: 'Walk-in Chiller & Air Conditioning Unit Quarterly AMC', category: 'Maintenance', amount: 6800, date: '2026-09-12', status: 'Paid', paymentRef: 'MNT-HVAC-12' },
-  { id: 'EXP-507', orgId: 'org-001', title: 'High-Speed ACT Fibernet Dual Leased Line (300 Mbps)', category: 'Other', amount: 3500, date: '2026-09-03', status: 'Paid', paymentRef: 'NET-ACT-03' },
-  { id: 'EXP-508', orgId: 'org-001', title: 'Biodegradable Carry Bags & Packaging Paper Pouches', category: 'Maintenance', amount: 5200, date: '2026-09-14', status: 'Paid', paymentRef: 'PKG-BAGS-14' },
-  { id: 'EXP-509', orgId: 'org-001', title: 'POS Thermal Receipt Rolls (Box of 100 Rolls)', category: 'Other', amount: 2400, date: '2026-09-15', status: 'Paid', paymentRef: 'POS-ROLLS-15' },
-  { id: 'EXP-510', orgId: 'org-001', title: 'Print Newspaper Flyers for Indiranagar & Domlur Homes', category: 'Marketing', amount: 7600, date: '2026-09-16', status: 'Paid', paymentRef: 'PRT-FLY-16' },
-  { id: 'EXP-511', orgId: 'org-001', title: 'Drinking Water Dispenser 20L Cans & Pantry Essentials', category: 'Maintenance', amount: 1800, date: '2026-09-17', status: 'Paid', paymentRef: 'MNT-WTR-17' },
-  { id: 'EXP-512', orgId: 'org-001', title: 'Commercial Trade License & Municipal Tax Installment', category: 'Other', amount: 6500, date: '2026-09-18', status: 'Pending', paymentRef: 'GOV-BBMP-18' },
-  { id: 'EXP-513', orgId: 'org-001', title: 'SMARTORA Enterprise Cloud SaaS Subscription', category: 'Other', amount: 4999, date: '2026-09-04', status: 'Paid', paymentRef: 'SFT-SMART-04' },
-  { id: 'EXP-514', orgId: 'org-001', title: 'Emergency Electrician & Display Lighting Wiring Repair', category: 'Electricity', amount: 2800, date: '2026-09-19', status: 'Paid', paymentRef: 'ELC-RPR-19' },
-  { id: 'EXP-515', orgId: 'org-001', title: 'Store Delivery Partner Incentive Allowances', category: 'Transport', amount: 4200, date: '2026-09-20', status: 'Paid', paymentRef: 'TRN-INC-20' },
-  { id: 'EXP-516', orgId: 'org-001', title: 'CCTV Cloud Backup & Loss Prevention Security Subscription', category: 'Other', amount: 3200, date: '2026-09-05', status: 'Paid', paymentRef: 'SEC-CAM-05' }
+  { id: 'EXP-501', orgId: 'org-004', title: 'Commercial Store Lease Rent (Indiranagar Facility)', category: 'Rent', amount: 85000, date: '2026-09-01', status: 'Paid', paymentRef: 'RNT-BLR-0901' },
+  { id: 'EXP-502', orgId: 'org-004', title: 'Store Staff & Management Monthly Salaries', category: 'Salary', amount: 145000, date: '2026-09-02', status: 'Paid', paymentRef: 'SAL-SEP-02' },
+  { id: 'EXP-503', orgId: 'org-004', title: 'BESCOM Commercial Power & Cold Storage Chiller Electricity', category: 'Electricity', amount: 24500, date: '2026-09-05', status: 'Paid', paymentRef: 'EB-BESCOM-09' },
+  { id: 'EXP-504', orgId: 'org-004', title: 'Local Social Media Ads & Weekend WhatsApp Promotional Broadcasts', category: 'Marketing', amount: 12400, date: '2026-09-08', status: 'Paid', paymentRef: 'MKT-META-901' },
+  { id: 'EXP-505', orgId: 'org-004', title: 'Store Delivery Van Diesel & Logistics Fuel Expenses', category: 'Transport', amount: 8900, date: '2026-09-10', status: 'Paid', paymentRef: 'TRN-FUEL-10' },
+  { id: 'EXP-506', orgId: 'org-004', title: 'Walk-in Chiller & Air Conditioning Unit Quarterly AMC', category: 'Maintenance', amount: 6800, date: '2026-09-12', status: 'Paid', paymentRef: 'MNT-HVAC-12' },
+  { id: 'EXP-507', orgId: 'org-004', title: 'High-Speed ACT Fibernet Dual Leased Line (300 Mbps)', category: 'Other', amount: 3500, date: '2026-09-03', status: 'Paid', paymentRef: 'NET-ACT-03' },
+  { id: 'EXP-508', orgId: 'org-004', title: 'Biodegradable Carry Bags & Packaging Paper Pouches', category: 'Maintenance', amount: 5200, date: '2026-09-14', status: 'Paid', paymentRef: 'PKG-BAGS-14' },
+  { id: 'EXP-509', orgId: 'org-004', title: 'POS Thermal Receipt Rolls (Box of 100 Rolls)', category: 'Other', amount: 2400, date: '2026-09-15', status: 'Paid', paymentRef: 'POS-ROLLS-15' },
+  { id: 'EXP-510', orgId: 'org-004', title: 'Print Newspaper Flyers for Indiranagar & Domlur Homes', category: 'Marketing', amount: 7600, date: '2026-09-16', status: 'Paid', paymentRef: 'PRT-FLY-16' },
+  { id: 'EXP-511', orgId: 'org-004', title: 'Drinking Water Dispenser 20L Cans & Pantry Essentials', category: 'Maintenance', amount: 1800, date: '2026-09-17', status: 'Paid', paymentRef: 'MNT-WTR-17' },
+  { id: 'EXP-512', orgId: 'org-004', title: 'Commercial Trade License & Municipal Tax Installment', category: 'Other', amount: 6500, date: '2026-09-18', status: 'Pending', paymentRef: 'GOV-BBMP-18' },
+  { id: 'EXP-513', orgId: 'org-004', title: 'SMARTORA Enterprise Cloud SaaS Subscription', category: 'Other', amount: 4999, date: '2026-09-04', status: 'Paid', paymentRef: 'SFT-SMART-04' },
+  { id: 'EXP-514', orgId: 'org-004', title: 'Emergency Electrician & Display Lighting Wiring Repair', category: 'Electricity', amount: 2800, date: '2026-09-19', status: 'Paid', paymentRef: 'ELC-RPR-19' },
+  { id: 'EXP-515', orgId: 'org-004', title: 'Store Delivery Partner Incentive Allowances', category: 'Transport', amount: 4200, date: '2026-09-20', status: 'Paid', paymentRef: 'TRN-INC-20' },
+  { id: 'EXP-516', orgId: 'org-004', title: 'CCTV Cloud Backup & Loss Prevention Security Subscription', category: 'Other', amount: 3200, date: '2026-09-05', status: 'Paid', paymentRef: 'SEC-CAM-05' }
 ];
 
 export const INITIAL_AUTOMATION_RULES = [
@@ -1762,7 +1762,7 @@ export const INITIAL_AUTOMATION_RULES = [
 export const INITIAL_NOTIFICATIONS = [
   {
     id: 'NOTIF-001',
-    orgId: 'org-001',
+    orgId: 'org-004',
     type: 'Inventory Alert',
     title: 'Critical Out-of-Stock: Lay\'s & Good Knight',
     message: 'Lay\'s Spanish Tomato Tango (50g) and Good Knight Vaporizers reached 0 units. Automated reorder flagged.',
@@ -1773,7 +1773,7 @@ export const INITIAL_NOTIFICATIONS = [
   },
   {
     id: 'NOTIF-002',
-    orgId: 'org-001',
+    orgId: 'org-004',
     type: 'Payment Alert',
     title: 'Overdue Invoice #INV-2026-006 (Nexus BioLabs)',
     message: 'Invoice #INV-2026-006 for ₹5,592 is past its due date. Automated reminder dispatched.',
@@ -1784,7 +1784,7 @@ export const INITIAL_NOTIFICATIONS = [
   },
   {
     id: 'NOTIF-003',
-    orgId: 'org-001',
+    orgId: 'org-004',
     type: 'Inventory Alert',
     title: 'Low Stock Warning: Fortune Oil & Head & Shoulders',
     message: 'Fortune Sunlite 5L (6 units remaining) and Head & Shoulders 650ml (1 unit remaining) are below minimum threshold.',
@@ -1795,7 +1795,7 @@ export const INITIAL_NOTIFICATIONS = [
   },
   {
     id: 'NOTIF-004',
-    orgId: 'org-001',
+    orgId: 'org-004',
     type: 'Sales Alert',
     title: 'High-Value Corporate Order Received',
     message: 'Apex Tech Solutions placed Order #ORD-7001 for ₹20,325. Dispatched via Express logistics.',
@@ -1806,7 +1806,7 @@ export const INITIAL_NOTIFICATIONS = [
   },
   {
     id: 'NOTIF-005',
-    orgId: 'org-001',
+    orgId: 'org-004',
     type: 'Task Alert',
     title: 'Task Overdue: Fire Extinguisher Compliance',
     message: 'Task "Inspect Fire Extinguishers & Exit Doors" was due yesterday. Escalated to Floor Supervisor.',
@@ -1817,7 +1817,7 @@ export const INITIAL_NOTIFICATIONS = [
   },
   {
     id: 'NOTIF-006',
-    orgId: 'org-001',
+    orgId: 'org-004',
     type: 'Automation Alert',
     title: 'Automation Rule Executed: VIP Upgrade',
     message: 'Rule "VIP Customer Auto-Enrollment" upgraded Tanmay Bhat to VIP Enterprise after lifetime spend crossed ₹1,00,000.',
@@ -1828,7 +1828,7 @@ export const INITIAL_NOTIFICATIONS = [
   },
   {
     id: 'NOTIF-007',
-    orgId: 'org-001',
+    orgId: 'org-004',
     type: 'Payment Alert',
     title: 'Payment Cleared: Horizon Residency RWA',
     message: 'Received ₹17,100 via UPI for Invoice #INV-2026-002. Account balanced.',
@@ -1839,7 +1839,7 @@ export const INITIAL_NOTIFICATIONS = [
   },
   {
     id: 'NOTIF-008',
-    orgId: 'org-001',
+    orgId: 'org-004',
     type: 'System Alert',
     title: 'Automated Cloud Database Snapshot',
     message: 'Encrypted daily backup snapshot completed (PostgreSQL 16, 2.4 GB) with 99.99% integrity score.',
@@ -1850,7 +1850,7 @@ export const INITIAL_NOTIFICATIONS = [
   },
   {
     id: 'NOTIF-009',
-    orgId: 'org-001',
+    orgId: 'org-004',
     type: 'Expense Alert',
     title: 'Monthly Rent Paid: Indiranagar Store',
     message: 'Store Lease payment of ₹85,000 logged and reconciled under Rent category.',
@@ -1861,7 +1861,7 @@ export const INITIAL_NOTIFICATIONS = [
   },
   {
     id: 'NOTIF-010',
-    orgId: 'org-001',
+    orgId: 'org-004',
     type: 'Procurement Alert',
     title: 'Supplier Consignment Due: ITC Agribusiness',
     message: 'Scheduled delivery of 55 sacks Aashirvaad Atta arriving tomorrow at 8:00 AM.',
@@ -1873,14 +1873,14 @@ export const INITIAL_NOTIFICATIONS = [
 ];
 
 export const INITIAL_STUDENTS = [
-  { id: 'STU-2024-001', name: 'Aarav Choudhury', email: 'aarav.c@campus.edu', department: 'Computer Science', year: '4th Year', attendance: 94, status: 'Regular', gpa: '3.9' },
-  { id: 'STU-2024-002', name: 'Diya Raghavan', email: 'diya.r@campus.edu', department: 'Information Technology', year: '3rd Year', attendance: 68, status: 'At Risk', gpa: '2.8' },
-  { id: 'STU-2024-003', name: 'Ishaan Gupta', email: 'ishaan.g@campus.edu', department: 'Mechanical Engineering', year: '2nd Year', attendance: 88, status: 'Regular', gpa: '3.4' },
-  { id: 'STU-2024-004', name: 'Kavya Menon', email: 'kavya.m@campus.edu', department: 'Electronics & Comm.', year: '4th Year', attendance: 71, status: 'At Risk', gpa: '3.1' },
-  { id: 'STU-2024-005', name: 'Rishi Varma', email: 'rishi.v@campus.edu', department: 'Computer Science', year: '1st Year', attendance: 96, status: 'Regular', gpa: '4.0' },
-  { id: 'STU-2024-006', name: 'Ananya Sridhar', email: 'ananya.s@campus.edu', department: 'Business Admin', year: '3rd Year', attendance: 64, status: 'Critical Alert', gpa: '2.5' },
-  { id: 'STU-2024-007', name: 'Tanmay Bhat', email: 'tanmay.b@campus.edu', department: 'Electrical Engg.', year: '2nd Year', attendance: 82, status: 'Regular', gpa: '3.2' },
-  { id: 'STU-2024-008', name: 'Rhea Kapoor', email: 'rhea.k@campus.edu', department: 'Computer Science', year: '3rd Year', attendance: 91, status: 'Regular', gpa: '3.8' }
+  { id: 'STU-2024-001', orgId: 'org-003', name: 'Aarav Choudhury', email: 'aarav.c@campus.edu', department: 'Computer Science', year: '4th Year', attendance: 94, status: 'Regular', gpa: '3.9' },
+  { id: 'STU-2024-002', orgId: 'org-003', name: 'Diya Raghavan', email: 'diya.r@campus.edu', department: 'Information Technology', year: '3rd Year', attendance: 68, status: 'At Risk', gpa: '2.8' },
+  { id: 'STU-2024-003', orgId: 'org-003', name: 'Ishaan Gupta', email: 'ishaan.g@campus.edu', department: 'Mechanical Engineering', year: '2nd Year', attendance: 88, status: 'Regular', gpa: '3.4' },
+  { id: 'STU-2024-004', orgId: 'org-003', name: 'Kavya Menon', email: 'kavya.m@campus.edu', department: 'Electronics & Comm.', year: '4th Year', attendance: 71, status: 'At Risk', gpa: '3.1' },
+  { id: 'STU-2024-005', orgId: 'org-003', name: 'Rishi Varma', email: 'rishi.v@campus.edu', department: 'Computer Science', year: '1st Year', attendance: 96, status: 'Regular', gpa: '4.0' },
+  { id: 'STU-2024-006', orgId: 'org-003', name: 'Ananya Sridhar', email: 'ananya.s@campus.edu', department: 'Business Admin', year: '3rd Year', attendance: 64, status: 'Critical Alert', gpa: '2.5' },
+  { id: 'STU-2024-007', orgId: 'org-003', name: 'Tanmay Bhat', email: 'tanmay.b@campus.edu', department: 'Electrical Engg.', year: '2nd Year', attendance: 82, status: 'Regular', gpa: '3.2' },
+  { id: 'STU-2024-008', orgId: 'org-003', name: 'Rhea Kapoor', email: 'rhea.k@campus.edu', department: 'Computer Science', year: '3rd Year', attendance: 91, status: 'Regular', gpa: '3.8' }
 ];
 
 export const INITIAL_DEPARTMENTS = [
@@ -2117,21 +2117,21 @@ export const INITIAL_SUBSCRIPTIONS = [
 ];
 
 export const INITIAL_ATTENDANCE_LOGS = [
-  { id: 'ATT-001', name: 'Rajeshwari Iyer', department: 'Store Operations', date: '2026-09-21', status: 'Present', percentage: 98 },
-  { id: 'ATT-002', name: 'Manoj Pillai', department: 'Inventory & Stock', date: '2026-09-21', status: 'Present', percentage: 94 },
-  { id: 'ATT-003', name: 'Sunil Gowda', department: 'Billing & Cash', date: '2026-09-21', status: 'Present', percentage: 96 },
-  { id: 'ATT-004', name: 'Kavita Chawla', department: 'Accounts & GST', date: '2026-09-21', status: 'Present', percentage: 95 },
-  { id: 'ATT-005', name: 'Deepak Thadani', department: 'Store Operations', date: '2026-09-21', status: 'Present', percentage: 90 },
-  { id: 'ATT-006', name: 'Meena Kumari', department: 'Billing & Cash', date: '2026-09-21', status: 'Present', percentage: 92 },
-  { id: 'ATT-007', name: 'Ravi Shankar', department: 'Inventory & Stock', date: '2026-09-21', status: 'Present', percentage: 88 },
-  { id: 'ATT-008', name: 'Pooja Reddy', department: 'Sales & Customer Care', date: '2026-09-21', status: 'Present', percentage: 97 },
-  { id: 'ATT-009', name: 'Anand Prakash', department: 'Dispatch & Delivery', date: '2026-09-21', status: 'Present', percentage: 89 },
-  { id: 'ATT-010', name: 'Divya Nambiar', department: 'Procurement', date: '2026-09-21', status: 'Present', percentage: 95 },
-  { id: 'ATT-011', name: 'Siddharth Rao', department: 'IT & POS Systems', date: '2026-09-21', status: 'Present', percentage: 93 },
-  { id: 'ATT-012', name: 'Karthik Raja', department: 'Inventory & Stock', date: '2026-09-21', status: 'Present', percentage: 91 },
-  { id: 'ATT-013', name: 'Naveen Kumar', department: 'Billing & Cash', date: '2026-09-21', status: 'Present', percentage: 94 },
-  { id: 'ATT-014', name: 'Lakshmi Devi', department: 'Facility & Hygiene', date: '2026-09-21', status: 'Present', percentage: 96 },
-  { id: 'ATT-015', name: 'Harish Babu', department: 'Facility & Hygiene', date: '2026-09-21', status: 'Present', percentage: 94 }
+  { id: 'ATT-001', orgId: 'org-004', name: 'Rajeshwari Iyer', department: 'Store Operations', date: '2026-09-21', status: 'Present', percentage: 98 },
+  { id: 'ATT-002', orgId: 'org-004', name: 'Manoj Pillai', department: 'Inventory & Stock', date: '2026-09-21', status: 'Present', percentage: 94 },
+  { id: 'ATT-003', orgId: 'org-004', name: 'Sunil Gowda', department: 'Billing & Cash', date: '2026-09-21', status: 'Present', percentage: 96 },
+  { id: 'ATT-004', orgId: 'org-004', name: 'Kavita Chawla', department: 'Accounts & GST', date: '2026-09-21', status: 'Present', percentage: 95 },
+  { id: 'ATT-005', orgId: 'org-004', name: 'Deepak Thadani', department: 'Store Operations', date: '2026-09-21', status: 'Present', percentage: 90 },
+  { id: 'ATT-006', orgId: 'org-004', name: 'Meena Kumari', department: 'Billing & Cash', date: '2026-09-21', status: 'Present', percentage: 92 },
+  { id: 'ATT-007', orgId: 'org-004', name: 'Ravi Shankar', department: 'Inventory & Stock', date: '2026-09-21', status: 'Present', percentage: 88 },
+  { id: 'ATT-008', orgId: 'org-004', name: 'Pooja Reddy', department: 'Sales & Customer Care', date: '2026-09-21', status: 'Present', percentage: 97 },
+  { id: 'ATT-009', orgId: 'org-004', name: 'Anand Prakash', department: 'Dispatch & Delivery', date: '2026-09-21', status: 'Present', percentage: 89 },
+  { id: 'ATT-010', orgId: 'org-004', name: 'Divya Nambiar', department: 'Procurement', date: '2026-09-21', status: 'Present', percentage: 95 },
+  { id: 'ATT-011', orgId: 'org-004', name: 'Siddharth Rao', department: 'IT & POS Systems', date: '2026-09-21', status: 'Present', percentage: 93 },
+  { id: 'ATT-012', orgId: 'org-004', name: 'Karthik Raja', department: 'Inventory & Stock', date: '2026-09-21', status: 'Present', percentage: 91 },
+  { id: 'ATT-013', orgId: 'org-004', name: 'Naveen Kumar', department: 'Billing & Cash', date: '2026-09-21', status: 'Present', percentage: 94 },
+  { id: 'ATT-014', orgId: 'org-004', name: 'Lakshmi Devi', department: 'Facility & Hygiene', date: '2026-09-21', status: 'Present', percentage: 96 },
+  { id: 'ATT-015', orgId: 'org-004', name: 'Harish Babu', department: 'Facility & Hygiene', date: '2026-09-21', status: 'Present', percentage: 94 }
 ];
 
 export const AI_SUGGESTED_PROMPTS = [

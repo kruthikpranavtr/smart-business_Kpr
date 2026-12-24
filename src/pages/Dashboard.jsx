@@ -28,6 +28,7 @@ import {
   BedDouble,
   BookOpen
 } from 'lucide-react';
+import { worksWithRooms } from '../config/access';
 import StatCard from '../components/common/StatCard';
 import ChartCard from '../components/common/ChartCard';
 import AIInsightCard from '../components/ai/AIInsightCard';
@@ -37,6 +38,7 @@ import { useData } from '../context/DataContext';
 import { useAuth } from '../context/AuthContext';
 import { Line, Bar, Doughnut } from 'react-chartjs-2';
 import '../utils/chartConfig';
+import { completedSales, invoiceTotals, lastMonths, monthlyTotals, salesByCategory, shortMoney, weekdayAverages } from '../utils/metrics';
 
 import CollegeHODDashboard from './college/CollegeHODDashboard';
 import CollegeFacultyDashboard from './college/CollegeFacultyDashboard';
@@ -62,10 +64,13 @@ export default function Dashboard({ onNavigate }) {
     exams = [],
     rooms = [],
     reservations = [],
-    housekeeping = []
+    housekeeping = [],
+    expenses = [],
+    employees = [],
+    transactions = []
   } = useData();
 
-  const [timeframe, setTimeframe] = useState('Monthly');
+  const [monthCount, setMonthCount] = useState(6);
 
   const curr = currentOrganization?.currencySymbol || '₹';
   const orgType = currentOrganization?.type || 'Retail Shop';
@@ -80,7 +85,7 @@ export default function Dashboard({ onNavigate }) {
   if (currentUser?.role === 'STUDENT') {
     return <CollegeStudentDashboard onNavigate={onNavigate} />;
   }
-  if (orgType.includes('Hotel') || orgType.includes('Resort')) {
+  if (orgType.includes('Hotel') || orgType.includes('Resort') || worksWithRooms(currentUser)) {
     const deptLower = (currentUser?.department || '').toLowerCase();
     const desigLower = (currentUser?.designation || '').toLowerCase();
     if (deptLower.includes('front desk') || desigLower.includes('front desk') || desigLower.includes('receptionist')) {
@@ -98,19 +103,17 @@ export default function Dashboard({ onNavigate }) {
         {
           title: 'Enrolled Scholars',
           value: `${students.length}`,
-          change: '+4 New This Term',
-          isPositive: true,
-          subtitle: 'Active student roster',
+          change: `${students.filter(s => s.attendance !== null && s.attendance < 75).length} below 75%`,
+          isPositive: false,
+          subtitle: 'On the student list',
           icon: GraduationCap,
           color: 'blue',
           onClick: () => onNavigate('students')
         },
         {
           title: 'Faculty Mentors',
-          value: `${stats.totalUsers || 12}`,
-          change: 'Professors & Lecturers',
-          isPositive: true,
-          subtitle: 'Accredited teaching faculty',
+          value: `${employees.length}`,
+          subtitle: 'Teaching staff on record',
           icon: Users,
           color: 'sky',
           onClick: () => onNavigate('employees')
@@ -118,9 +121,9 @@ export default function Dashboard({ onNavigate }) {
         {
           title: 'Curriculum & Courses',
           value: `${courses.length} Programs`,
-          change: `${subjects.length} Modules`,
+          change: `${subjects.length} Subjects`,
           isPositive: true,
-          subtitle: 'Degree syllabus accredited',
+          subtitle: 'Degree programs',
           icon: BookOpen,
           color: 'emerald',
           onClick: () => onNavigate('academic')
@@ -128,9 +131,7 @@ export default function Dashboard({ onNavigate }) {
         {
           title: 'Scheduled Examinations',
           value: `${exams.length} Exams`,
-          change: 'Hall Tickets Issued',
-          isPositive: true,
-          subtitle: 'Mid-term & semester assessments',
+          subtitle: 'On the exam calendar',
           icon: Calendar,
           color: 'amber',
           onClick: () => onNavigate('academic')
@@ -187,41 +188,39 @@ export default function Dashboard({ onNavigate }) {
     if (orgType.includes('Company') || orgType.includes('Startup')) {
       return [
         {
-          title: 'Monthly Billed Revenue',
-          value: `${curr}${stats.revenue?.toLocaleString() || '24,50,000'}`,
-          change: '+22.5%',
-          isPositive: true,
-          subtitle: 'Enterprise SaaS & Cloud SOWs',
+          title: 'Sales, last 30 days',
+          value: shortMoney(stats.revenue, curr),
+          change: stats.revenueGrowth && `${stats.revenueGrowth.percent > 0 ? '+' : ''}${stats.revenueGrowth.percent}%`,
+          isPositive: stats.revenueGrowth?.up,
+          subtitle: stats.revenueGrowth ? 'against the 30 days before' : 'completed sales',
           icon: TrendingUp,
           color: 'blue',
           onClick: () => onNavigate('invoices')
         },
         {
           title: 'Active Client Projects',
-          value: `${stats.activeProjectsCount || 6}`,
-          change: '+2 New',
-          isPositive: true,
-          subtitle: 'Active deliverable milestones',
+          value: `${stats.activeProjectsCount}`,
+          subtitle: `${projects.length} projects in all`,
           icon: Layers,
           color: 'sky',
           onClick: () => onNavigate('projects')
         },
         {
-          title: 'Team Sprint Tasks',
-          value: `${stats.pendingTasksLive || 14}`,
-          change: `${stats.overdueTasksLive || 1} Overdue`,
-          isPositive: false,
-          subtitle: 'Sprint velocity at 91%',
+          title: 'Open Tasks',
+          value: `${stats.pendingTasksLive + stats.overdueTasksLive}`,
+          change: `${stats.overdueTasksLive} Overdue`,
+          isPositive: stats.overdueTasksLive === 0,
+          subtitle: `${stats.completedTasksLive} finished so far`,
           icon: CheckSquare,
           color: 'amber',
           onClick: () => onNavigate('tasks')
         },
         {
-          title: 'Smart Automations',
-          value: `${stats.activeRulesCount || 7} Rules`,
-          change: '99.9% SLA',
+          title: 'Automation Rules',
+          value: `${stats.activeRulesCount} on`,
+          change: `${stats.automationRuns} actions`,
           isPositive: true,
-          subtitle: 'Automated workflow triggers online',
+          subtitle: 'Watching your records',
           icon: Zap,
           color: 'emerald',
           onClick: () => onNavigate('automation')
@@ -232,41 +231,39 @@ export default function Dashboard({ onNavigate }) {
     if (orgType.includes('Restaurant')) {
       return [
         {
-          title: "Monthly Dining Revenue",
-          value: `${curr}${stats.revenue?.toLocaleString() || '12,80,000'}`,
-          change: '+14.2%',
-          isPositive: true,
-          subtitle: 'Dine-in, Takeaway & Delivery',
+          title: 'Sales, last 30 days',
+          value: shortMoney(stats.revenue, curr),
+          change: stats.revenueGrowth && `${stats.revenueGrowth.percent > 0 ? '+' : ''}${stats.revenueGrowth.percent}%`,
+          isPositive: stats.revenueGrowth?.up,
+          subtitle: 'Dine-in and delivery',
           icon: TrendingUp,
           color: 'blue',
           onClick: () => onNavigate('sales')
         },
         {
           title: 'Table Reservations',
-          value: `${stats.upcomingAppointmentsCount || 8} Tables`,
-          change: '94% Occupancy',
-          isPositive: true,
-          subtitle: 'Booked for evening shift',
+          value: `${stats.upcomingAppointmentsCount} Tables`,
+          subtitle: 'Confirmed and waiting',
           icon: Calendar,
           color: 'sky',
           onClick: () => onNavigate('appointments')
         },
         {
           title: 'Kitchen Inventory Items',
-          value: `${stats.totalProducts || 24} Items`,
-          change: `${stats.lowStockCount || 3} Reorders`,
-          isPositive: false,
-          subtitle: 'Cold storage buffer healthy',
+          value: `${stats.totalProducts} Items`,
+          change: `${stats.lowStockCount} Low`,
+          isPositive: stats.lowStockCount === 0,
+          subtitle: `${stats.outOfStockCount} out of stock`,
           icon: Package,
           color: 'amber',
           onClick: () => onNavigate('inventory')
         },
         {
-          title: 'Automated Operations',
-          value: `${stats.activeRulesCount || 7} Rules`,
-          change: 'Active',
+          title: 'Automation Rules',
+          value: `${stats.activeRulesCount} on`,
+          change: `${stats.automationRuns} actions`,
           isPositive: true,
-          subtitle: 'End-of-day register reconciliation',
+          subtitle: 'Watching your records',
           icon: Zap,
           color: 'emerald',
           onClick: () => onNavigate('automation')
@@ -277,112 +274,94 @@ export default function Dashboard({ onNavigate }) {
     // Default: Retail Shop / Supermarket (e.g. ABC Retail Store)
     return [
       {
-        title: "Monthly Sales Revenue",
-        value: `${curr}${stats.revenue?.toLocaleString() || '8,45,000'}`,
-        change: currentOrganization?.stats?.monthlyGrowth || '+18.4%',
-        isPositive: true,
-        subtitle: `${sales.length} Orders processed`,
+        title: 'Sales, last 30 days',
+        value: shortMoney(stats.revenue, curr),
+        change: stats.revenueGrowth && `${stats.revenueGrowth.percent > 0 ? '+' : ''}${stats.revenueGrowth.percent}%`,
+        isPositive: stats.revenueGrowth?.up,
+        subtitle: stats.revenueGrowth ? 'against the 30 days before' : 'completed sales',
         icon: TrendingUp,
         color: 'blue',
         onClick: () => onNavigate('sales')
       },
       {
-        title: 'Invoiced Receivables',
-        value: `${curr}${stats.pendingInvoicesTotal?.toLocaleString() || '18,207'}`,
+        title: 'Open Invoices',
+        value: shortMoney(stats.pendingInvoicesTotal, curr),
         change: `${invoices.filter(i => i.status === 'Overdue').length} Overdue`,
         isPositive: false,
-        subtitle: 'Unpaid customer corporate balances',
+        subtitle: 'Invoices not paid yet',
         icon: Receipt,
         color: 'amber',
         onClick: () => onNavigate('invoices')
       },
       {
-        title: 'Active Inventory SKUs',
-        value: `${stats.totalProducts || 32} Products`,
-        change: `${stats.lowStockCount || 6} Low Stock`,
+        title: 'Products',
+        value: stats.totalProducts,
+        change: `${stats.lowStockCount} Low Stock`,
         isPositive: false,
-        subtitle: `${stats.outOfStockCount || 2} Out of stock items`,
+        subtitle: `${stats.outOfStockCount} out of stock`,
         icon: Package,
         color: 'rose',
         onClick: () => onNavigate('inventory')
       },
       {
-        title: 'Smart Automation Engine',
-        value: `${stats.activeRulesCount || 7} Rules`,
-        change: '142 Runs',
+        title: 'Automation Rules',
+        value: `${stats.activeRulesCount} on`,
+        change: `${stats.automationRuns} actions`,
         isPositive: true,
-        subtitle: 'Stock alerts & VIP enrollments',
+        subtitle: 'Watching your records',
         icon: Zap,
         color: 'emerald',
         onClick: () => onNavigate('automation')
       }
     ];
-  }, [stats, currentOrganization, orgType, curr, sales.length, invoices]);
+  }, [stats, currentOrganization, orgType, curr, sales, invoices, students, employees, courses, subjects, exams, rooms, reservations, housekeeping, projects]);
 
-  // Chart 1: Revenue vs Expenses
+  // The charts are worked out from the records of this business
+  const months = lastMonths(monthCount);
+  const income = sales.length
+    ? completedSales(sales).map(s => ({ date: s.date, amount: s.amount }))
+    : invoices.length
+      ? invoices.filter(i => i.status === 'Paid').map(i => ({ date: i.date, amount: i.total }))
+      : transactions.filter(t => t.transactionType === 'INCOME').map(t => ({ date: t.transactionDate, amount: t.amount }));
   const revenueExpensesData = {
-    labels: ['Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep'],
+    labels: months.map(m => m.label),
     datasets: [
       {
-        label: `Revenue (${curr})`,
-        data: [420000, 490000, 560000, 680000, 750000, 845000],
+        label: `Income (${curr})`,
+        data: monthlyTotals(income, r => r.amount, months),
         borderColor: '#2581eb',
         backgroundColor: 'rgba(37, 129, 235, 0.12)',
         fill: true,
-        tension: 0.4,
+        tension: 0.3,
         borderWidth: 2.5
       },
       {
-        label: `Operating Expenses (${curr})`,
-        data: [210000, 240000, 260000, 280000, 310000, 335000],
-        borderColor: '#f43f5e',
-        backgroundColor: 'rgba(244, 63, 94, 0.05)',
+        label: `Costs (${curr})`,
+        data: monthlyTotals(expenses, e => e.amount, months),
+        borderColor: '#e9660e',
+        backgroundColor: 'rgba(233, 102, 14, 0.05)',
         fill: true,
-        tension: 0.4,
+        tension: 0.3,
         borderWidth: 2
       }
     ]
   };
 
-  // Chart 2: Category Breakdown
+  const categories = salesByCategory(sales);
   const categoryChartData = {
-    labels: ['Groceries & Staples', 'Beverages & Snacks', 'Personal Care', 'Cleaning', 'Electronics'],
-    datasets: [
-      {
-        data: [38, 24, 18, 12, 8],
-        backgroundColor: ['#2581eb', '#e9660e', '#b95410', '#610bf5', '#f69a5c'],
-        borderWidth: 0
-      }
-    ]
+    labels: categories.map(([name]) => name),
+    datasets: [{ data: categories.map(([, amount]) => amount), backgroundColor: ['#2581eb', '#e9660e', '#7bb2f5', '#f69a5c', '#1b5fae', '#b95410', '#64748b'], borderWidth: 0 }]
   };
 
-  // Chart 3: Weekly Order Transactions
   const ordersTrendData = {
     labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
-    datasets: [
-      {
-        label: 'Orders Count',
-        data: [18, 22, 27, 25, 34, 48, 42],
-        backgroundColor: '#2581eb',
-        borderRadius: 8
-      }
-    ]
+    datasets: [{ label: curr, data: weekdayAverages(sales), backgroundColor: '#2581eb', borderRadius: 8 }]
   };
 
-  // Chart 4: Invoice Status Breakdown
+  const owed = invoiceTotals(invoices);
   const invoiceStatusData = {
     labels: ['Paid', 'Pending', 'Overdue'],
-    datasets: [
-      {
-        data: [
-          invoices.filter(i => i.status === 'Paid').length || 16,
-          invoices.filter(i => i.status === 'Pending').length || 4,
-          invoices.filter(i => i.status === 'Overdue').length || 2
-        ],
-        backgroundColor: ['#b95410', '#610bf5', '#f43f5e'],
-        borderWidth: 0
-      }
-    ]
+    datasets: [{ data: [owed.paidCount, owed.pendingCount, owed.overdueCount], backgroundColor: ['#2581eb', '#f69a5c', '#b95410'], borderWidth: 0 }]
   };
 
   // Quick action items based on enabled modules
@@ -512,7 +491,7 @@ export default function Dashboard({ onNavigate }) {
             value={card.value}
             change={card.change}
             isPositive={card.isPositive}
-            subtitle={card.subtitle}
+            subtext={card.subtitle}
             icon={card.icon}
             color={card.color}
             onClick={card.onClick}
@@ -529,22 +508,15 @@ export default function Dashboard({ onNavigate }) {
         {/* Revenue vs Expenses Line Chart */}
         <div className="lg:col-span-2">
           <ChartCard
-            title={`Financial Overview: Revenue vs Operating Expenses (${curr})`}
-            subtitle="Six-month cashflow velocity and margin trends"
+            title="Income and costs by month"
+            subtitle="The current month is not over yet"
             actions={
               <div className="flex items-center gap-1.5 p-1 bg-slate-100 dark:bg-slate-800 rounded-lg text-xs font-bold">
-                <button
-                  onClick={() => setTimeframe('Monthly')}
-                  className={`px-2 py-0.5 rounded ${timeframe === 'Monthly' ? 'bg-white dark:bg-slate-900 text-blue-600 shadow-2xs' : 'text-slate-500'}`}
-                >
-                  Monthly
-                </button>
-                <button
-                  onClick={() => setTimeframe('Quarterly')}
-                  className={`px-2 py-0.5 rounded ${timeframe === 'Quarterly' ? 'bg-white dark:bg-slate-900 text-blue-600 shadow-2xs' : 'text-slate-500'}`}
-                >
-                  Quarterly
-                </button>
+                {[3, 6].map(n => (
+                  <button key={n} onClick={() => setMonthCount(n)} aria-pressed={monthCount === n} className={`px-2 py-0.5 rounded ${monthCount === n ? 'bg-white dark:bg-slate-900 text-blue-600 shadow-2xs' : 'text-slate-500'}`}>
+                    {n} months
+                  </button>
+                ))}
               </div>
             }
           >
@@ -554,7 +526,8 @@ export default function Dashboard({ onNavigate }) {
                 options={{
                   responsive: true,
                   maintainAspectRatio: false,
-                  plugins: { legend: { position: 'top' } }
+                  plugins: { legend: { position: 'top' } },
+                  scales: { y: { beginAtZero: true } }
                 }}
               />
             </div>
@@ -562,10 +535,10 @@ export default function Dashboard({ onNavigate }) {
         </div>
 
         {/* Category Contribution Doughnut Chart */}
-        <div>
+        {sales.length > 0 && <div>
           <ChartCard
             title="Sales by Category"
-            subtitle="Product sales share this month"
+            subtitle="All completed sales"
           >
             <div className="h-64 sm:h-72 flex items-center justify-center">
               <Doughnut
@@ -578,13 +551,13 @@ export default function Dashboard({ onNavigate }) {
               />
             </div>
           </ChartCard>
-        </div>
+        </div>}
 
         {/* Weekly Transactions Bar Chart */}
-        <div className="lg:col-span-2">
+        {sales.length > 0 && <div className="lg:col-span-2">
           <ChartCard
-            title="Weekly Order Volume"
-            subtitle="Customer footfall & checkout transactions by day"
+            title="Average sales by weekday"
+            subtitle="Last 8 weeks"
           >
             <div className="h-60">
               <Bar
@@ -597,13 +570,13 @@ export default function Dashboard({ onNavigate }) {
               />
             </div>
           </ChartCard>
-        </div>
+        </div>}
 
         {/* Invoicing Status Doughnut */}
-        <div>
+        {invoices.length > 0 && <div>
           <ChartCard
             title="Invoice Payment Status"
-            subtitle="Breakdown of customer receivables"
+            subtitle="Number of invoices"
           >
             <div className="h-60 flex items-center justify-center">
               <Doughnut
@@ -616,7 +589,7 @@ export default function Dashboard({ onNavigate }) {
               />
             </div>
           </ChartCard>
-        </div>
+        </div>}
 
       </div>
 
@@ -624,7 +597,7 @@ export default function Dashboard({ onNavigate }) {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         
         {/* Recent Invoices / Sales Table */}
-        <div className="p-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+        {invoices.length > 0 && <div className="p-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between mb-4">
               <div>
@@ -677,10 +650,10 @@ export default function Dashboard({ onNavigate }) {
               ))}
             </div>
           </div>
-        </div>
+        </div>}
 
         {/* Low Stock & Inventory Action List */}
-        <div className="p-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+        {products.length > 0 && <div className="p-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between mb-4">
               <div>
@@ -728,7 +701,7 @@ export default function Dashboard({ onNavigate }) {
                 ))}
             </div>
           </div>
-        </div>
+        </div>}
 
       </div>
 

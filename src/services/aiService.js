@@ -4,6 +4,7 @@
 
 import { storageService } from './storageService';
 import { ROLES } from '../data/mockData';
+import { matchesTenant } from '../utils/tenantUtils';
 import { aiRouter } from './ai/aiRouter';
 import { ragService } from './ai/ragService';
 import { agentOrchestrator } from './ai/agentOrchestrator';
@@ -25,7 +26,7 @@ export const aiService = {
     const currentUser = storageService.getItem(keys.AUTH, null);
     const activeOrgId = storageService.getItem(keys.ACTIVE_ORG_ID, 'org-001');
     const orgs = storageService.getItem(keys.ORGANIZATIONS, []);
-    const currentOrg = orgs.find(o => o.id === activeOrgId) || orgs[0] || {
+    const currentOrg = orgs.find(o => matchesTenant(o, activeOrgId) || o.id === activeOrgId) || orgs[0] || {
       id: 'org-001',
       name: 'SMARTORA Tech Solutions',
       type: 'Technology & IT Services',
@@ -39,6 +40,8 @@ export const aiService = {
       department: currentUser?.department || 'Operations',
       department_id: currentUser?.department_id || null,
       organization_id: currentOrg.id,
+      organization: currentOrg,
+      organizationType: currentOrg.type,
       organizationName: currentOrg.name,
       currencySymbol: currentOrg.currencySymbol || '₹',
       ...context
@@ -114,7 +117,7 @@ export const aiService = {
         route: 'DATABASE_QUERY',
         badge: 'Live Database',
         color: 'blue',
-        text: `Invoicing telemetry for **${userContext.organizationName}**:\n\n• **Overdue Receivables**: **${curr}${invData.overdueTotal.toLocaleString('en-IN')}** (${invData.overdueCount} accounts: ${overdueClients || 'None'})\n• **Pending Invoices**: **${curr}${invData.pendingTotal.toLocaleString('en-IN')}** (${invData.pendingCount} invoices)\n• **Total Invoices on Record**: ${invData.totalInvoices} statements\n\nSmart Automation Rule **RUL-002** is configured to dispatch reminder emails for pending balances.`,
+        text: `Invoicing telemetry for **${userContext.organizationName}**:\n\n• **Overdue Receivables**: **${curr}${invData.overdueTotal.toLocaleString('en-IN')}** (${invData.overdueCount} accounts: ${overdueClients || 'None'})\n• **Pending Invoices**: **${curr}${invData.pendingTotal.toLocaleString('en-IN')}** (${invData.pendingCount} invoices)\n• **Total Invoices on Record**: ${invData.totalInvoices} statements\n\nThe rule "Overdue invoices" marks late invoices and makes an alert.`,
         actions: [
           { label: 'Review Invoices', page: 'invoices' },
           { label: 'Automation Rules', page: 'automation' }
@@ -122,7 +125,7 @@ export const aiService = {
       };
     }
 
-    // B. Sales, Revenue & Footfall (Strictly Tenant-Isolated: Company A ₹5,00,000, Company B ₹2,50,000)
+    // B. Sales, Revenue & Footfall 
     if (q.includes('revenue') || q.includes('sales') || q.includes('order') || q.includes('profit') || q.includes('turnover') || q.includes('income')) {
       const salesData = agentTools.getSales({}, userContext);
       const avgTicket = Math.round(salesData.totalRevenue / (salesData.count || 1));
@@ -131,7 +134,7 @@ export const aiService = {
         route: 'DATABASE_QUERY',
         badge: 'Live Database',
         color: 'blue',
-        text: `Financial turnover for **${userContext.organizationName}**:\n\n• **Total Sales Revenue**: **${curr}${salesData.totalRevenue.toLocaleString('en-IN')}** across ${salesData.count} transactions.\n• **Average Transaction Value**: ${curr}${avgTicket.toLocaleString('en-IN')} per order.\n• **Tenant Logical Isolation**: Strictly filtered to organization **${userContext.organizationName}** (${userContext.organization_id}). Zero cross-tenant leakage.`,
+        text: `Sales of **${userContext.organizationName}** in the last 30 days:\n\n• **Total**: **${curr}${salesData.totalRevenue.toLocaleString('en-IN')}** across ${salesData.count} transactions.\n• **Average order**: ${curr}${avgTicket.toLocaleString('en-IN')} per order.`,
         actions: [
           { label: 'View Sales Log', page: 'sales' },
           { label: 'Open Analytics', page: 'analytics' }
@@ -148,7 +151,7 @@ export const aiService = {
         route: 'DATABASE_QUERY',
         badge: 'Live Database',
         color: 'blue',
-        text: `Inventory health analysis for **${userContext.organizationName}**:\n\n• **Catalog Size**: ${invData.totalCatalog} registered SKUs\n• **Out of Stock**: ${invData.outOfStockCount} items\n• **Low Stock Warnings**: ${invData.lowStockCount} items (${lowNames || 'None currently'})\n\nAutomation Rule **RUL-001** automatically flags low-stock items for procurement replenishment.`,
+        text: `Inventory health analysis for **${userContext.organizationName}**:\n\n• **Catalog Size**: ${invData.totalCatalog} registered SKUs\n• **Out of Stock**: ${invData.outOfStockCount} items\n• **Low Stock Warnings**: ${invData.lowStockCount} items (${lowNames || 'None currently'})\n\nThe rule "Low stock" makes a restock task for each of them.`,
         actions: [
           { label: 'View Inventory List', page: 'inventory' },
           { label: 'Procurement Suppliers', page: 'suppliers' }
@@ -163,7 +166,7 @@ export const aiService = {
         route: 'DATABASE_QUERY',
         badge: 'Live Database',
         color: 'blue',
-        text: `Operating expense breakdown for **${userContext.organizationName}**:\n\n• **Total Recorded Expenses**: **${curr}${expData.totalExpenses.toLocaleString('en-IN')}**\n• **Top categories**: ${expData.topCategories.map(([name, sum]) => `${name} (${curr}${sum.toLocaleString('en-IN')})`).join(', ') || 'None'}`,
+        text: `Costs of **${userContext.organizationName}** in the last 30 days:\n\n• **Total Recorded Expenses**: **${curr}${expData.totalExpenses.toLocaleString('en-IN')}**\n• **Top categories**: ${expData.topCategories.map(([name, sum]) => `${name} (${curr}${sum.toLocaleString('en-IN')})`).join(', ') || 'None'}`,
         actions: [
           { label: 'Review Expenses Log', page: 'expenses' },
           { label: 'Export Financial Report', page: 'reports' }
@@ -181,7 +184,7 @@ export const aiService = {
         route: 'DATABASE_QUERY',
         badge: 'Academic Telemetry',
         color: 'indigo',
-        text: `Academic status for **${userContext.organizationName}**:\n\n• **Total Enrolled Scholars**: **${studData.totalStudents}** registered students\n• **Active Degree Programs**: **${crsData.totalCourses}** programs (${crsData.courses.map(c => c.name).join(', ') || 'N/A'})\n• **Recent Student Scholars**: ${topStudents || 'No students enrolled yet'}\n• **Tenant Logical Isolation**: Strictly filtered to campus organization **${userContext.organization_id}** with zero cross-tenant contamination.`,
+        text: `Academic status for **${userContext.organizationName}**:\n\n• **Total Enrolled Scholars**: **${studData.totalStudents}** registered students\n• **Active Degree Programs**: **${crsData.totalCourses}** programs (${crsData.courses.map(c => c.name).join(', ') || 'N/A'})\n• **Recent Student Scholars**: ${topStudents || 'No students enrolled yet'}`,
         actions: [
           { label: 'Academic Portal', page: 'academic' },
           { label: 'Enrolled Students', page: 'students' }
@@ -198,7 +201,7 @@ export const aiService = {
         route: 'DATABASE_QUERY',
         badge: 'Hospitality Telemetry',
         color: 'emerald',
-        text: `Hospitality operations status for **${userContext.organizationName}**:\n\n• **Total Room Inventory**: **${roomData.totalRooms}** keys\n• **Available Vacant**: **${roomData.availableCount}** rooms\n• **Currently Occupied**: **${roomData.occupiedCount}** suites (${roomData.occupancyRate}% occupancy)\n• **In Cleaning Turnover**: **${roomData.cleaningCount}** rooms\n• **Maintenance Hold**: **${roomData.maintenanceCount}** rooms\n• **Active Reservations**: **${resData.totalReservations}** bookings (${resData.confirmedCount} confirmed, ${resData.checkedInCount} checked-in)\n• **Data Isolation**: Strictly scoped to resort **${userContext.organization_id}**.`,
+        text: `Hospitality operations status for **${userContext.organizationName}**:\n\n• **Total Room Inventory**: **${roomData.totalRooms}** keys\n• **Available Vacant**: **${roomData.availableCount}** rooms\n• **Currently Occupied**: **${roomData.occupiedCount}** suites (${roomData.occupancyRate}% occupancy)\n• **In Cleaning Turnover**: **${roomData.cleaningCount}** rooms\n• **Maintenance Hold**: **${roomData.maintenanceCount}** rooms\n• **Active Reservations**: **${resData.totalReservations}** bookings (${resData.confirmedCount} confirmed, ${resData.checkedInCount} checked-in)`,
         actions: [
           { label: 'Front Desk Arrivals', page: 'front-desk' },
           { label: 'Room Matrix', page: 'rooms' },
@@ -263,7 +266,7 @@ export const aiService = {
       route: 'NORMAL_CHAT',
       badge: 'LLM Copilot',
       color: 'sky',
-      text: `Hello! I am your SMARTORA AI Intelligence Copilot for **${userContext.organizationName}**.\n\nHere is your current operational snapshot:\n• **Sales Revenue:** ${curr}${summaryData.revenue.toLocaleString('en-IN')}\n• **Overdue Invoices:** ${summaryData.overdueInvoices} accounts\n• **Low-Stock Warnings:** ${summaryData.lowStockProducts} SKUs\n• **Pending Tasks:** ${summaryData.pendingTasks} active\n\nYou can ask me:\n1. **RAG Knowledge:** _"What is our casual leave policy?"_ or _"Show our cloud SLA response times"_\n2. **Agentic Action:** _"Find low-stock products and create tasks"_ or _"Prepare a purchase order draft"_\n3. **Business Diagnostic:** _"Analyze my business and tell me what needs attention"_`,
+      text: `Hello! I am your SMARTORA AI Intelligence Copilot for **${userContext.organizationName}**.\n\nHere is your current operational snapshot:\n• **Sales, 30 days:** ${curr}${summaryData.revenue.toLocaleString('en-IN')}\n• **Overdue Invoices:** ${summaryData.overdueInvoices} accounts\n• **Low-Stock Warnings:** ${summaryData.lowStockProducts} SKUs\n• **Pending Tasks:** ${summaryData.pendingTasks} active\n\nYou can ask me:\n1. **RAG Knowledge:** _"What is our casual leave policy?"_ or _"Show our cloud SLA response times"_\n2. **Agentic Action:** _"Find low-stock products and create tasks"_ or _"Prepare a purchase order draft"_\n3. **Business Diagnostic:** _"Analyze my business and tell me what needs attention"_`,
       actions: [
         { label: 'Search Knowledge Base', page: 'knowledge-base' },
         { label: 'Agent Activity Console', page: 'agent-activity' },

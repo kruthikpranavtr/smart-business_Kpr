@@ -1,425 +1,152 @@
-// Advanced Analytics Page for SMARTORA
-import React, { useState } from 'react';
-import {
-  BarChart3,
-  TrendingUp,
-  GraduationCap,
-  Building,
-  Users,
-  Clock,
-  DollarSign,
-  CheckSquare,
-  Package,
-  Calendar,
-  Download,
-  Filter
-} from 'lucide-react';
+// Analytics page: every chart is worked out from the records of the business
+import React, { useMemo, useState } from 'react';
+import { AlertTriangle, BarChart3, CheckSquare, Clock, Download, GraduationCap, IndianRupee, Package, TrendingUp, Users } from 'lucide-react';
 import ChartCard from '../components/common/ChartCard';
 import StatCard from '../components/common/StatCard';
 import Button from '../components/common/Button';
 import { useData } from '../context/DataContext';
-import { useToast } from '../context/ToastContext';
-import { Line, Bar, Doughnut } from 'react-chartjs-2';
+import { attendanceSummary, completedSales, groupTotals, lastMonths, monthlyTotals, salesByCategory, shortMoney, taskSummary, weekdayAverages, weeklyTasks } from '../utils/metrics';
+import { Bar, Doughnut } from 'react-chartjs-2';
 import '../utils/chartConfig';
 
-export default function AnalyticsPage({ onNavigate }) {
-  const { stats, viewMode } = useData();
-  const { addToast } = useToast();
+const COLORS = ['#2581eb', '#e9660e', '#7bb2f5', '#f69a5c', '#1b5fae', '#b95410', '#b9d6fa', '#64748b'];
+const BASE = { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'top' } } };
+const PLAIN = { ...BASE, plugins: { legend: { display: false } } };
 
-  const [activeTab, setActiveTab] = useState('financial'); // 'financial' | 'academic' | 'tasks' | 'inventory' | 'users'
-  const [timeframe, setTimeframe] = useState('Monthly'); // 'Daily' | 'Weekly' | 'Monthly' | 'Yearly'
+const Nothing = ({ children }) => <div className="h-full flex items-center justify-center text-sm text-slate-500 text-center px-6">{children}</div>;
+
+export default function AnalyticsPage({ onNavigate }) {
+  const { sales, invoices, expenses, transactions, tasks, products, attendance, employees, students, customers, settings, stats, currentOrganization } = useData();
+  const curr = currentOrganization?.currencySymbol || '₹';
+  const threshold = settings.attendanceThreshold || 75;
+  const [monthCount, setMonthCount] = useState(6);
+  const [tab, setTab] = useState('financial');
+
+  const money = useMemo(() => {
+    const months = lastMonths(monthCount);
+    const income = sales.length ? completedSales(sales).map(s => ({ date: s.date, amount: s.amount }))
+      : invoices.length ? invoices.filter(i => i.status === 'Paid').map(i => ({ date: i.date, amount: i.total }))
+        : transactions.filter(t => t.transactionType === 'INCOME').map(t => ({ date: t.transactionDate, amount: t.amount }));
+    return { months, income: monthlyTotals(income, r => r.amount, months), costs: monthlyTotals(expenses, e => e.amount, months) };
+  }, [sales, invoices, transactions, expenses, monthCount]);
+  const work = useMemo(() => ({ ...taskSummary(tasks), weeks: weeklyTasks(tasks, 6) }), [tasks]);
+  const present = useMemo(() => attendanceSummary(attendance, threshold), [attendance, threshold]);
+  const stock = useMemo(() => groupTotals(products, p => p.category, p => p.price * p.stock), [products]);
+  const categories = useMemo(() => salesByCategory(sales), [sales]);
+  const weekdays = useMemo(() => weekdayAverages(sales), [sales]);
+
+  const profit = stats.revenue - stats.expenses;
+  const margin = stats.revenue ? Math.round((profit / stats.revenue) * 100) : null;
+  const best = present.byDepartment[0];
 
   const tabs = [
-    { id: 'financial', label: 'Financial Analytics', icon: DollarSign },
-    { id: 'academic', label: 'Attendance & Academic', icon: GraduationCap },
-    { id: 'tasks', label: 'Task & Sprint Velocity', icon: CheckSquare },
-    { id: 'inventory', label: 'Inventory & Supplies', icon: Package },
-    { id: 'users', label: 'User & Demographics', icon: Users }
+    { id: 'financial', label: 'Money', icon: IndianRupee },
+    { id: 'tasks', label: 'Tasks', icon: CheckSquare },
+    { id: 'attendance', label: 'Attendance', icon: GraduationCap },
+    ...(products.length ? [{ id: 'inventory', label: 'Stock', icon: Package }] : []),
+    { id: 'people', label: 'People', icon: Users }
   ];
-
-  // Financial Chart Data
-  const financialData = {
-    labels: ['May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct (Proj)'],
-    datasets: [
-      {
-        label: 'Gross Revenue (₹)',
-        data: [310000, 345000, 390000, 415000, 450000, 490000],
-        borderColor: '#b95410',
-        backgroundColor: 'rgba(185, 84, 16, 0.15)',
-        fill: true,
-        tension: 0.4
-      },
-      {
-        label: 'Disbursements (₹)',
-        data: [175000, 190000, 185000, 205000, 220000, 230000],
-        borderColor: '#f43f5e',
-        backgroundColor: 'rgba(244, 63, 94, 0.05)',
-        fill: true,
-        tension: 0.4
-      }
-    ]
-  };
-
-  // Academic / Attendance Data
-  const attendanceData = {
-    labels: ['Computer Science', 'Information Tech', 'Mechanical', 'ECE', 'MBA', 'Civil', 'Biotech'],
-    datasets: [
-      {
-        label: 'Present Attendance %',
-        data: [94.5, 91.2, 82.4, 88.0, 64.2, 73.0, 69.1],
-        backgroundColor: '#2581eb',
-        borderRadius: 6
-      },
-      {
-        label: 'Threshold Benchmark (75%)',
-        data: [75, 75, 75, 75, 75, 75, 75],
-        type: 'line',
-        borderColor: '#f43f5e',
-        borderDash: [5, 5],
-        borderWidth: 2,
-        pointRadius: 0
-      }
-    ]
-  };
-
-  // Tasks Sprint Data
-  const tasksSprintData = {
-    labels: ['Sprint 31', 'Sprint 32', 'Sprint 33', 'Sprint 34', 'Sprint 35', 'Sprint 36'],
-    datasets: [
-      {
-        label: 'Tasks Delivered',
-        data: [18, 22, 19, 26, 21, 24],
-        backgroundColor: '#e9660e',
-        borderRadius: 6
-      },
-      {
-        label: 'Backlog / Overdue',
-        data: [5, 4, 6, 2, 4, 3],
-        backgroundColor: '#f43f5e',
-        borderRadius: 6
-      }
-    ]
-  };
-
-  // Inventory Asset Distribution
-  const inventoryAssetData = {
-    labels: ['Hardware (Displays)', 'Networking Switch', 'AV Interactive Boards', 'Power & UPS', 'Lab Sensors', 'Office Ergonomics'],
-    datasets: [
-      {
-        data: [140000, 84000, 345000, 411000, 128250, 114000],
-        backgroundColor: ['#2581eb', '#e9660e', '#b95410', '#610bf5', '#f88538', '#1d74d8'],
-        borderWidth: 0
-      }
-    ]
-  };
-
-  // Users Demographics
-  const userGrowthTrend = {
-    labels: ['W1', 'W2', 'W3', 'W4', 'W5', 'W6', 'W7', 'W8'],
-    datasets: [
-      {
-        label: 'Daily Active Sessions',
-        data: [620, 710, 690, 780, 850, 890, 940, 986],
-        borderColor: '#2581eb',
-        backgroundColor: 'rgba(37, 129, 235, 0.12)',
-        fill: true,
-        tension: 0.3
-      }
-    ]
-  };
-
-  const chartOptions = {
-    responsive: true,
-    maintainAspectRatio: false,
-    plugins: {
-      legend: { position: 'top' }
-    }
-  };
 
   return (
     <div className="space-y-6">
-      {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900 dark:text-white">
-            Unified Analytics & Predictive Telemetry
-          </h1>
-          <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-            Cross-domain intelligence across Academic Attendance, Financials, Task Velocity & Supplies
-          </p>
+          <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Analytics</h1>
+          <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">Worked out live from the records of {currentOrganization?.name}.</p>
         </div>
-
-        <div className="flex items-center gap-3">
-          {/* Timeframe selector */}
-          <div className="flex items-center bg-slate-100 dark:bg-slate-800 p-1 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold">
-            {['Daily', 'Weekly', 'Monthly', 'Yearly'].map(t => (
-              <button
-                key={t}
-                onClick={() => setTimeframe(t)}
-                className={`px-3 py-1.5 rounded-lg transition-all ${
-                  timeframe === t
-                    ? 'bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-xs'
-                    : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
-                }`}
-              >
-                {t}
-              </button>
-            ))}
-          </div>
-
-          <Button
-            variant="gradient"
-            size="sm"
-            icon={Download}
-            onClick={() => onNavigate('reports')}
-            className="shadow-sm shadow-blue-500/20"
-          >
-            Export Reports
-          </Button>
-        </div>
+        <Button variant="gradient" size="sm" icon={Download} onClick={() => onNavigate('reports')}>Reports</Button>
       </div>
 
-      {/* Analytics Tabs Navigation */}
       <div className="flex items-center gap-2 overflow-x-auto pb-1 border-b border-slate-200 dark:border-slate-800">
-        {tabs.map((tab) => {
-          const Icon = tab.icon;
-          const isActive = activeTab === tab.id;
-          return (
-            <button
-              key={tab.id}
-              onClick={() => setActiveTab(tab.id)}
-              className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-all ${
-                isActive
-                  ? 'bg-blue-600 text-white shadow-sm'
-                  : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'
-              }`}
-            >
-              <Icon className="w-4 h-4" />
-              <span>{tab.label}</span>
-            </button>
-          );
-        })}
+        {tabs.map(t => (
+          <button key={t.id} onClick={() => setTab(t.id)} aria-pressed={tab === t.id} className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-all ${tab === t.id ? 'bg-blue-600 text-white shadow-sm' : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'}`}>
+            <t.icon className="w-4 h-4" /><span>{t.label}</span>
+          </button>
+        ))}
       </div>
 
-      {/* Tab Content 1: Financial Analytics */}
-      {activeTab === 'financial' && (
+      {tab === 'financial' && (
         <div className="space-y-6">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <StatCard
-              title="Net Operating Margin"
-              value="51.1%"
-              change="+4.2% QoQ"
-              isPositive={true}
-              icon={TrendingUp}
-              color="emerald"
-              subtext="Revenue ₹4.5L vs Exp ₹2.2L"
-            />
-            <StatCard
-              title="Gross Profit Margin"
-              value="₹2,30,000"
-              change="Strong surplus"
-              isPositive={true}
-              icon={DollarSign}
-              color="blue"
-              subtext="Positive net liquidity"
-            />
-            <StatCard
-              title="Projected Next Month"
-              value="₹4,90,000"
-              change="+8.8% growth"
-              isPositive={true}
-              icon={BarChart3}
-              color="cyan"
-              subtext="Pipeline orders confirmed"
-            />
+            <StatCard title="Income, 30 days" value={shortMoney(stats.revenue, curr)} icon={TrendingUp} color="emerald" change={stats.revenueGrowth && `${stats.revenueGrowth.percent > 0 ? '+' : ''}${stats.revenueGrowth.percent}%`} isPositive={stats.revenueGrowth?.up} subtext="against the 30 days before" />
+            <StatCard title="Costs, 30 days" value={shortMoney(stats.expenses, curr)} icon={BarChart3} color="amber" subtext="all recorded expenses" />
+            <StatCard title={profit >= 0 ? 'Left over' : 'Loss'} value={shortMoney(profit, curr)} icon={IndianRupee} color={profit >= 0 ? 'blue' : 'rose'} subtext={margin === null ? 'no income yet' : `${margin}% of the income`} />
           </div>
-
-          <ChartCard
-            title="Cash Flow & Operating Trajectory"
-            subtitle="6-Month revenue vs expense performance curves"
-          >
-            <div className="h-72">
-              <Line data={financialData} options={chartOptions} />
+          <ChartCard title="Income and costs by month" subtitle="The current month is not over yet" actions={
+            <div className="flex p-1 bg-slate-100 dark:bg-slate-800 rounded-lg text-xs font-bold">
+              {[3, 6].map(n => <button key={n} onClick={() => setMonthCount(n)} aria-pressed={monthCount === n} className={`px-2.5 py-1 rounded ${monthCount === n ? 'bg-white dark:bg-slate-900 text-blue-600' : 'text-slate-500'}`}>{n} months</button>)}
+            </div>}>
+            <div className="h-72"><Bar options={BASE} data={{ labels: money.months.map(m => m.label), datasets: [
+              { label: `Income (${curr})`, data: money.income, backgroundColor: '#2581eb', borderRadius: 6 }, { label: `Costs (${curr})`, data: money.costs, backgroundColor: '#e9660e', borderRadius: 6 }] }} /></div>
+          </ChartCard>
+          {sales.length > 0 && (
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <ChartCard title="Sales by category" subtitle="All completed sales"><div className="h-64"><Doughnut options={{ ...BASE, plugins: { legend: { position: 'bottom' } } }} data={{ labels: categories.map(([n]) => n), datasets: [{ data: categories.map(([, v]) => v), backgroundColor: COLORS, borderWidth: 0 }] }} /></div></ChartCard>
+              <ChartCard title="Average sales by weekday" subtitle="Last 8 weeks"><div className="h-64"><Bar options={PLAIN} data={{ labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], datasets: [{ label: curr, data: weekdays, backgroundColor: '#2581eb', borderRadius: 6 }] }} /></div></ChartCard>
             </div>
+          )}
+        </div>
+      )}
+
+      {tab === 'tasks' && (
+        <div className="space-y-6">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <StatCard title="Finished" value={work.completed} icon={CheckSquare} color="emerald" subtext={work.completionRate === null ? 'no tasks yet' : `${work.completionRate}% of all tasks`} />
+            <StatCard title="Finished on time" value={work.onTimeRate === null ? '–' : `${work.onTimeRate}%`} icon={Clock} color="blue" subtext="of the finished tasks with a deadline" />
+            <StatCard title="Late now" value={work.overdue} icon={AlertTriangle} color="rose" subtext={work.overdueTasks[0]?.title || 'nothing is late'} />
+          </div>
+          <ChartCard title="Tasks finished each week" subtitle="Orange: finished after the deadline">
+            <div className="h-72">{work.completed ? <Bar options={{ ...BASE, scales: { x: { stacked: true }, y: { stacked: true, ticks: { precision: 0 } } } }} data={{ labels: work.weeks.map(w => `to ${w.label}`), datasets: [
+              { label: 'On time', data: work.weeks.map(w => w.done - w.late), backgroundColor: '#2581eb', borderRadius: 6 }, { label: 'Late', data: work.weeks.map(w => w.late), backgroundColor: '#e9660e', borderRadius: 6 }] }} /> : <Nothing>Finish a task on the task board to see it here.</Nothing>}</div>
           </ChartCard>
         </div>
       )}
 
-      {/* Tab Content 2: Academic & Attendance Analytics */}
-      {activeTab === 'academic' && (
+      {tab === 'attendance' && (
         <div className="space-y-6">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <StatCard
-              title="Average Attendance"
-              value="87.2%"
-              change="-8.4% dip"
-              isPositive={false}
-              icon={Clock}
-              color="amber"
-              subtext="Institutional average"
-            />
-            <StatCard
-              title="Critical Threshold Alerts"
-              value="43 students"
-              change="Under 75%"
-              isPositive={false}
-              icon={GraduationCap}
-              color="rose"
-              subtext="Immediate counseling needed"
-            />
-            <StatCard
-              title="Top Performing Wing"
-              value="Computer Science"
-              change="94.5% rate"
-              isPositive={true}
-              icon={Building}
-              color="emerald"
-              subtext="Highest attendance record"
-            />
+            <StatCard title="Attendance" value={present.overall === null ? '–' : `${present.overall}%`} icon={Clock} color="blue" subtext={`${attendance.length} marks`} />
+            <StatCard title={`Below ${threshold}%`} value={present.below.length} icon={AlertTriangle} color="rose" subtext={present.below.slice(0, 2).map(p => p.name).join(', ') || 'nobody'} />
+            <StatCard title="Best department" value={best ? `${best[1]}%` : '–'} icon={GraduationCap} color="emerald" subtext={best?.[0] || 'no marks yet'} />
           </div>
-
-          <ChartCard
-            title="Departmental Attendance vs 75% Accreditation Threshold"
-            subtitle="Departments below dashed red line trigger mandatory notification notices"
-          >
-            <div className="h-72">
-              <Bar data={attendanceData} options={chartOptions} />
-            </div>
+          <ChartCard title="Attendance by department" subtitle={`Orange is below ${threshold}%`}>
+            <div className="h-72">{present.byDepartment.length ? <Bar options={{ ...PLAIN, scales: { y: { suggestedMin: 50, max: 100 } } }} data={{ labels: present.byDepartment.map(([n]) => n), datasets: [{ label: '%', data: present.byDepartment.map(([, r]) => r), backgroundColor: present.byDepartment.map(([, r]) => (r < threshold ? '#e9660e' : '#2581eb')), borderRadius: 6 }] }} /> : <Nothing>No attendance has been marked yet.</Nothing>}</div>
           </ChartCard>
         </div>
       )}
 
-      {/* Tab Content 3: Task & Sprint Velocity */}
-      {activeTab === 'tasks' && (
+      {tab === 'inventory' && (
         <div className="space-y-6">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <StatCard
-              title="Sprint Velocity"
-              value="24 tasks/wk"
-              change="+14.2%"
-              isPositive={true}
-              icon={CheckSquare}
-              color="cyan"
-              subtext="Average delivery volume"
-            />
-            <StatCard
-              title="On-Time Delivery Rate"
-              value="91.4%"
-              change="Grade A"
-              isPositive={true}
-              icon={TrendingUp}
-              color="emerald"
-              subtext="Met scheduled milestone"
-            />
-            <StatCard
-              title="Overdue Escalations"
-              value="3 tasks"
-              change="Urgent follow-up"
-              isPositive={false}
-              icon={CheckSquare}
-              color="rose"
-              subtext="Assigned to Facilities & Exam"
-            />
+            <StatCard title="Stock value" value={shortMoney(stats.inventoryValuation, curr)} icon={Package} color="blue" subtext={`${products.length} products`} />
+            <StatCard title="Enough stock" value={`${Math.round((products.filter(p => p.status === 'Healthy').length / products.length) * 100)}%`} icon={Package} color="emerald" subtext={`${stats.lowStockCount} low`} />
+            <StatCard title="Out of stock" value={stats.outOfStockCount} icon={AlertTriangle} color="rose" subtext={products.filter(p => p.stock <= 0).map(p => p.name).slice(0, 2).join(', ') || 'nothing is missing'} />
           </div>
-
-          <ChartCard
-            title="Sprint Velocity History"
-            subtitle="Bi-weekly operational throughput vs delayed milestones"
-          >
-            <div className="h-72">
-              <Bar data={tasksSprintData} options={chartOptions} />
-            </div>
+          <ChartCard title="Stock value by category" subtitle="Price x pieces in stock">
+            <div className="h-72"><Doughnut options={{ ...BASE, plugins: { legend: { position: 'bottom' } } }} data={{ labels: stock.map(([n]) => n), datasets: [{ data: stock.map(([, v]) => v), backgroundColor: COLORS, borderWidth: 0 }] }} /></div>
           </ChartCard>
         </div>
       )}
 
-      {/* Tab Content 4: Inventory & Supplies Analytics */}
-      {activeTab === 'inventory' && (
-        <div className="space-y-6">
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <StatCard
-              title="Warehouse Valuation"
-              value="₹12.22 Lakhs"
-              change="Asset total"
-              isPositive={true}
-              icon={Package}
-              color="blue"
-              subtext="Classroom tech & infrastructure"
-            />
-            <StatCard
-              title="Buffer Health Index"
-              value="81.2%"
-              change="3 items low"
-              isPositive={false}
-              icon={Package}
-              color="amber"
-              subtext="4K Displays & Cisco Switches"
-            />
-            <StatCard
-              title="Consumables Out of Stock"
-              value="1 item"
-              change="HP LaserJet Toner"
-              isPositive={false}
-              icon={Package}
-              color="rose"
-              subtext="Requisition created"
-            />
-          </div>
-
-          <ChartCard
-            title="Capital Asset Valuation by Category"
-            subtitle="Valuation proportion across infrastructure sectors"
-          >
-            <div className="h-72">
-              <Doughnut data={inventoryAssetData} options={chartOptions} />
+      {tab === 'people' && (() => {
+        const list = students.length ? students : customers;
+        const groups = students.length ? groupTotals(students, s => s.department, () => 1) : groupTotals(customers, c => c.status, () => 1);
+        const staff = groupTotals(employees, e => e.department, () => 1);
+        const name = currentOrganization?.terminology?.customerTerm || 'Customers';
+        return (
+          <div className="space-y-6">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <StatCard title={name} value={list.length} icon={Users} color="blue" subtext="on record" />
+              <StatCard title="Staff" value={employees.length} icon={Users} color="emerald" subtext={`${staff.length} departments`} />
+              <StatCard title="Accounts" value={stats.actualUsersCount} icon={Clock} color="blue" subtext={`${stats.activeUsers} active`} />
             </div>
-          </ChartCard>
-        </div>
-      )}
-
-      {/* Tab Content 5: Users & Demographics */}
-      {activeTab === 'users' && (
-        <div className="space-y-6">
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <StatCard
-              title="Active Daily Users"
-              value="986 users"
-              change="+8.2% growth"
-              isPositive={true}
-              icon={Users}
-              color="blue"
-              subtext="Online in last 24 hours"
-            />
-            <StatCard
-              title="Registered Accounts"
-              value="1,245"
-              change="+12.5% MTD"
-              isPositive={true}
-              icon={Users}
-              color="cyan"
-              subtext="Students, Faculty & Staff"
-            />
-            <StatCard
-              title="Avg Session Duration"
-              value="28m 40s"
-              change="+3.1m engagement"
-              isPositive={true}
-              icon={Clock}
-              color="emerald"
-              subtext="High portal utilization"
-            />
-          </div>
-
-          <ChartCard
-            title="User Telemetry & Concurrent Portal Sessions"
-            subtitle="Weekly active sessions progression"
-          >
-            <div className="h-72">
-              <Line data={userGrowthTrend} options={chartOptions} />
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <ChartCard title={`${name} by ${students.length ? 'department' : 'level'}`}><div className="h-64">{groups.length ? <Doughnut options={{ ...BASE, plugins: { legend: { position: 'bottom' } } }} data={{ labels: groups.map(([n]) => n), datasets: [{ data: groups.map(([, v]) => v), backgroundColor: COLORS, borderWidth: 0 }] }} /> : <Nothing>Nobody is on record yet.</Nothing>}</div></ChartCard>
+              <ChartCard title="Staff by department"><div className="h-64">{staff.length ? <Bar options={{ ...PLAIN, indexAxis: 'y', scales: { x: { ticks: { precision: 0 } } } }} data={{ labels: staff.map(([n]) => n), datasets: [{ data: staff.map(([, v]) => v), backgroundColor: '#2581eb', borderRadius: 6 }] }} /> : <Nothing>No staff yet.</Nothing>}</div></ChartCard>
             </div>
-          </ChartCard>
-        </div>
-      )}
+          </div>
+        );
+      })()}
     </div>
   );
 }

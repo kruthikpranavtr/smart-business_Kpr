@@ -5,48 +5,12 @@ import Button from './Button';
 import confetti from 'canvas-confetti';
 
 const TOUR_STEPS = [
-  {
-    step: 1,
-    page: 'dashboard',
-    title: '1. Executive Dashboard & Telemetry',
-    talkingPoint: 'Showcase real-time telemetry: Good Morning Admin greeting, 6 key KPI cards with trend percentages, and 6 interactive charts (Revenue vs Expenses, User Growth, Attendance, Tasks, Sales, Department Pie).',
-    actionText: 'Inspect Live Dashboard'
-  },
-  {
-    step: 2,
-    page: 'dashboard',
-    title: '2. Proactive AI Insights Engine',
-    talkingPoint: 'Highlight the AI Insights card atop the dashboard. Notice immediate automatic flags: "Attendance decreased by 8.4%", "3 inventory items low stock", "Marketing spend increased 14%". Click "View Full Analysis".',
-    actionText: 'Review AI Insights'
-  },
-  {
-    step: 3,
-    page: 'analytics',
-    title: '3. Deep Multi-Domain Analytics',
-    talkingPoint: 'Demonstrate the unified dual-engine analytics covering Financials, Attendance, Operational Tasks, Inventory, and User Growth with interactive timeframe filters (Daily, Weekly, Monthly, Yearly).',
-    actionText: 'Explore Analytics'
-  },
-  {
-    step: 4,
-    page: 'notifications',
-    title: '4. Smart Automated Alerts Center',
-    talkingPoint: 'Demonstrate the 6 automated alert categories: Attendance, Inventory, Expense, Task, Payment, and System Alerts. Show the 43 below-threshold students alert and low toner warning.',
-    actionText: 'View Smart Alerts'
-  },
-  {
-    step: 5,
-    page: 'ai-assistant',
-    title: '5. Intelligent AI Copilot & Querying',
-    talkingPoint: 'Engage with the ChatGPT-style AI Assistant. Ask questions like "How many students have attendance below 75%?" or "Which products have low stock?" to watch real-time heuristic inference on live organizational data.',
-    actionText: 'Chat with AI Assistant'
-  },
-  {
-    step: 6,
-    page: 'reports',
-    title: '6. One-Click Executive Reporting & Export',
-    talkingPoint: 'Generate real CSV audit logs or format printable executive summary reports on the fly (Business, Attendance, Faculty, Sales, Inventory).',
-    actionText: 'Generate Sample Report'
-  }
+  { step: 1, page: 'dashboard', title: '1. Dashboard', talkingPoint: 'Sales, open invoices, stock and rules of this business. Each figure is counted from its records, and the charts show the last six months.', actionText: 'Dashboard' },
+  { step: 2, page: 'sales', title: '2. Make a sale', talkingPoint: 'Press "New sale", choose a product and save. The product leaves the stock and the customer’s total grows.', actionText: 'Sales' },
+  { step: 3, page: 'automation', title: '3. Rules at work', talkingPoint: 'Sell a product down to its minimum and look here: the low stock rule has made an alert and a restock task.', actionText: 'Automation' },
+  { step: 4, page: 'analytics', title: '4. Analytics', talkingPoint: 'Money, tasks, attendance, stock and people, worked out from the same records.', actionText: 'Analytics' },
+  { step: 5, page: 'ai-assistant', title: '5. Ask the assistant', talkingPoint: 'Ask "Which products are low on stock?" or "What were our sales this month?". It answers from the records of this business.', actionText: 'Assistant' },
+  { step: 6, page: 'reports', title: '6. Reports', talkingPoint: 'Download any list as a CSV file for Excel, or print it.', actionText: 'Reports' }
 ];
 
 export default function DemoTourModal({ isOpen, onClose, onNavigate, onResetData }) {

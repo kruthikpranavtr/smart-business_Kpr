@@ -35,6 +35,11 @@ import { useAuth } from '../../context/AuthContext';
 import { useData } from '../../context/DataContext';
 import { useToast } from '../../context/ToastContext';
 import { ROLES } from '../../data/mockData';
+import { DEMO_USERS } from '../../services/authService';
+import { timeAgo } from '../../utils/metrics';
+import { avatarOf } from '../../utils/avatar';
+
+const DEMO_ADMINS = { 'SMR-CMP-0001': 'admin_tech', 'SMR-CMP-0002': 'admin_greenleaf', 'SMR-CMP-0003': 'college_admin', 'SMR-CMP-0004': 'admin_retail', 'SMR-CMP-0005': 'admin_clinic' };
 
 export default function Navbar({
   onOpenMobile,
@@ -137,6 +142,13 @@ export default function Navbar({
   const roleMeta = getRoleMeta(currentUser?.role);
   const CurrentRoleIcon = roleMeta.icon;
 
+  // The platform owner can look into every business. A demo account moves to the admin of the other
+  // demo business. A real account only ever sees its own business.
+  const isDemo = Object.values(DEMO_USERS).some(u => u.id === currentUser?.id);
+  const openable = currentUser?.role === ROLES.PLATFORM_OWNER
+    ? organizations
+    : organizations.filter(o => o.id === currentOrganization?.id || (isDemo && DEMO_ADMINS[o.companyId]));
+
   // Quick Role Switching Handler
   const handleSwitchRole = (roleKey, targetPage) => {
     const user = loginDemo(roleKey);
@@ -193,7 +205,7 @@ export default function Navbar({
               </div>
 
               <div className="max-h-64 overflow-y-auto p-1.5 space-y-1">
-                {organizations.map((org) => {
+                {openable.map((org) => {
                   const Icon = getOrgIcon(org.type);
                   const isCurrent = org.id === currentOrganization?.id;
 
@@ -201,8 +213,14 @@ export default function Navbar({
                     <button
                       key={org.id}
                       onClick={() => {
-                        switchOrganization(org.id);
                         setIsOrgDropdownOpen(false);
+                        if (isCurrent) return;
+                        if (currentUser?.role === ROLES.PLATFORM_OWNER) {
+                          switchOrganization(org.id);
+                          onNavigate('dashboard');
+                        } else {
+                          handleSwitchRole(DEMO_ADMINS[org.companyId], 'dashboard');
+                        }
                       }}
                       className={`w-full flex items-center justify-between p-2.5 rounded-xl text-left transition-colors ${
                         isCurrent
@@ -269,8 +287,8 @@ export default function Navbar({
       {/* Right Area: Role Badge + Quick Role Switcher + Tour + Theme + Alerts + Profile */}
       <div className="flex items-center gap-0.5 sm:gap-2.5 shrink-0">
         
-        {/* Quick Role Switcher for Hackathon Evaluation */}
-        <div className="relative" ref={roleRef}>
+        {/* Quick role switcher, only for the demo accounts */}
+        {isDemo && <div className="relative" ref={roleRef}>
           <button
             onClick={() => setIsRoleDropdownOpen(!isRoleDropdownOpen)}
             className={`flex items-center gap-1.5 px-2 sm:px-2.5 py-1.5 rounded-xl border text-xs font-bold transition-all shadow-xs ${roleMeta.badgeClass}`}
@@ -288,7 +306,7 @@ export default function Navbar({
                 <div className="flex items-center justify-between">
                   <span className="text-[10px] font-extrabold uppercase tracking-wider text-blue-600 dark:text-blue-400 flex items-center gap-1">
                     <ShieldCheck className="w-3.5 h-3.5" />
-                    Quick Role Switcher (Hackathon Test)
+                    Try another role
                   </span>
                   <span className="text-[9px] bg-blue-100 dark:bg-blue-950 font-mono px-1.5 py-0.5 rounded text-blue-700 dark:text-blue-300 font-bold">
                     5 TIERS
@@ -428,7 +446,7 @@ export default function Navbar({
               </div>
             </div>
           )}
-        </div>
+        </div>}
 
         {/* Hackathon Presentation Tour Button */}
         <button
@@ -502,7 +520,7 @@ export default function Navbar({
                         <p className="text-xs font-semibold text-slate-900 dark:text-white">
                           {n.title}
                         </p>
-                        <span className="text-[10px] text-slate-400 shrink-0">{n.time}</span>
+                        <span className="text-[10px] text-slate-400 shrink-0">{timeAgo(n.createdAt)}</span>
                       </div>
                       <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 line-clamp-2">
                         {n.message}
@@ -537,7 +555,8 @@ export default function Navbar({
           >
             <div className="relative">
               <img
-                src={currentUser?.avatar || 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150'}
+                src={avatarOf(currentUser)}
+                onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = avatarOf({ name: currentUser?.name }); }}
                 alt={currentUser?.name || 'User'}
                 className="w-8 h-8 rounded-full object-cover ring-2 ring-blue-500/30"
               />

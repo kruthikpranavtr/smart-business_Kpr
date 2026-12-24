@@ -25,6 +25,7 @@ import StatCard from '../../components/common/StatCard';
 import Badge from '../../components/common/Badge';
 import Button from '../../components/common/Button';
 import Modal from '../../components/common/Modal';
+import { taskSummary } from '../../utils/metrics';
 
 export default function DepartmentDashboard({ onNavigate }) {
   const { currentUser } = useAuth();
@@ -52,24 +53,20 @@ export default function DepartmentDashboard({ onNavigate }) {
       id: 'DEP-001',
       name: currentUser?.department || 'Department Operations',
       code: 'OPS',
-      performance: 96,
-      staffCount: 8,
-      budget: 450000
+      staffCount: 0,
+      budget: 0
     };
   }, [departments, currentUser]);
 
   // Scoped Department Staff
-  const departmentStaff = useMemo(() => {
-    return employees.filter(emp =>
-      emp.department?.toLowerCase().includes(activeDepartment.name?.toLowerCase().slice(0, 5)) ||
-      emp.department?.toLowerCase().includes('sales')
-    );
-  }, [employees, activeDepartment]);
+  const inDepartment = name => (name || '').toLowerCase() === (activeDepartment.name || '').toLowerCase();
+  const departmentStaff = useMemo(() => employees.filter(emp => inDepartment(emp.department)), [employees, activeDepartment]);
+  const departmentRate = useMemo(() => taskSummary(tasks.filter(t => inDepartment(t.department))).completionRate, [tasks, activeDepartment]);
 
   // Scoped Department Tasks
   const departmentTasks = useMemo(() => {
     return tasks.filter(t => {
-      const matchDept = !t.department || t.department.toLowerCase().includes(activeDepartment.name?.toLowerCase().slice(0, 4)) || t.department.toLowerCase().includes('sales');
+      const matchDept = inDepartment(t.department);
       if (taskFilter === 'all') return matchDept;
       if (taskFilter === 'pending') return matchDept && (t.status === 'Pending' || t.status === 'In Progress');
       if (taskFilter === 'completed') return matchDept && t.status === 'Completed';
@@ -149,9 +146,7 @@ export default function DepartmentDashboard({ onNavigate }) {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
         <StatCard
           title="Department Staff"
-          value={departmentStaff.length || activeDepartment.staffCount || 8}
-          change="98% Onsite Attendance"
-          changeType="positive"
+          value={departmentStaff.length}
           icon={Users}
           description="Active team members"
         />
@@ -164,18 +159,14 @@ export default function DepartmentDashboard({ onNavigate }) {
           description="Assigned department tasks"
         />
         <StatCard
-          title="Performance Efficiency"
-          value={`${activeDepartment.performance || 96}%`}
-          change="+4.2% Quality SLA"
-          changeType="positive"
+          title="Tasks Finished"
+          value={departmentRate === null ? "–" : `${departmentRate}%`}
           icon={TrendingUp}
-          description="KPI satisfaction index"
+          description="of all tasks of the department"
         />
         <StatCard
           title="Department Budget"
-          value={`₹${(activeDepartment.budget || 450000).toLocaleString('en-IN')}`}
-          change="₹1,85,000 Utilized"
-          changeType="neutral"
+          value={`₹${(activeDepartment.budget || 0).toLocaleString('en-IN')}`}
           icon={Briefcase}
           description="Annual operational budget"
         />
@@ -302,7 +293,7 @@ export default function DepartmentDashboard({ onNavigate }) {
                     </div>
                   </div>
                   <span className="text-[10px] font-mono text-emerald-600 bg-emerald-50 dark:bg-emerald-950/60 px-2 py-0.5 rounded font-semibold">
-                    {emp.attendance || 96}% Att.
+                    {emp.attendance === null ? 'No marks' : `${emp.attendance}% present`}
                   </span>
                 </div>
               ))}

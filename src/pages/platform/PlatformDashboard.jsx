@@ -507,32 +507,24 @@ http://localhost:3000/#/login
             <StatCard
               title="Total Companies"
               value={organizations.length}
-              change="+2 this month"
-              changeType="positive"
               icon={Building2}
               description={`${organizations.filter(o => o.status !== 'Suspended').length} Active Tenants`}
             />
             <StatCard
               title="Global SaaS Users"
-              value={platformStats?.totalUsers || 284}
-              change="+18.5% MoM"
-              changeType="positive"
+              value={platformStats.totalUsers}
               icon={Users}
               description="Across all tenant workspaces"
             />
             <StatCard
               title="Active Workflows"
-              value={platformStats?.automationsRunning || 48}
-              change="48 Active Rules"
-              changeType="neutral"
+              value={platformStats.automationsRunning}
               icon={Zap}
-              description="Real-time event automations"
+              description="switched on in all businesses"
             />
             <StatCard
-              title="Platform ARR / MRR"
-              value={platformStats?.monthlyPlatformRevenue || '₹60,495/mo'}
-              change="99.98% Health SLA"
-              changeType="positive"
+              title="Plans per month"
+              value={platformStats.monthlyPlatformRevenue}
               icon={DollarSign}
               description="SaaS Subscriptions"
             />
@@ -555,7 +547,7 @@ http://localhost:3000/#/login
             </div>
             <div className="flex items-center gap-2 shrink-0">
               <span className="flex items-center gap-1 text-xs font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-100 dark:bg-emerald-950/60 px-3 py-1 rounded-full border border-emerald-300 dark:border-emerald-800">
-                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" /> Pods Healthy
+                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" /> Separated
               </span>
             </div>
           </div>
@@ -915,7 +907,7 @@ http://localhost:3000/#/login
             <div className="text-right">
               <span className="text-xs text-slate-400 uppercase tracking-wider font-semibold">Total MRR</span>
               <div className="text-xl font-bold text-blue-600 dark:text-blue-400">
-                {platformStats?.monthlyPlatformRevenue || '₹60,495/mo'}
+                {platformStats.monthlyPlatformRevenue}
               </div>
             </div>
           </div>
@@ -2620,7 +2612,7 @@ http://localhost:3000/#/login
               <div className="flex justify-between items-center">
                 <span className="text-slate-400">Temporary Password:</span>
                 <div className="flex items-center gap-1.5 font-bold text-violet-700 dark:text-violet-300 bg-violet-100 dark:bg-violet-950 px-2 py-0.5 rounded">
-                  <span>{approvedCredsModal.tempPassword}</span>
+                  <span>{approvedCredsModal.tempPassword || 'The password chosen at sign-up'}</span>
                   <button onClick={() => handleCopyText(approvedCredsModal.tempPassword, 'Temporary Password')} className="text-slate-400 hover:text-slate-600">
                     <Copy className="w-3.5 h-3.5" />
                   </button>

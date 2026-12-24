@@ -57,6 +57,9 @@ export default function CollegeFacultyDashboard({ onNavigate }) {
     return matched.length > 0 ? matched : subjects.slice(0, 3);
   }, [subjects, currentUser]);
 
+  const myResults = examResults.filter(r => mySubjects.some(s => s.subjectCode === r.subjectCode));
+  const averageMarks = myResults.length ? Math.round(myResults.reduce((t, r) => t + (Number(r.marks) / Number(r.maxMarks || 100)) * 100, 0) / myResults.length) : null;
+
   const handleOpenGradeModal = (student, subject) => {
     setGradeForm({
       studentId: student.studentId || student.id,
@@ -116,39 +119,31 @@ export default function CollegeFacultyDashboard({ onNavigate }) {
         <StatCard
           title="Assigned Subjects"
           value={mySubjects.length}
-          change="Current Term"
-          isPositive={true}
           icon={BookOpen}
           color="blue"
         />
         <StatCard
           title="Students in Batches"
           value={students.length}
-          change="Semester 5"
-          isPositive={true}
           icon={Users}
           color="cyan"
         />
         <StatCard
           title="Upcoming Assessments"
           value={exams.length}
-          change="Mid-Term Exams"
-          isPositive={true}
           icon={Calendar}
           color="amber"
         />
         <StatCard
-          title="Class Average GPA"
-          value="8.9"
-          change="+0.4 Improvement"
-          isPositive={true}
+          title="Average Marks"
+          value={averageMarks === null ? "–" : `${averageMarks}%`}
           icon={Award}
           color="emerald"
         />
       </div>
 
       {/* Main Tabs */}
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm flex items-center gap-2">
+      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm flex flex-wrap items-center gap-2">
         <button
           onClick={() => setActiveTab('classes')}
           className={`px-4 py-2 rounded-xl text-xs font-bold transition-all ${

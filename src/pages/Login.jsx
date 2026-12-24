@@ -16,6 +16,8 @@ import {
   UserCheck,
   Globe,
   Utensils,
+  Store,
+  Stethoscope,
   GraduationCap,
   BedDouble,
   Key,
@@ -23,8 +25,10 @@ import {
 } from 'lucide-react';
 import Button from '../components/common/Button';
 import { useAuth } from '../context/AuthContext';
+import { useData } from '../context/DataContext';
+import { homePage } from '../config/access';
+import { matchesTenant } from '../utils/tenantUtils';
 import { useToast } from '../context/ToastContext';
-import { ROLES } from '../data/mockData';
 
 export default function Login({ onNavigate }) {
   const { login, loginDemo } = useAuth();
@@ -38,45 +42,8 @@ export default function Login({ onNavigate }) {
   const [error, setError] = useState('');
   const [presetCategory, setPresetCategory] = useState('ALL');
 
-  // Route user to the appropriate dashboard based on hierarchy tier and domain
-  const routeByRole = (user) => {
-    const deptLower = (user?.department || '').toLowerCase();
-    const desigLower = (user?.designation || '').toLowerCase();
-    const roleUpper = (user?.role || '').toUpperCase();
-
-    // College specialized roles & Hotel specialized staff route directly to dynamic domain dashboard
-    if (
-      roleUpper === 'HOD' || 
-      roleUpper === 'FACULTY' || 
-      roleUpper === 'STUDENT' ||
-      deptLower.includes('front desk') || 
-      desigLower.includes('front desk') ||
-      deptLower.includes('housekeeping') || 
-      desigLower.includes('housekeeping')
-    ) {
-      onNavigate('dashboard');
-      return;
-    }
-
-    switch (user?.role) {
-      case ROLES.PLATFORM_OWNER:
-        onNavigate('platform-dashboard');
-        break;
-      case ROLES.DEPARTMENT_MANAGER:
-        onNavigate('department-dashboard');
-        break;
-      case ROLES.STAFF:
-        onNavigate('staff-dashboard');
-        break;
-      case ROLES.END_USER:
-        onNavigate('user-dashboard');
-        break;
-      case ROLES.COMPANY_ADMIN:
-      default:
-        onNavigate('dashboard');
-        break;
-    }
-  };
+  const { organizations } = useData();
+  const routeByRole = (user) => onNavigate(homePage(user, organizations.find(o => matchesTenant(user, o))));
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -127,6 +94,10 @@ export default function Login({ onNavigate }) {
       icon: Globe,
       color: 'purple'
     },
+    // Shop, restaurant, clinic
+    { category: 'SHOP', roleKey: 'admin_retail', id: 'ADM-CMP-0004', title: 'Shop Owner', subtitle: 'ADM-CMP-0004 • ABC Retail Store', badge: 'Shop', icon: Store, color: 'blue' },
+    { category: 'SHOP', roleKey: 'admin_greenleaf', id: 'ADM-CMP-0002', title: 'Restaurant Owner', subtitle: 'ADM-CMP-0002 • GreenLeaf Restaurant', badge: 'Restaurant', icon: Utensils, color: 'blue' },
+    { category: 'SHOP', roleKey: 'admin_clinic', id: 'ADM-CMP-0005', title: 'Clinic Director', subtitle: 'ADM-CMP-0005 • LifeCare Clinic', badge: 'Clinic', icon: Stethoscope, color: 'blue' },
     // Company Presets
     {
       category: 'COMPANY',
@@ -212,16 +183,6 @@ export default function Login({ onNavigate }) {
     // Hotel / Resort Presets
     {
       category: 'HOTEL',
-      roleKey: 'admin_greenleaf',
-      id: 'ADM-CMP-0002',
-      title: 'Resort General Manager',
-      subtitle: 'ADM-CMP-0002 • Grand Mirage Resort',
-      badge: 'GM',
-      icon: Utensils,
-      color: 'emerald'
-    },
-    {
-      category: 'HOTEL',
       roleKey: 'hotel_frontdesk',
       id: 'ARUN-FRONTDESK-001',
       title: 'Front Desk Reception',
@@ -286,7 +247,7 @@ export default function Login({ onNavigate }) {
 
           {/* Category Filter Tabs */}
           <div className="flex items-center gap-1.5 p-1 bg-white/70 dark:bg-slate-900/60 rounded-xl border border-blue-100 dark:border-slate-800 mb-3">
-            {['ALL', 'COMPANY', 'COLLEGE', 'HOTEL'].map(cat => (
+            {['ALL', 'SHOP', 'COMPANY', 'COLLEGE', 'HOTEL'].map(cat => (
               <button
                 key={cat}
                 type="button"
@@ -297,7 +258,7 @@ export default function Login({ onNavigate }) {
                     : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800'
                 }`}
               >
-                {cat === 'ALL' ? 'All Roles' : cat === 'COMPANY' ? '🏢 Company' : cat === 'COLLEGE' ? '🎓 College' : '🏨 Hotel'}
+                {{ ALL: 'All', SHOP: 'Shops', COMPANY: 'Company', COLLEGE: 'College', HOTEL: 'Rooms' }[cat]}
               </button>
             ))}
           </div>

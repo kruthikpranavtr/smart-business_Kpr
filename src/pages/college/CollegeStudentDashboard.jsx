@@ -20,6 +20,7 @@ import { useAuth } from '../../context/AuthContext';
 import StatCard from '../../components/common/StatCard';
 import Badge from '../../components/common/Badge';
 import Button from '../../components/common/Button';
+import { attendanceSummary } from '../../utils/metrics';
 
 export default function CollegeStudentDashboard({ onNavigate }) {
   const { currentUser } = useAuth();
@@ -28,8 +29,10 @@ export default function CollegeStudentDashboard({ onNavigate }) {
     subjects = [],
     exams = [],
     examResults = [],
-    notices = []
+    notices = [],
+    attendance = []
   } = useData();
+  const myRate = attendanceSummary(attendance.filter(a => a.name === currentUser?.name)).overall;
 
   const [activeTab, setActiveTab] = useState('courses');
 
@@ -41,13 +44,13 @@ export default function CollegeStudentDashboard({ onNavigate }) {
   // Personal results
   const myResults = useMemo(() => {
     const matched = examResults.filter(r => r.studentId === studentId || r.studentName?.toLowerCase() === studentName.toLowerCase());
-    return matched.length > 0 ? matched : examResults.slice(0, 2);
+    return matched;
   }, [examResults, studentId, studentName]);
 
   // Calculate GPA
   const calculatedGPA = useMemo(() => {
-    if (myResults.length === 0) return '9.2';
-    const sum = myResults.reduce((acc, r) => acc + Number(r.gpa || 8.5), 0);
+    if (myResults.length === 0) return '–';
+    const sum = myResults.reduce((acc, r) => acc + Number(r.gpa || 0), 0);
     return (sum / myResults.length).toFixed(1);
   }, [myResults]);
 
@@ -90,39 +93,32 @@ export default function CollegeStudentDashboard({ onNavigate }) {
         <StatCard
           title="Current SGPA"
           value={calculatedGPA}
-          change="Distinction Grade"
-          isPositive={true}
           icon={Award}
           color="emerald"
         />
         <StatCard
           title="Attendance Standing"
-          value="94%"
-          change="Safe (>75% mandatory)"
-          isPositive={true}
+          value={myRate === null ? "–" : `${myRate}%`}
+          subtext={myRate === null ? "no marks yet" : myRate >= 75 ? "above the 75% limit" : "below the 75% limit"}
           icon={CheckCircle2}
           color="blue"
         />
         <StatCard
           title="Registered Subjects"
-          value={subjects.length || 4}
-          change="21 Credits"
-          isPositive={true}
+          value={subjects.length}
           icon={BookOpen}
           color="cyan"
         />
         <StatCard
           title="Upcoming Hall Exams"
           value={exams.length}
-          change="Admit Card Issued"
-          isPositive={true}
           icon={Calendar}
           color="amber"
         />
       </div>
 
       {/* Main Tabs */}
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm flex items-center gap-2">
+      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm flex flex-wrap items-center gap-2">
         <button
           onClick={() => setActiveTab('courses')}
           className={`px-4 py-2 rounded-xl text-xs font-bold transition-all ${
@@ -187,7 +183,6 @@ export default function CollegeStudentDashboard({ onNavigate }) {
               </p>
               <div className="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs text-slate-500">
                 <span>{sub.semester}</span>
-                <span className="text-emerald-600 font-bold">Attendance: 96%</span>
               </div>
             </div>
           ))}

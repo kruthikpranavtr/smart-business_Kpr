@@ -140,7 +140,7 @@ export default function KnowledgeBasePage({ onNavigate }) {
             Organizational Knowledge Base
           </h1>
           <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-            Secure vector-embedded document repository powering real-time Retrieval-Augmented Generation with strict tenant isolation.
+            Documents of your business. The assistant looks for its answers here.
           </p>
         </div>
 

@@ -12,7 +12,9 @@ import {
   AlertTriangle,
   ShoppingBag,
   TrendingUp,
-  Layers
+  Layers,
+  Clock,
+  CheckCircle2
 } from 'lucide-react';
 import DataTable from '../components/common/DataTable';
 import Button from '../components/common/Button';
@@ -22,6 +24,7 @@ import ConfirmDialog from '../components/common/ConfirmDialog';
 import StatCard from '../components/common/StatCard';
 import { useData } from '../context/DataContext';
 import { useToast } from '../context/ToastContext';
+import { shortMoney } from '../utils/metrics';
 
 export default function StudentsPage() {
   const {
@@ -33,13 +36,16 @@ export default function StudentsPage() {
     addCustomer,
     updateCustomer,
     deleteCustomer,
-    viewMode,
-    toggleViewMode
+    departments,
+    stats,
+    currentOrganization
   } = useData();
 
   const { addToast } = useToast();
 
-  const isInstitution = viewMode === 'institution';
+  // A college has students, every other business has customers
+  const isInstitution = /college|education|school|university/i.test(currentOrganization?.type || '');
+  const departmentNames = [...new Set([...departments.map(d => d.name), ...students.map(s => s.department)])].filter(Boolean);
 
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
@@ -50,10 +56,9 @@ export default function StudentsPage() {
   const [studentForm, setStudentForm] = useState({
     name: '',
     email: '',
-    department: 'Computer Science',
+    department: departmentNames[0] || 'General',
     year: '1st Year',
-    attendance: 85,
-    gpa: '3.6',
+    gpa: '',
     status: 'Regular'
   });
 
@@ -62,9 +67,9 @@ export default function StudentsPage() {
     name: '',
     email: '',
     phone: '',
-    orders: 1,
-    totalSpent: 50000,
-    status: 'Active'
+    orders: 0,
+    totalSpent: 0,
+    status: 'Regular'
   });
 
   const handleOpenAdd = () => {
@@ -72,10 +77,9 @@ export default function StudentsPage() {
       setStudentForm({
         name: '',
         email: '',
-        department: 'Computer Science',
+        department: departmentNames[0] || 'General',
         year: '1st Year',
-        attendance: 85,
-        gpa: '3.6',
+        gpa: '',
         status: 'Regular'
       });
     } else {
@@ -83,9 +87,9 @@ export default function StudentsPage() {
         name: '',
         email: '',
         phone: '',
-        orders: 1,
+        orders: 0,
         totalSpent: 0,
-        status: 'Active'
+        status: 'Regular'
       });
     }
     setIsAddModalOpen(true);
@@ -99,7 +103,6 @@ export default function StudentsPage() {
         email: item.email,
         department: item.department,
         year: item.year,
-        attendance: item.attendance,
         gpa: item.gpa,
         status: item.status
       });
@@ -201,7 +204,7 @@ export default function StudentsPage() {
       label: 'Attendance Rate',
       sortable: true,
       render: (s) => {
-        const isLow = s.attendance < 75;
+        const isLow = s.attendance !== null && s.attendance < 75;
         return (
           <div className="flex items-center gap-2">
             <span className={`text-xs font-bold px-2 py-0.5 rounded-full ${
@@ -209,7 +212,7 @@ export default function StudentsPage() {
                 ? 'bg-rose-100 dark:bg-rose-950 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-900'
                 : 'bg-emerald-100 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400'
             }`}>
-              {s.attendance}%
+              {s.attendance === null ? '–' : `${s.attendance}%`}
             </span>
             {isLow && (
               <span className="text-[10px] text-rose-500 font-semibold flex items-center gap-0.5">
@@ -331,40 +334,16 @@ export default function StudentsPage() {
         <div>
           <h1 className="text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-2.5">
             {isInstitution ? <GraduationCap className="w-6 h-6 text-blue-600" /> : <Users className="w-6 h-6 text-orange-600" />}
-            {isInstitution ? 'Student Management' : 'Customer & Client CRM'}
+            {isInstitution ? 'Student Management' : 'Customers'}
           </h1>
           <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
             {isInstitution
               ? 'Enrolled student directory, academic year batches, and attendance threshold monitoring'
-              : 'Enterprise client relationships, order transaction records, and account valuations'}
+              : 'Orders and money spent are counted up by the sales page'}
           </p>
         </div>
 
         <div className="flex items-center gap-2.5">
-          {/* Dual Perspective Toggle */}
-          <div className="flex items-center bg-slate-100 dark:bg-slate-800 p-1 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold">
-            <button
-              onClick={() => toggleViewMode('institution')}
-              className={`px-3 py-1.5 rounded-lg transition-all ${
-                isInstitution
-                  ? 'bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-xs'
-                  : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
-              }`}
-            >
-              Students (Edu)
-            </button>
-            <button
-              onClick={() => toggleViewMode('business')}
-              className={`px-3 py-1.5 rounded-lg transition-all ${
-                !isInstitution
-                  ? 'bg-white dark:bg-slate-900 text-orange-600 dark:text-orange-400 shadow-xs'
-                  : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
-              }`}
-            >
-              Customers (Biz)
-            </button>
-          </div>
-
           <Button
             variant="gradient"
             size="sm"
@@ -383,32 +362,24 @@ export default function StudentsPage() {
           <StatCard
             title="Total Students"
             value={students.length}
-            change="+18 this semester"
-            isPositive={true}
             icon={GraduationCap}
             color="blue"
           />
           <StatCard
             title="Average Attendance"
-            value="87.2%"
-            change="-8.4% dip"
-            isPositive={false}
+            value={stats.overallAttendance === null ? "–" : `${stats.overallAttendance}%`}
             icon={Clock}
             color="amber"
           />
           <StatCard
             title="Low Attendance Alert"
-            value={students.filter(s => s.attendance < 75).length}
-            change="Critical"
-            isPositive={false}
+            value={students.filter(s => s.attendance !== null && s.attendance < 75).length}
             icon={AlertTriangle}
             color="rose"
           />
           <StatCard
             title="Regular Status"
             value={students.filter(s => s.status === 'Regular').length}
-            change="Compliant"
-            isPositive={true}
             icon={CheckCircle2}
             color="emerald"
           />
@@ -418,32 +389,24 @@ export default function StudentsPage() {
           <StatCard
             title="Total Customers"
             value={customers.length}
-            change="+3 new accounts"
-            isPositive={true}
             icon={Users}
             color="cyan"
           />
           <StatCard
             title="VIP Enterprise"
             value={customers.filter(c => c.status.includes('VIP')).length}
-            change="High LTV"
-            isPositive={true}
             icon={ShoppingBag}
             color="blue"
           />
           <StatCard
-            title="CRM Valuation"
-            value="₹26,72,000"
-            change="+21% QoQ"
-            isPositive={true}
+            title="Spent in all"
+            value={shortMoney(customers.reduce((t, c) => t + (Number(c.totalSpent) || 0), 0))}
             icon={TrendingUp}
             color="emerald"
           />
           <StatCard
-            title="Active Pipeline"
-            value="8 Corporate"
-            change="100% Retained"
-            isPositive={true}
+            title="Orders in all"
+            value={customers.reduce((t, c) => t + (Number(c.orders) || 0), 0)}
             icon={Layers}
             color="blue"
           />
@@ -459,7 +422,7 @@ export default function StudentsPage() {
           searchKeys={['name', 'id', 'department', 'email']}
           filterKey="department"
           filterLabel="Department"
-          filterOptions={['Computer Science', 'Information Technology', 'Mechanical Engineering', 'Electronics & Comm.', 'Business Admin']}
+          filterOptions={departmentNames}
           pageSize={8}
         />
       ) : (
@@ -470,7 +433,7 @@ export default function StudentsPage() {
           searchKeys={['name', 'id', 'email', 'phone']}
           filterKey="status"
           filterLabel="Status"
-          filterOptions={['VIP Enterprise', 'Active', 'Standard']}
+          filterOptions={[...new Set(customers.map(c => c.status))]}
           pageSize={8}
         />
       )}
@@ -530,11 +493,7 @@ export default function StudentsPage() {
                   onChange={(e) => setStudentForm({ ...studentForm, department: e.target.value })}
                   className="w-full px-3 py-2 text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl"
                 >
-                  <option value="Computer Science">Computer Science</option>
-                  <option value="Information Technology">Information Technology</option>
-                  <option value="Mechanical Engineering">Mechanical Engineering</option>
-                  <option value="Electronics & Comm.">Electronics & Comm.</option>
-                  <option value="Business Admin">Business Admin</option>
+                  {(departmentNames.length ? departmentNames : ['General']).map(d => <option key={d}>{d}</option>)}
                 </select>
               </div>
               <div>
@@ -577,8 +536,9 @@ export default function StudentsPage() {
                   className="w-full px-3 py-2 text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl"
                 >
                   <option value="VIP Enterprise">VIP Enterprise</option>
-                  <option value="Active">Active</option>
-                  <option value="Standard">Standard</option>
+                  <option value="Gold Member">Gold Member</option>
+                  <option value="Silver Member">Silver Member</option>
+                  <option value="Regular">Regular</option>
                 </select>
               </div>
             </div>
@@ -639,19 +599,6 @@ export default function StudentsPage() {
 
           {isInstitution && (
             <div className="grid grid-cols-2 gap-3">
-              <div>
-                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1">
-                  Attendance Percentage (%)
-                </label>
-                <input
-                  type="number"
-                  min="0"
-                  max="100"
-                  value={studentForm.attendance}
-                  onChange={(e) => setStudentForm({ ...studentForm, attendance: Number(e.target.value) })}
-                  className="w-full px-3 py-2 text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl"
-                />
-              </div>
               <div>
                 <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1">
                   Compliance Status

@@ -32,18 +32,19 @@ export default function AIInsightCard({ onOpenAnalysis }) {
         icon: TrendingUp,
         color: 'text-emerald-400 bg-emerald-500/10',
         title: 'Sales & Revenue Turnover',
-        text: `Gross sales recorded at ${curr}${stats.revenue?.toLocaleString('en-IN') || '0'} with 100% tenant data partition isolation.`,
+        text: stats.revenue ? `${curr}${stats.revenue.toLocaleString('en-IN')} in the last 30 days${stats.revenueGrowth ? `, ${stats.revenueGrowth.percent > 0 ? '+' : ''}${stats.revenueGrowth.percent}% against the 30 days before` : ''}.` : 'No income recorded in the last 30 days.',
         actionLabel: 'Analyze Sales',
         query: 'What were our sales this month?'
       },
       {
         id: 2,
-        icon: stats.lowStockCount > 0 ? AlertTriangle : CheckCircle,
-        color: stats.lowStockCount > 0 ? 'text-violet-400 bg-violet-500/10' : 'text-emerald-400 bg-emerald-500/10',
+        icon: stats.lowStockCount + stats.outOfStockCount > 0 ? AlertTriangle : CheckCircle,
+        color: stats.lowStockCount + stats.outOfStockCount > 0 ? 'text-violet-400 bg-violet-500/10' : 'text-emerald-400 bg-emerald-500/10',
         title: 'Inventory Buffer Health',
-        text: stats.lowStockCount > 0
-          ? `Alert: ${stats.lowStockCount} products are below configured minimum safety thresholds.`
-          : `All ${stats.totalProducts} catalog products are currently operating at healthy buffer levels.`,
+        show: stats.totalProducts > 0,
+        text: stats.lowStockCount + stats.outOfStockCount > 0
+          ? `${stats.lowStockCount} products are low and ${stats.outOfStockCount} are out of stock.`
+          : `All ${stats.totalProducts} products have enough stock.`,
         actionLabel: 'Replenish via Agent',
         query: 'Find low-stock products and create tasks for the inventory team.'
       },
@@ -53,7 +54,7 @@ export default function AIInsightCard({ onOpenAnalysis }) {
         color: stats.pendingInvoicesTotal > 0 ? 'text-rose-400 bg-rose-500/10' : 'text-blue-400 bg-blue-500/10',
         title: 'Accounts Receivable',
         text: stats.pendingInvoicesTotal > 0
-          ? `${curr}${stats.pendingInvoicesTotal.toLocaleString('en-IN')} pending in unpaid invoices requiring accounts follow-up.`
+          ? `${curr}${stats.pendingInvoicesTotal.toLocaleString('en-IN')} in invoices that are not paid yet.`
           : 'All customer invoices are cleared with zero overdue payment balances.',
         actionLabel: 'Review Invoices',
         query: 'Show me our pending invoices.'
@@ -63,14 +64,14 @@ export default function AIInsightCard({ onOpenAnalysis }) {
         icon: Zap,
         color: 'text-orange-400 bg-orange-500/10',
         title: 'Automation & Workflow Velocity',
-        text: `${stats.activeRulesCount || 7} automated rules online • ${stats.pendingTasksLive || 0} active deliverables on schedule.`,
+        text: `${stats.activeRulesCount} rules on, ${stats.automationRuns} actions done. ${stats.pendingTasksLive} open tasks, ${stats.overdueTasksLive} late.`,
         actionLabel: 'Run Agent Diagnostic',
         query: 'Analyze my business and tell me what needs attention.'
       }
     ];
   };
 
-  const insights = getDynamicInsights();
+  const insights = getDynamicInsights().filter(i => i.show !== false);
 
   const handleActionClick = (query) => {
     if (onOpenAnalysis) {
@@ -101,7 +102,7 @@ export default function AIInsightCard({ onOpenAnalysis }) {
                 </span>
               </div>
               <p className="text-xs text-blue-200/80 mt-0.5">
-                SMARTORA Autonomous Intelligence Layer analyzing live operational telemetry
+                Worked out from the records of this business
               </p>
             </div>
           </div>

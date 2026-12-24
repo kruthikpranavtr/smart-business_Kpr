@@ -201,7 +201,7 @@ export default function TasksPage() {
             Operational Task Management
           </h1>
           <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-            Sprint work packages, faculty commitments, and administrative deadlines
+            Who does what, and until when
           </p>
         </div>
 
@@ -221,32 +221,24 @@ export default function TasksPage() {
         <StatCard
           title="Completed"
           value={totalCompleted}
-          change="91% on-time"
-          isPositive={true}
           icon={CheckCircle2}
           color="emerald"
         />
         <StatCard
           title="In Progress"
           value={totalInProgress}
-          change="Active sprint"
-          isPositive={true}
           icon={CheckSquare}
           color="blue"
         />
         <StatCard
           title="Pending"
           value={totalPending}
-          change="Awaiting start"
-          isPositive={true}
           icon={Clock}
           color="amber"
         />
         <StatCard
           title="Overdue"
           value={totalOverdue}
-          change="Urgent follow-up"
-          isPositive={false}
           icon={AlertCircle}
           color="rose"
         />

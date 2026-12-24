@@ -38,11 +38,13 @@ import {
   Activity,
   BedDouble,
   Key,
-  ConciergeBell
+  ConciergeBell,
+  Award
 } from 'lucide-react';
 import { useData } from '../../context/DataContext';
 import { useAuth } from '../../context/AuthContext';
 import { ROLES } from '../../data/mockData';
+import { worksWithRooms } from '../../config/access';
 
 export default function Sidebar({
   currentPage,
@@ -52,7 +54,7 @@ export default function Sidebar({
   isMobileOpen,
   onCloseMobile
 }) {
-  const { stats, currentOrganization } = useData();
+  const { stats, currentOrganization, rooms } = useData();
   const { currentUser } = useAuth();
 
   const userRole = currentUser?.role || ROLES.COMPANY_ADMIN;
@@ -74,7 +76,7 @@ export default function Sidebar({
     { id: 'projects', label: 'Projects & Pipeline', icon: Layers, category: 'Operations' },
     { id: 'appointments', label: 'Appointments', icon: Calendar, category: 'Operations', badge: stats.upcomingAppointmentsCount ? String(stats.upcomingAppointmentsCount) : null },
     { id: 'tasks', label: 'Tasks', icon: CheckSquare, category: 'Operations', badge: stats.pendingTasksLive ? String(stats.pendingTasksLive) : null },
-    { id: 'automation', label: 'Smart Automation', icon: Zap, category: 'Operations', badge: 'Active', badgeColor: 'bg-emerald-500 text-white' },
+    { id: 'automation', label: 'Automation', icon: Zap, category: 'Operations', badge: stats.activeRulesCount ? 'On' : null, badgeColor: 'bg-emerald-500 text-white' },
     { id: 'attendance', label: 'Attendance', icon: Clock, category: 'Operations' },
 
     // Financials
@@ -109,7 +111,7 @@ export default function Sidebar({
 
     const orgType = currentOrganization?.type || 'Company';
     const isCollege = orgType.includes('College') || orgType.includes('Education');
-    const isHotel = orgType.includes('Hotel') || orgType.includes('Resort');
+    const isHotel = orgType.includes('Hotel') || orgType.includes('Resort') || (userRole === ROLES.STAFF && worksWithRooms(currentUser));
 
     // 2. COLLEGE PORTAL NAVIGATION
     if (isCollege) {
@@ -280,7 +282,10 @@ export default function Sidebar({
 
     // Default: Company Admin (Standard tenant module filter)
     const enabledSet = new Set(currentOrganization?.enabledModules || []);
-    return allNavItems.filter(item => {
+    const roomItems = rooms.length
+      ? [{ id: 'rooms', label: 'Rooms', icon: BedDouble }, { id: 'front-desk', label: 'Front Desk', icon: ConciergeBell }, { id: 'housekeeping', label: 'Housekeeping', icon: Sparkles }]
+      : [];
+    const main = allNavItems.filter(item => {
       if (
         item.id === 'dashboard' ||
         item.id === 'finance' ||
@@ -295,6 +300,7 @@ export default function Sidebar({
       }
       return enabledSet.has(item.id);
     });
+    return [main[0], ...roomItems, ...main.slice(1)];
   };
 
   const visibleNavItems = getNavItemsForRole();
@@ -353,7 +359,7 @@ export default function Sidebar({
                   SMARTORA
                 </span>
                 <span className="block text-[10px] font-semibold text-slate-400 dark:text-slate-500 tracking-wider uppercase">
-                  Manage • Automate • Grow
+                  Business manager
                 </span>
               </div>
             )}

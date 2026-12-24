@@ -26,6 +26,9 @@ import StatCard from '../../components/common/StatCard';
 import Badge from '../../components/common/Badge';
 import Button from '../../components/common/Button';
 import Modal from '../../components/common/Modal';
+import { fresh } from '../../data/seed';
+import { exportService } from '../../services/exportService';
+import { avatarOf } from '../../utils/avatar';
 
 export default function EndUserDashboard({ onNavigate }) {
   const { currentUser } = useAuth();
@@ -35,6 +38,7 @@ export default function EndUserDashboard({ onNavigate }) {
     appointments,
     addAppointment,
     projects,
+    updateInvoiceStatus,
     logAuditEvent
   } = useData();
   const { addToast } = useToast();
@@ -55,13 +59,13 @@ export default function EndUserDashboard({ onNavigate }) {
   });
 
   // Support Ticket Form State
-  const [tickets, setTickets] = useState([
+  const [tickets, setTickets] = useState(() => fresh([
     {
       id: 'TCK-1092',
       subject: 'API Webhook integration payload query',
       priority: 'Medium',
       status: 'In Progress',
-      date: '2025-02-18',
+      date: '2026-09-18',
       response: 'Senior architect assigned. Analysis underway.'
     },
     {
@@ -69,10 +73,10 @@ export default function EndUserDashboard({ onNavigate }) {
       subject: 'Q1 Service Level Agreement report request',
       priority: 'Low',
       status: 'Resolved',
-      date: '2025-02-10',
+      date: '2026-09-10',
       response: 'Report transmitted via email to CTO office.'
     }
-  ]);
+  ]));
 
   const [ticketForm, setTicketForm] = useState({
     subject: '',
@@ -81,10 +85,16 @@ export default function EndUserDashboard({ onNavigate }) {
     details: ''
   });
 
-  // Filter invoices for client / tenant
+  // Only what belongs to this client: by the person's name, or by the company in "CTO @ Company"
+  const company = (currentUser?.designation || '').split('@')[1]?.trim().toLowerCase();
+  const belongsToClient = text => {
+    const t = (text || '').toLowerCase();
+    return t.includes((currentUser?.name || '-').toLowerCase()) || Boolean(company && t.includes(company));
+  };
+  const clientProjects = projects.filter(p => belongsToClient(p.client));
   const clientInvoices = useMemo(() => {
-    return invoices.slice(0, 5);
-  }, [invoices]);
+    return invoices.filter(i => belongsToClient(i.customer));
+  }, [invoices, currentUser]);
 
   const totalBilled = useMemo(() => {
     return clientInvoices.reduce((acc, inv) => acc + (Number(inv.total) || Number(inv.amount) || 0), 0);
@@ -98,17 +108,21 @@ export default function EndUserDashboard({ onNavigate }) {
 
   // Client Appointments
   const clientAppointments = useMemo(() => {
-    return appointments.slice(0, 4);
-  }, [appointments]);
+    return appointments.filter(a => belongsToClient(a.clientName));
+  }, [appointments, currentUser]);
 
   // Handle Download Receipt
   const handleDownloadReceipt = (inv) => {
+    exportService.downloadCSV(inv.invoiceNumber || inv.id, [
+      ...(inv.items || []).map(i => ({ Description: i.description, Quantity: i.quantity, UnitPrice: i.unitPrice, Amount: i.quantity * i.unitPrice })),
+      { Description: 'GST', Amount: inv.tax }, { Description: `Total (${inv.status}), ${inv.customer}, ${inv.date}`, Amount: inv.total }
+    ], ['Description', 'Quantity', 'UnitPrice', 'Amount']);
     logAuditEvent({
       action: 'INVOICE_RECEIPT_DOWNLOAD',
       module: 'Client Portal',
       details: `Client ${currentUser?.name} downloaded invoice receipt for ${inv.invoiceNumber || inv.id}`
     });
-    addToast('Receipt Downloaded', `Official receipt for ${inv.invoiceNumber || inv.id} generated and downloaded.`, 'success');
+    addToast('Downloaded', `${inv.invoiceNumber || inv.id} is in your downloads.`, 'success');
   };
 
   // Handle Book Appointment
@@ -155,7 +169,8 @@ export default function EndUserDashboard({ onNavigate }) {
       module: 'Client Portal',
       details: `Client payment simulated for ${selectedInvoice.invoiceNumber || selectedInvoice.id} of ₹${(selectedInvoice.total || selectedInvoice.amount || 0).toLocaleString('en-IN')}`
     });
-    addToast('Payment Processed', `Payment of ₹${(selectedInvoice.total || selectedInvoice.amount || 0).toLocaleString('en-IN')} confirmed! Thank you.`, 'success');
+    updateInvoiceStatus(selectedInvoice.id, 'Paid');
+    addToast('Marked as paid', `Test payment of ₹${(selectedInvoice.total || selectedInvoice.amount || 0).toLocaleString('en-IN')} saved.`, 'success');
     setIsPayModalOpen(false);
   };
 
@@ -173,7 +188,7 @@ export default function EndUserDashboard({ onNavigate }) {
       priority: ticketForm.priority,
       status: 'Open',
       date: new Date().toISOString().split('T')[0],
-      response: 'Ticket logged with Priority Support Queue. Assigned within 30 minutes.'
+      response: 'We have your question and will answer here.'
     };
 
     setTickets([newTicket, ...tickets]);
@@ -183,7 +198,7 @@ export default function EndUserDashboard({ onNavigate }) {
       details: `Client submitted ticket: ${newTicket.subject} (${newTicket.id})`
     });
 
-    addToast('Ticket Created', `Your support inquiry ${newTicket.id} has been dispatched to engineering support.`, 'success');
+    addToast('Ticket Created', `Your support inquiry ${newTicket.id} is saved. We answer here.`, 'success');
     setTicketForm({
       subject: '',
       priority: 'Medium',
@@ -238,33 +253,32 @@ export default function EndUserDashboard({ onNavigate }) {
           value={`₹${totalBilled.toLocaleString('en-IN')}`}
           icon={CreditCard}
           color="blue"
-          trend="Lifetime enterprise billing"
+          subtext={`${clientInvoices.length} ${clientInvoices.length === 1 ? 'invoice' : 'invoices'}`}
         />
         <StatCard
           title="Total Settled"
           value={`₹${totalPaid.toLocaleString('en-IN')}`}
           icon={DollarSign}
           color="emerald"
-          trend="All invoices up to date"
+          subtext={totalBilled > totalPaid ? `₹${(totalBilled - totalPaid).toLocaleString("en-IN")} still open` : "nothing open"}
         />
         <StatCard
-          title="Active Engagements"
-          value="2 Projects"
+          title="Running projects"
+          value={clientProjects.filter(p => p.status !== 'Completed').length}
           icon={Building2}
           color="purple"
-          trend="SLA 99.98% uptime"
+          subtext={clientProjects[0]?.title}
         />
         <StatCard
           title="Support Tickets"
           value={`${tickets.filter(t => t.status !== 'Resolved').length} Active`}
           icon={LifeBuoy}
           color="amber"
-          trend="Average response: 18m"
         />
       </div>
 
       {/* Tabs */}
-      <div className="flex items-center gap-2 border-b border-slate-200 dark:border-slate-800 pb-2">
+      <div className="flex flex-wrap items-center gap-2 border-b border-slate-200 dark:border-slate-800 pb-2">
         <button
           onClick={() => setActiveTab('overview')}
           className={`px-4 py-2 text-sm font-medium rounded-lg transition-all ${
@@ -315,48 +329,24 @@ export default function EndUserDashboard({ onNavigate }) {
               <div className="flex items-center justify-between mb-4">
                 <h3 className="font-semibold text-slate-900 dark:text-white flex items-center gap-2">
                   <Building2 className="w-5 h-5 text-blue-600" />
-                  Active Enterprise Engagements
+                  Your projects
                 </h3>
-                <span className="text-xs text-slate-500">Service Level: Platinum Enterprise</span>
               </div>
 
               <div className="space-y-4">
-                <div className="p-4 rounded-xl border border-blue-100 dark:border-blue-900/50 bg-blue-50/40 dark:bg-blue-950/20">
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <h4 className="font-bold text-slate-900 dark:text-white">Cloud Infrastructure Migration - Phase II</h4>
-                      <p className="text-xs text-slate-500 mt-0.5">Assigned to: Architecture & DevOps Team</p>
+                {clientProjects.length === 0 && <p className="text-sm text-slate-500">No project is running for you now.</p>}
+                {clientProjects.map(p => (
+                  <div key={p.id} className="p-4 rounded-xl border border-blue-100 dark:border-blue-900/50 bg-blue-50/40 dark:bg-blue-950/20">
+                    <div className="flex items-center justify-between gap-2">
+                      <h4 className="font-bold text-slate-900 dark:text-white">{p.title}</h4>
+                      <Badge variant={p.status === 'Completed' ? 'info' : 'success'}>{p.status}</Badge>
                     </div>
-                    <Badge variant="success">Active</Badge>
+                    <p className="text-xs text-slate-500 mt-0.5">Team: {(p.team || []).join(', ')}</p>
+                    <div className="mt-3 flex justify-between text-xs mb-1"><span className="text-slate-500">Progress</span><span className="font-medium text-slate-700 dark:text-slate-300">{p.progress}%</span></div>
+                    <div className="w-full bg-slate-200 dark:bg-slate-800 rounded-full h-2"><div className="bg-blue-600 h-2 rounded-full" style={{ width: `${p.progress}%` }} /></div>
+                    <p className="mt-3 text-xs text-slate-500">Due on {p.deadline}</p>
                   </div>
-                  <div className="mt-3">
-                    <div className="flex justify-between text-xs mb-1">
-                      <span className="text-slate-500">Milestone Progress</span>
-                      <span className="font-medium text-slate-700 dark:text-slate-300">75% Complete</span>
-                    </div>
-                    <div className="w-full bg-slate-200 dark:bg-slate-800 rounded-full h-2">
-                      <div className="bg-blue-600 h-2 rounded-full" style={{ width: '75%' }}></div>
-                    </div>
-                  </div>
-                  <div className="mt-3 flex items-center justify-between text-xs text-slate-500">
-                    <span>Target Delivery: March 31, 2025</span>
-                    <span>Next Review: Thursday 2:00 PM</span>
-                  </div>
-                </div>
-
-                <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/30">
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <h4 className="font-bold text-slate-900 dark:text-white">24/7 AI Automation & Incident Monitoring</h4>
-                      <p className="text-xs text-slate-500 mt-0.5">Service tier: Guaranteed 15-minute response SLA</p>
-                    </div>
-                    <Badge variant="info">Subscribed</Badge>
-                  </div>
-                  <div className="mt-3 flex items-center justify-between text-xs text-slate-500">
-                    <span>Renewal: Annual Contract (Oct 2025)</span>
-                    <span className="text-emerald-600 font-medium">All systems operational</span>
-                  </div>
-                </div>
+                ))}
               </div>
             </div>
 
@@ -391,7 +381,7 @@ export default function EndUserDashboard({ onNavigate }) {
                         <td className="py-3 font-mono font-medium text-slate-900 dark:text-white">
                           {inv.invoiceNumber || inv.id}
                         </td>
-                        <td className="py-3 text-slate-500">{inv.issueDate || inv.date || '2025-02-15'}</td>
+                        <td className="py-3 text-slate-500">{inv.issueDate || inv.date || ''}</td>
                         <td className="py-3 font-semibold text-slate-900 dark:text-white">
                           ₹{(Number(inv.total) || Number(inv.amount) || 0).toLocaleString('en-IN')}
                         </td>
@@ -424,7 +414,7 @@ export default function EndUserDashboard({ onNavigate }) {
               </h3>
               <div className="flex items-center gap-3 p-3 bg-slate-50 dark:bg-slate-800/50 rounded-xl mb-4">
                 <img
-                  src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150"
+                  src={avatarOf({ name: 'Rahul Verma' })}
                   alt="Rahul Verma"
                   className="w-12 h-12 rounded-full object-cover border-2 border-white shadow-sm"
                 />
@@ -516,7 +506,7 @@ export default function EndUserDashboard({ onNavigate }) {
                       <td className="py-3.5 font-mono font-bold text-slate-900 dark:text-white">
                         {inv.invoiceNumber || inv.id}
                       </td>
-                      <td className="py-3.5 text-slate-500">{inv.issueDate || inv.date || '2025-02-15'}</td>
+                      <td className="py-3.5 text-slate-500">{inv.issueDate || inv.date || ''}</td>
                       <td className="py-3.5 text-slate-500">{inv.dueDate || '2025-03-01'}</td>
                       <td className="py-3.5 font-bold text-slate-900 dark:text-white">
                         ₹{amount.toLocaleString('en-IN')}
@@ -594,7 +584,7 @@ export default function EndUserDashboard({ onNavigate }) {
                     </h4>
                     <p className="text-xs text-slate-500 flex items-center gap-1.5">
                       <Clock className="w-3.5 h-3.5 text-slate-400" />
-                      {appt.date || '2025-02-28'} • {appt.time || '11:00 AM IST'}
+                      {appt.date || ''} • {appt.time || '11:00 AM IST'}
                     </p>
                     {appt.notes && (
                       <p className="text-xs text-slate-400 italic mt-1">"{appt.notes}"</p>
@@ -812,7 +802,7 @@ export default function EndUserDashboard({ onNavigate }) {
       <Modal
         isOpen={isPayModalOpen}
         onClose={() => setIsPayModalOpen(false)}
-        title="Simulated Enterprise Payment Gateway"
+        title="Test payment"
       >
         {selectedInvoice && (
           <div className="space-y-4">
@@ -850,9 +840,9 @@ export default function EndUserDashboard({ onNavigate }) {
               </div>
             </div>
 
-            <div className="text-[11px] text-slate-400 flex items-center gap-1">
+            <div className="text-xs text-slate-500 flex items-center gap-1">
               <ShieldCheck className="w-4 h-4 text-emerald-500" />
-              256-Bit Encrypted Secure Payment Sandbox (Hackathon Simulation)
+              This is a test payment. No money moves.
             </div>
 
             <div className="flex justify-end gap-2 pt-2">
@@ -866,7 +856,7 @@ export default function EndUserDashboard({ onNavigate }) {
                 variant="primary"
                 onClick={handlePayInvoice}
               >
-                Simulate Instant Payment
+                Mark as paid
               </Button>
             </div>
           </div>

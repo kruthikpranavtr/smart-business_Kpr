@@ -72,7 +72,7 @@ export default function CollegeHODDashboard({ onNavigate }) {
   }, [exams, departmentName]);
 
   const atRiskStudents = useMemo(() => {
-    return deptStudents.filter(s => (s.attendance || 85) < 75);
+    return deptStudents.filter(s => s.attendance !== null && s.attendance < 75);
   }, [deptStudents]);
 
   // Student Form State
@@ -149,24 +149,18 @@ export default function CollegeHODDashboard({ onNavigate }) {
         <StatCard
           title="Department Scholars"
           value={deptStudents.length}
-          change="+3 This Term"
-          isPositive={true}
           icon={GraduationCap}
           color="blue"
         />
         <StatCard
           title="Department Faculty"
-          value={deptFaculty.length || 6}
-          change="100% Onboarded"
-          isPositive={true}
+          value={deptFaculty.length}
           icon={Users}
           color="cyan"
         />
         <StatCard
           title="Curriculum Modules"
           value={deptSubjects.length}
-          change="Syllabus Active"
-          isPositive={true}
           icon={BookOpen}
           color="emerald"
         />
@@ -256,10 +250,10 @@ export default function CollegeHODDashboard({ onNavigate }) {
                     </td>
                     <td className="px-5 py-3.5">
                       <div className="flex items-center gap-2">
-                        <span className={`font-bold ${(student.attendance || 90) < 75 ? 'text-rose-600' : 'text-emerald-600'}`}>
-                          {student.attendance || 90}%
+                        <span className={`font-bold ${(student.attendance ?? 100) < 75 ? 'text-rose-600' : 'text-emerald-600'}`}>
+                          {student.attendance ?? '–'}%
                         </span>
-                        {(student.attendance || 90) < 75 && (
+                        {(student.attendance ?? 100) < 75 && (
                           <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-rose-50 text-rose-600 border border-rose-200">
                             Shortage
                           </span>

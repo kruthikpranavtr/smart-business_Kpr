@@ -9,10 +9,14 @@ import ConfirmDialog from '../components/common/ConfirmDialog';
 import StatCard from '../components/common/StatCard';
 import { useData } from '../context/DataContext';
 import { useToast } from '../context/ToastContext';
+import { exportService } from '../services/exportService';
+import { shortMoney } from '../utils/metrics';
 
 export default function InventoryPage() {
   const { products, addProduct, updateProduct, deleteProduct, stats } = useData();
   const { addToast } = useToast();
+
+  const categories = [...new Set(products.map(p => p.category))].filter(Boolean);
 
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
@@ -21,19 +25,25 @@ export default function InventoryPage() {
 
   const [formData, setFormData] = useState({
     name: '',
-    category: 'Hardware',
+    category: categories[0] || 'General',
     stock: 10,
     minStock: 5,
-    price: 9999
+    price: ''
   });
+
+  const toOrder = products.filter(p => p.status !== 'Healthy').sort((a, b) => a.stock - b.stock);
+  // Enough of each product to reach twice its minimum
+  const downloadOrderList = () => exportService.downloadCSV('order-list', toOrder.map(p => ({
+    Product: p.name, Supplier: p.supplier || '', InStock: p.stock, Minimum: p.minStock, Order: Math.max(1, p.minStock * 2 - p.stock), UnitPrice: p.price
+  })));
 
   const handleOpenAdd = () => {
     setFormData({
       name: '',
-      category: 'Hardware',
+      category: categories[0] || 'General',
       stock: 10,
       minStock: 5,
-      price: 9999
+      price: ''
     });
     setIsAddModalOpen(true);
   };
@@ -88,7 +98,7 @@ export default function InventoryPage() {
   const columns = [
     {
       key: 'name',
-      label: 'Product / Hardware Item',
+      label: 'Product',
       sortable: true,
       render: (p) => (
         <div>
@@ -168,7 +178,7 @@ export default function InventoryPage() {
             Inventory & Asset Management
           </h1>
           <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-            Track hardware supplies, classroom AV equipment, and automated reorder buffers
+            What is in stock, what it is worth and what has to be ordered
           </p>
         </div>
 
@@ -183,30 +193,14 @@ export default function InventoryPage() {
         </Button>
       </div>
 
-      {/* Proactive Low Stock Warning Callout */}
-      {stats.lowStockCount > 0 && (
+      {toOrder.length > 0 && (
         <div className="p-4 rounded-2xl bg-violet-50 dark:bg-violet-950/30 border border-violet-200 dark:border-violet-900/50 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-violet-800 dark:text-violet-300">
-          <div className="flex items-center gap-3">
-            <div className="p-2 rounded-xl bg-violet-500 text-white shrink-0">
-              <AlertTriangle className="w-5 h-5 animate-pulse" />
-            </div>
-            <div>
-              <h4 className="font-bold text-sm">
-                ⚠ INVENTORY BUFFER DEFICIT DETECTED
-              </h4>
-              <p className="text-xs text-violet-700 dark:text-violet-400 mt-0.5">
-                Dell UltraSharp 4K Monitor stock is below minimum buffer (4 remaining, min 8). HP LaserJet Toner is Out of Stock.
-              </p>
-            </div>
-          </div>
-
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={() => addToast('Procurement Request Sent', 'Purchase requisition #PO-9411 dispatched to vendor.', 'success')}
-            className="shrink-0 text-xs font-semibold border-violet-300 dark:border-violet-800 text-violet-900 dark:text-violet-200"
-          >
-            Trigger Bulk Restock
+          <p className="text-sm flex items-start gap-2">
+            <AlertTriangle className="w-5 h-5 shrink-0" />
+            <span><strong>{toOrder.length} {toOrder.length === 1 ? 'product needs' : 'products need'} new stock:</strong> {toOrder.slice(0, 4).map(p => `${p.name} (${p.stock} left)`).join(', ')}{toOrder.length > 4 && ' and more'}</span>
+          </p>
+          <Button variant="outline" size="sm" onClick={downloadOrderList} className="shrink-0 text-xs font-semibold border-violet-300 dark:border-violet-800 text-violet-900 dark:text-violet-200">
+            Download order list
           </Button>
         </div>
       )}
@@ -216,17 +210,13 @@ export default function InventoryPage() {
         <StatCard
           title="Total Products"
           value={stats.totalProducts}
-          change="Full Catalog"
-          isPositive={true}
           icon={Package}
           color="blue"
-          subtext="Across 8 categories"
+          subtext={`in ${categories.length} ${categories.length === 1 ? "category" : "categories"}`}
         />
         <StatCard
           title="Low Stock"
           value={stats.lowStockCount}
-          change="Approaching buffer"
-          isPositive={false}
           icon={AlertTriangle}
           color="amber"
           subtext="Reorder recommended"
@@ -234,20 +224,16 @@ export default function InventoryPage() {
         <StatCard
           title="Out of Stock"
           value={stats.outOfStockCount}
-          change="Immediate action"
-          isPositive={false}
           icon={AlertTriangle}
           color="rose"
-          subtext="1 consumable item"
+          subtext="cannot be sold now"
         />
         <StatCard
           title="Inventory Value"
-          value={`₹${(stats.inventoryValuation / 100000).toFixed(2)}L`}
-          change="+11.4% valuation"
-          isPositive={true}
+          value={shortMoney(stats.inventoryValuation)}
           icon={Layers}
           color="emerald"
-          subtext="Current warehouse worth"
+          subtext="price x pieces in stock"
         />
       </div>
 
@@ -259,9 +245,11 @@ export default function InventoryPage() {
         searchKeys={['name', 'id', 'category']}
         filterKey="category"
         filterLabel="Category"
-        filterOptions={['Hardware', 'Peripherals', 'Networking', 'Consumables', 'Components', 'Classroom Tech', 'Lab Equipment', 'Power', 'Furniture', 'Storage']}
+        filterOptions={categories}
         pageSize={8}
       />
+
+      <datalist id="product-categories">{categories.map(c => <option key={c} value={c} />)}</datalist>
 
       {/* Modal: Add Product */}
       <Modal
@@ -290,18 +278,13 @@ export default function InventoryPage() {
               <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1">
                 Category
               </label>
-              <select
+              <input
+                list="product-categories"
+                required
                 value={formData.category}
                 onChange={(e) => setFormData({ ...formData, category: e.target.value })}
                 className="w-full px-3 py-2 text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl"
-              >
-                <option value="Hardware">Hardware</option>
-                <option value="Peripherals">Peripherals</option>
-                <option value="Networking">Networking</option>
-                <option value="Lab Equipment">Lab Equipment</option>
-                <option value="Classroom Tech">Classroom Tech</option>
-                <option value="Consumables">Consumables</option>
-              </select>
+              />
             </div>
 
             <div>

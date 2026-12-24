@@ -23,27 +23,31 @@ import { useToast } from '../../context/ToastContext';
 import StatCard from '../../components/common/StatCard';
 import Badge from '../../components/common/Badge';
 import Button from '../../components/common/Button';
+import { attendanceSummary, lastDays, taskSummary, toDay } from '../../utils/metrics';
 
 export default function StaffDashboard({ onNavigate }) {
   const { currentUser } = useAuth();
-  const { tasks, toggleTaskStatus, notifications, currentOrganization } = useData();
+  const { tasks, toggleTaskStatus, attendance, addAttendanceRecord, currentOrganization } = useData();
   const { addToast } = useToast();
 
-  const [clockedIn, setClockedIn] = useState(true);
+  // Clocking in marks the person present today
+  const clockedIn = attendance.some(a => a.name === currentUser?.name && a.date === toDay() && a.status === 'Present');
 
   // My Tasks
   const myTasks = useMemo(() => {
-    return tasks.slice(0, 6);
-  }, [tasks]);
+    return tasks.filter(t => t.assignedTo === currentUser?.name);
+  }, [tasks, currentUser]);
+  const doneThisWeek = lastDays(myTasks.filter(t => t.status === 'Completed'), 7, 0, toDay(), t => t.completedDate).length;
+  const figures = taskSummary(myTasks);
+  const myMarks = attendanceSummary(attendance.filter(a => a.name === currentUser?.name));
 
   const handleClockToggle = () => {
-    const nextState = !clockedIn;
-    setClockedIn(nextState);
-    if (nextState) {
-      addToast('Clocked In', 'Your daily shift timestamp has been recorded.', 'success');
-    } else {
-      addToast('Clocked Out', 'Shift recorded. Enjoy your rest!', 'info');
+    if (clockedIn) {
+      addToast('Already marked', 'You are marked present today.', 'info');
+      return;
     }
+    addAttendanceRecord({ name: currentUser.name, department: currentUser.department || 'Operations', status: 'Present' });
+    addToast('Marked present', 'Your attendance of today is saved.', 'success');
   };
 
   return (
@@ -75,7 +79,7 @@ export default function StaffDashboard({ onNavigate }) {
             onClick={handleClockToggle}
             className={clockedIn ? 'border-emerald-400 text-emerald-600' : ''}
           >
-            {clockedIn ? 'Clocked In (Active)' : 'Clock In Now'}
+            {clockedIn ? 'Present today' : 'Mark me present'}
           </Button>
           <Button
             variant="primary"
@@ -92,35 +96,27 @@ export default function StaffDashboard({ onNavigate }) {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
         <StatCard
           title="Assigned Tasks"
-          value={myTasks.length}
-          change="3 Priority Items"
-          changeType="neutral"
+          value={figures.open}
           icon={CheckSquare}
-          description="Assigned to your queue"
+          description={`${figures.overdue} late`}
         />
         <StatCard
           title="Completed This Week"
-          value={myTasks.filter(t => t.status === 'Completed').length || 4}
-          change="100% On-Time"
-          changeType="positive"
+          value={doneThisWeek}
           icon={CheckCircle2}
-          description="Closed deliverables"
+          description="last 7 days"
         />
         <StatCard
           title="Attendance & Punctuality"
-          value="98.5%"
-          change="Regular Tier"
-          changeType="positive"
+          value={myMarks.overall === null ? "–" : `${myMarks.overall}%`}
           icon={Calendar}
-          description="Monthly attendance record"
+          description={`${myMarks.people[0]?.days || 0} days marked`}
         />
         <StatCard
-          title="Performance Rating"
-          value="4.9 / 5.0"
-          change="Top 5% Staff"
-          changeType="positive"
+          title="Finished On Time"
+          value={figures.onTimeRate === null ? "–" : `${figures.onTimeRate}%`}
           icon={Award}
-          description="Department supervisor score"
+          description="of your finished tasks"
         />
       </div>
 

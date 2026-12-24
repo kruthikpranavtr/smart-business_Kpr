@@ -124,7 +124,7 @@ export default function AIChatBox({ onNavigate }) {
     setMessages(prev =>
       prev.map(m => (m.id === msgId ? { ...m, isApproved: true } : m))
     );
-    addToast('Action Authorized', 'High-risk action approved and committed to SMARTORA records.', 'success');
+    addToast('Action Authorized', 'A task to place the order is on the task board. The app does not order by itself.', 'success');
   };
 
   const handleRejectAction = (msgId, approvalId) => {
@@ -181,7 +181,7 @@ export default function AIChatBox({ onNavigate }) {
               </span>
             </div>
             <p className="text-xs text-slate-500 dark:text-slate-400">
-              Scoped strictly to <strong className="text-blue-600 dark:text-blue-400">{currentOrganization?.name}</strong> • Zero Data Fabrication
+              Scoped strictly to <strong className="text-blue-600 dark:text-blue-400">{currentOrganization?.name}</strong>
             </p>
           </div>
         </div>
@@ -315,7 +315,7 @@ export default function AIChatBox({ onNavigate }) {
 
                       {msg.isApproved ? (
                         <div className="text-xs font-bold text-emerald-600 dark:text-emerald-400 flex items-center gap-1 pt-1">
-                          <Check className="w-4 h-4" /> Action Authorized & Committed to SMARTORA Database
+                          <Check className="w-4 h-4" /> Approved, see the task board
                         </div>
                       ) : msg.isRejected ? (
                         <div className="text-xs font-bold text-rose-600 dark:text-rose-400 flex items-center gap-1 pt-1">
@@ -333,7 +333,7 @@ export default function AIChatBox({ onNavigate }) {
                             onClick={() => handleApproveAction(msg.id, msg.approvalItem.id)}
                             className="px-3.5 py-1 text-xs font-bold rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white shadow-xs transition"
                           >
-                            Approve & Execute
+                            Approve
                           </button>
                         </div>
                       )}

@@ -36,10 +36,10 @@ export default function ReportsPage() {
       rowsCount: `${(sales?.length || 0) + (expenses?.length || 0)} ledger lines`,
       getData: () => [
         { Metric: 'Active Organization', Value: currentOrganization?.name || 'SMARTORA Default' },
-        { Metric: 'Industry Sector', Value: currentOrganization?.businessType || 'General Business' },
-        { Metric: 'Monthly Revenue', Value: `₹${(stats?.totalRevenue || 0).toLocaleString('en-IN')}` },
-        { Metric: 'Monthly Expenses', Value: `₹${(stats?.totalExpenses || 0).toLocaleString('en-IN')}` },
-        { Metric: 'Net Margin', Value: `₹${((stats?.totalRevenue || 0) - (stats?.totalExpenses || 0)).toLocaleString('en-IN')}` },
+        { Metric: 'Industry Sector', Value: currentOrganization?.type || '' },
+        { Metric: 'Income, last 30 days', Value: `₹${(stats.revenue).toLocaleString('en-IN')}` },
+        { Metric: 'Costs, last 30 days', Value: `₹${(stats.expenses).toLocaleString('en-IN')}` },
+        { Metric: 'Left over', Value: `₹${((stats.revenue) - (stats.expenses)).toLocaleString('en-IN')}` },
         { Metric: 'Registered Workforce', Value: (employees?.length || 0).toString() },
         { Metric: 'Active Product SKUs', Value: (products?.length || 0).toString() }
       ]
@@ -52,13 +52,13 @@ export default function ReportsPage() {
       rowsCount: `${invoices?.length || 0} tax invoices`,
       getData: () => (invoices || []).map(inv => ({
         InvoiceNumber: inv.invoiceNumber,
-        Customer: inv.customerName,
-        IssueDate: inv.issueDate,
+        Customer: inv.customer,
+        IssueDate: inv.date,
         DueDate: inv.dueDate,
         SubtotalINR: inv.subtotal,
-        TaxRate: `${inv.taxRate}%`,
-        TaxINR: inv.taxAmount,
-        TotalINR: inv.totalAmount,
+        TaxRate: inv.subtotal ? `${Math.round((inv.tax / inv.subtotal) * 100)}%` : '',
+        TaxINR: inv.tax,
+        TotalINR: inv.total,
         Status: inv.status
       }))
     },
@@ -76,8 +76,8 @@ export default function ReportsPage() {
         Email: s.email,
         LeadTimeDays: s.leadTimeDays,
         SLARating: s.rating,
-        PendingPayablesINR: s.pendingPayables,
-        Status: s.status
+        PendingPayablesINR: s.pendingAmount,
+        Status: s.paymentStatus
       }))
     },
     {
@@ -158,7 +158,7 @@ export default function ReportsPage() {
         Service: a.service,
         Date: a.date,
         Time: a.time,
-        AssignedStaff: a.staffName,
+        AssignedStaff: a.staff,
         Status: a.status
       }))
     },
@@ -173,14 +173,14 @@ export default function ReportsPage() {
         Name: e.name,
         Department: e.department,
         Designation: e.role,
-        Attendance: `${e.attendance}%`,
+        Attendance: e.attendance === null ? '' : `${e.attendance}%`,
         TasksAssigned: e.tasks,
         PerformanceTier: e.performance
       }))
     },
     {
       id: 'rep-attendance',
-      title: 'Institutional Attendance & Threshold Audit',
+      title: 'Attendance',
       type: 'Compliance',
       description: 'Detailed attendance percentages, daily logs, and candidate records below the mandatory 75% threshold.',
       rowsCount: `${attendance.length} attendance logs`,
@@ -189,8 +189,7 @@ export default function ReportsPage() {
         Name: a.name,
         Department: a.department,
         Date: a.date,
-        Status: a.status,
-        AttendancePercent: `${a.percentage}%`
+        Status: a.status
       }))
     },
     {
@@ -204,7 +203,7 @@ export default function ReportsPage() {
         Name: s.name,
         Department: s.department,
         AcademicYear: s.year,
-        Attendance: `${s.attendance}%`,
+        Attendance: s.attendance === null ? '' : `${s.attendance}%`,
         GPA: s.gpa,
         Status: s.status
       }))
@@ -213,6 +212,10 @@ export default function ReportsPage() {
 
   const handleExportCSV = (rep) => {
     const data = rep.getData();
+    if (!data.length) {
+      addToast('Nothing to export', 'There are no records for this report yet.', 'info');
+      return;
+    }
     exportService.downloadCSV(`SMARTORA_${rep.id}`, data);
     addToast('CSV Download Started', `Generated ${rep.title} CSV file.`, 'success');
   };

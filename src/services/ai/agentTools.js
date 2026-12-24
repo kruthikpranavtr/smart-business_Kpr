@@ -4,6 +4,7 @@
 
 import { storageService } from '../storageService';
 import { matchesTenant } from '../../utils/tenantUtils';
+import { addDays, completedSales, lastDays, stockStatus, toDay } from '../../utils/metrics';
 
 // Ids made in the same millisecond must still differ
 let idCounter = 0;
@@ -14,16 +15,17 @@ export const agentTools = {
 
   getSales: (params = {}, context = {}) => {
     const keys = storageService.getKeys();
-    const orgId = context.organization_id || context.organizationId || 'SMR-CMP-0001';
+    const orgId = context.organization || context.organization_id;
     const allSales = storageService.getItem(keys.SALES, []);
     const tenantSales = allSales.filter(s => matchesTenant(s, orgId));
     
-    const totalRevenue = tenantSales.reduce((acc, s) => acc + (s.amount || 0), 0);
-    const completed = tenantSales.filter(s => s.status === 'Completed' || s.status === 'Delivered');
+    // Money questions are answered for the last 30 days, the same as on the dashboard
+    const completed = lastDays(completedSales(tenantSales), 30);
+    const totalRevenue = completed.reduce((acc, s) => acc + (Number(s.amount) || 0), 0);
     
     return {
       success: true,
-      count: tenantSales.length,
+      count: completed.length,
       totalRevenue,
       completedCount: completed.length,
       recentSales: tenantSales.slice(0, 5)
@@ -32,17 +34,18 @@ export const agentTools = {
 
   getInventory: (params = {}, context = {}) => {
     const keys = storageService.getKeys();
-    const orgId = context.organization_id || context.organizationId || 'SMR-CMP-0001';
+    const orgId = context.organization || context.organization_id;
     const allProducts = storageService.getItem(keys.PRODUCTS, []);
     const tenantProducts = allProducts.filter(p => matchesTenant(p, orgId));
 
-    const lowStock = tenantProducts.filter(p => p.status === 'Low Stock' || p.stock <= (p.minStock || 10));
-    const outOfStock = tenantProducts.filter(p => p.status === 'Out of Stock' || p.stock === 0);
+    const outOfStock = tenantProducts.filter(p => stockStatus(p.stock, p.minStock) === 'Out of Stock');
+    const onlyLow = tenantProducts.filter(p => stockStatus(p.stock, p.minStock) === 'Low Stock');
+    const lowStock = [...outOfStock, ...onlyLow]; // everything that needs a new order
 
     return {
       success: true,
       totalCatalog: tenantProducts.length,
-      lowStockCount: lowStock.length,
+      lowStockCount: onlyLow.length,
       outOfStockCount: outOfStock.length,
       lowStockItems: lowStock.map(p => ({ id: p.id, name: p.name, stock: p.stock, minStock: p.minStock, price: p.price, supplier: p.supplier })),
       outOfStockItems: outOfStock.map(p => ({ id: p.id, name: p.name, price: p.price }))
@@ -51,7 +54,7 @@ export const agentTools = {
 
   getInvoices: (params = {}, context = {}) => {
     const keys = storageService.getKeys();
-    const orgId = context.organization_id || context.organizationId || 'SMR-CMP-0001';
+    const orgId = context.organization || context.organization_id;
     const allInvoices = storageService.getItem(keys.INVOICES, []);
     const tenantInvoices = allInvoices.filter(i => matchesTenant(i, orgId));
 
@@ -73,7 +76,7 @@ export const agentTools = {
 
   getTasks: (params = {}, context = {}) => {
     const keys = storageService.getKeys();
-    const orgId = context.organization_id || context.organizationId || 'SMR-CMP-0001';
+    const orgId = context.organization || context.organization_id;
     const allTasks = storageService.getItem(keys.TASKS, []);
     const tenantTasks = allTasks.filter(t => matchesTenant(t, orgId));
 
@@ -93,9 +96,9 @@ export const agentTools = {
 
   getExpenses: (params = {}, context = {}) => {
     const keys = storageService.getKeys();
-    const orgId = context.organization_id || context.organizationId || 'SMR-CMP-0001';
+    const orgId = context.organization || context.organization_id;
     const allExpenses = storageService.getItem(keys.EXPENSES, []);
-    const tenantExpenses = allExpenses.filter(e => matchesTenant(e, orgId));
+    const tenantExpenses = lastDays(allExpenses.filter(e => matchesTenant(e, orgId)), 30);
     const totalAmount = tenantExpenses.reduce((acc, e) => acc + (e.amount || 0), 0);
 
     return {
@@ -110,7 +113,7 @@ export const agentTools = {
 
   getCustomers: (params = {}, context = {}) => {
     const keys = storageService.getKeys();
-    const orgId = context.organization_id || context.organizationId || 'SMR-CMP-0001';
+    const orgId = context.organization || context.organization_id;
     const allCustomers = storageService.getItem(keys.CUSTOMERS, []);
     const tenantCustomers = allCustomers.filter(c => matchesTenant(c, orgId));
 
@@ -123,7 +126,7 @@ export const agentTools = {
 
   getEmployees: (params = {}, context = {}) => {
     const keys = storageService.getKeys();
-    const orgId = context.organization_id || context.organizationId || 'SMR-CMP-0001';
+    const orgId = context.organization || context.organization_id;
     const allEmployees = storageService.getItem(keys.EMPLOYEES, []);
     const tenantEmployees = allEmployees.filter(e => matchesTenant(e, orgId));
 
@@ -137,7 +140,7 @@ export const agentTools = {
   // --- ACADEMIC / COLLEGE READ TOOLS ---
   getStudents: (params = {}, context = {}) => {
     const keys = storageService.getKeys();
-    const orgId = context.organization_id || context.organizationId || 'SMR-CMP-0003';
+    const orgId = context.organization || context.organization_id;
     const allStudents = storageService.getItem(keys.STUDENTS, []);
     const tenantStudents = allStudents.filter(s => matchesTenant(s, orgId));
 
@@ -156,7 +159,7 @@ export const agentTools = {
 
   getCourses: (params = {}, context = {}) => {
     const keys = storageService.getKeys();
-    const orgId = context.organization_id || context.organizationId || 'SMR-CMP-0003';
+    const orgId = context.organization || context.organization_id;
     const allCourses = storageService.getItem(keys.COURSES, []);
     const tenantCourses = allCourses.filter(c => matchesTenant(c, orgId));
 
@@ -170,14 +173,14 @@ export const agentTools = {
   // --- HOSPITALITY / HOTEL READ TOOLS ---
   getRooms: (params = {}, context = {}) => {
     const keys = storageService.getKeys();
-    const orgId = context.organization_id || context.organizationId || 'SMR-CMP-0002';
+    const orgId = context.organization || context.organization_id;
     const allRooms = storageService.getItem(keys.ROOMS, []);
     const tenantRooms = allRooms.filter(r => matchesTenant(r, orgId));
 
-    const occupied = tenantRooms.filter(r => r.status === 'Occupied');
-    const available = tenantRooms.filter(r => r.status === 'Available');
-    const cleaning = tenantRooms.filter(r => r.status === 'Cleaning');
-    const maintenance = tenantRooms.filter(r => r.status === 'Maintenance');
+    const occupied = tenantRooms.filter(r => r.status === 'OCCUPIED');
+    const available = tenantRooms.filter(r => r.status === 'AVAILABLE');
+    const cleaning = tenantRooms.filter(r => r.status === 'CLEANING');
+    const maintenance = tenantRooms.filter(r => r.status === 'MAINTENANCE');
 
     return {
       success: true,
@@ -192,12 +195,12 @@ export const agentTools = {
 
   getReservations: (params = {}, context = {}) => {
     const keys = storageService.getKeys();
-    const orgId = context.organization_id || context.organizationId || 'SMR-CMP-0002';
+    const orgId = context.organization || context.organization_id;
     const allRes = storageService.getItem(keys.RESERVATIONS, []);
     const tenantRes = allRes.filter(r => matchesTenant(r, orgId));
 
-    const confirmed = tenantRes.filter(r => r.status === 'Confirmed');
-    const checkedIn = tenantRes.filter(r => r.status === 'Checked In');
+    const confirmed = tenantRes.filter(r => r.status === 'CONFIRMED');
+    const checkedIn = tenantRes.filter(r => r.status === 'CHECKED_IN');
 
     return {
       success: true,
@@ -272,10 +275,11 @@ export const agentTools = {
     const newTask = {
       id: `TSK-${newIdPart()}`,
       organization_id: orgId,
+      productId: params.productId,
       title: params.title || 'Automated Agent Task Assignment',
       department: params.department || context.department || 'Operations',
       assignedTo: params.assignedTo || 'Inventory Lead',
-      deadline: params.deadline || new Date(Date.now() + 86400000 * 2).toISOString().split('T')[0],
+      deadline: params.deadline || addDays(toDay(), 2),
       priority: params.priority || 'High',
       status: 'Pending',
       progress: 0,
@@ -298,11 +302,14 @@ export const agentTools = {
 
     const newNotif = {
       id: `NOTIF-${newIdPart()}`,
+      orgId: context.organization_id,
+      createdAt: new Date().toISOString(),
       title: params.title || 'SMARTORA Agent Dispatch',
       message: params.message || 'Action executed by autonomous agent.',
-      time: 'Just now',
       read: false,
-      type: params.type || 'info'
+      type: 'Assistant',
+      severity: params.type || 'info',
+      targetPage: params.targetPage
     };
 
     const nextNotifs = [newNotif, ...notifs];
@@ -314,30 +321,15 @@ export const agentTools = {
     };
   },
 
-  createAutomation: (params, context = {}) => {
+  // The app has a fixed set of rules; the assistant can switch on the ones that are off
+  enableAutomations: (params = {}, context = {}) => {
     const keys = storageService.getKeys();
+    const orgId = context.organization || context.organization_id;
     const rules = storageService.getItem(keys.AUTOMATION_RULES, []);
-
-    const newRule = {
-      id: `RUL-${newIdPart()}`,
-      name: params.name || 'Autonomous Event Trigger',
-      category: params.category || 'Operations',
-      trigger: params.trigger || 'Task Status Changed to Overdue',
-      condition: params.condition || 'WHEN task.status == "Overdue"',
-      action: params.action || 'Notify Department Manager immediately',
-      enabled: true,
-      lastRun: 'Pending',
-      executionCount: 0
-    };
-
-    const nextRules = [newRule, ...rules];
-    storageService.setItem(keys.AUTOMATION_RULES, nextRules);
-
-    return {
-      success: true,
-      rule: newRule,
-      message: `New Automation Rule "${newRule.name}" created and online.`
-    };
+    const own = rules.filter(r => matchesTenant(r, orgId));
+    const switchedOn = own.filter(r => !r.enabled);
+    storageService.setItem(keys.AUTOMATION_RULES, rules.map(r => (switchedOn.some(o => o.id === r.id) ? { ...r, enabled: true } : r)));
+    return { success: true, rules: own, switchedOn };
   },
 
   // --- HIGH RISK ACTION PROPOSALS (Require Human Approval Card) ---

@@ -35,6 +35,7 @@ import { useData } from '../context/DataContext';
 import { useToast } from '../context/ToastContext';
 import { ROLES } from '../data/mockData';
 import { apiService } from '../services/apiService';
+import { avatarOf } from '../utils/avatar';
 
 const AVATAR_PRESETS = [
   'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150',
@@ -98,7 +99,7 @@ export default function ProfilePage() {
         email: currentUser.email || '',
         phone: currentUser.phone || '+91 98000 00000',
         address: currentUser.address || 'Bengaluru, Karnataka, India',
-        avatar: currentUser.avatar || AVATAR_PRESETS[0],
+        avatar: avatarOf(currentUser),
         userId: currentUser.userId || currentUser.id || currentUser.staffId || (isOwner ? 'kruthikpranavtr' : 'USR-001'),
         organization: isOwner ? 'SMARTORA Platform (Global HQ)' : (currentUser.organization || currentOrganization?.name || 'SMARTORA Enterprise'),
         department: isOwner ? 'SMARTORA Global HQ' : (currentUser.department || 'Operations'),
@@ -143,6 +144,17 @@ export default function ProfilePage() {
 
     addToast('Profile Dossier Updated', 'Your identity details have been persisted permanently.', 'success');
     setIsEditing(false);
+  };
+
+  const handleApplyCustomAvatar = async (e) => {
+    e.preventDefault();
+    if (!/^https:\/\//.test(customAvatarUrl.trim())) {
+      addToast('Check the address', 'The picture address must start with https://', 'warning');
+      return;
+    }
+    await handleSelectAvatar(customAvatarUrl.trim());
+    setCustomAvatarUrl('');
+    addToast('Photo changed', 'Your profile shows the new picture.', 'success');
   };
 
   // Handle Avatar Selection
@@ -251,7 +263,7 @@ export default function ProfilePage() {
   };
 
   const handleRemoveCustomAvatar = () => {
-    const defaultAvatar = AVATAR_PRESETS[0];
+    const defaultAvatar = avatarOf({ name: currentUser?.name });
     handleSelectAvatar(defaultAvatar);
     addToast('Photo Reset', 'Profile picture reset to default avatar.', 'info');
   };
@@ -601,7 +613,7 @@ export default function ProfilePage() {
                   <form onSubmit={handleApplyCustomAvatar} className="flex gap-2">
                     <input
                       type="url"
-                      placeholder="https://images.unsplash.com/... custom photo URL"
+                      placeholder="https://..."
                       value={customAvatarUrl}
                       onChange={(e) => setCustomAvatarUrl(e.target.value)}
                       className="flex-1 px-3 py-1.5 text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 text-slate-900 dark:text-white"

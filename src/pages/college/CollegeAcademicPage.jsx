@@ -195,32 +195,24 @@ export default function CollegeAcademicPage({ initialTab = 'courses' }) {
         <StatCard
           title="Degree Courses"
           value={courses.length}
-          change="+1 Accredited"
-          isPositive={true}
           icon={GraduationCap}
           color="blue"
         />
         <StatCard
           title="Curriculum Subjects"
           value={subjects.length}
-          change="Syllabus 2026"
-          isPositive={true}
           icon={BookOpen}
           color="cyan"
         />
         <StatCard
           title="Scheduled Exams"
           value={exams.length}
-          change="Hall Tickets Ready"
-          isPositive={true}
           icon={Calendar}
           color="amber"
         />
         <StatCard
           title="Total Scholars"
           value={students.length}
-          change="Enrolled"
-          isPositive={true}
           icon={Users}
           color="emerald"
         />

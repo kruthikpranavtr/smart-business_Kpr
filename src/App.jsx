@@ -3,6 +3,7 @@
 // 5-Tier Hierarchical SaaS Architecture & Multi-Tenant Routing
 
 import React, { useState, useEffect } from 'react';
+import ErrorBoundary from './components/common/ErrorBoundary';
 import Layout from './components/layout/Layout';
 import LandingPage from './pages/LandingPage';
 import Login from './pages/Login';
@@ -48,34 +49,18 @@ import KnowledgeBasePage from './pages/KnowledgeBasePage';
 import AgentActivityPage from './pages/AgentActivityPage';
 
 import { useAuth } from './context/AuthContext';
-import { ROLES } from './data/mockData';
+import { useData } from './context/DataContext';
+import { canOpen, homePage } from './config/access';
 
 export default function App() {
   const { isAuthenticated, currentUser, loginDemo } = useAuth();
-
-  // Determine default landing page by role
-  const getDefaultPageForRole = (user) => {
-    if (!user) return 'dashboard';
-    switch (user.role) {
-      case ROLES.PLATFORM_OWNER:
-        return 'platform-dashboard';
-      case ROLES.DEPARTMENT_MANAGER:
-        return 'department-dashboard';
-      case ROLES.STAFF:
-        return 'staff-dashboard';
-      case ROLES.END_USER:
-        return 'user-dashboard';
-      case ROLES.COMPANY_ADMIN:
-      default:
-        return 'dashboard';
-    }
-  };
+  const { currentOrganization } = useData();
 
   // Read initial route from URL hash or default to role-appropriate dashboard if authenticated, else landing
   const [currentPage, setCurrentPage] = useState(() => {
     const hash = window.location.hash.replace('#/', '').replace('#', '');
     if (hash) return hash;
-    return isAuthenticated ? getDefaultPageForRole(currentUser) : 'landing';
+    return isAuthenticated ? homePage(currentUser, currentOrganization) : 'landing';
   });
 
   // Sync route with URL hash for seamless bookmarking & history navigation
@@ -98,8 +83,7 @@ export default function App() {
 
   const handleDemoLogin = (roleKey) => {
     const user = loginDemo(roleKey);
-    const targetPage = getDefaultPageForRole(user);
-    navigateTo(targetPage);
+    navigateTo(homePage(user));
   };
 
   // Render Public Pages without the App Shell Layout
@@ -120,9 +104,11 @@ export default function App() {
     return <Login onNavigate={navigateTo} />;
   }
 
+  const shownPage = canOpen(currentPage, currentUser, currentOrganization) ? currentPage : homePage(currentUser, currentOrganization);
+
   // Render Authenticated Dashboard Pages inside Reusable App Shell
   const renderCurrentPage = () => {
-    switch (currentPage) {
+    switch (shownPage) {
       // 5-Tier Dedicated Role Pages
       case 'platform-dashboard':
         return <PlatformDashboard onNavigate={navigateTo} />;
@@ -164,6 +150,7 @@ export default function App() {
       case 'staff':
         return <EmployeesPage onNavigate={navigateTo} />;
       case 'students':
+      case 'customers':
         return <StudentsPage onNavigate={navigateTo} />;
       case 'departments':
       case 'department':
@@ -224,8 +211,8 @@ export default function App() {
   };
 
   return (
-    <Layout currentPage={currentPage} onNavigate={navigateTo}>
-      {renderCurrentPage()}
+    <Layout currentPage={shownPage} onNavigate={navigateTo}>
+      <ErrorBoundary page={shownPage}>{renderCurrentPage()}</ErrorBoundary>
     </Layout>
   );
 }

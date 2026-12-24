@@ -23,7 +23,8 @@ export const agentOrchestrator = {
     let status = 'Completed';
 
     // --- WORKFLOW 1: INVENTORY AUDIT & REPLENISHMENT TASK CREATION ---
-    if (q.includes('low-stock') || q.includes('low stock') || q.includes('replenish') || (q.includes('inventory') && q.includes('task'))) {
+    const wantsOrder = /purchase order|po draft|\bbuy\b|procure|order stock/.test(q);
+    if (!wantsOrder && (q.includes('low-stock') || q.includes('low stock') || q.includes('replenish') || (q.includes('inventory') && q.includes('task')))) {
       plan = [
         '1. Verify user RBAC permissions for Inventory and Tasks.',
         '2. Query SMARTORA live inventory API (getInventory).',
@@ -43,24 +44,33 @@ export const agentOrchestrator = {
         actions.push(`Identified ${lowItems.length} low-stock products: ${lowItems.map(i => i.name).join(', ')}.`);
 
         // Create tasks for each low stock item
-        lowItems.slice(0, 3).forEach(item => {
+        const tasksNow = storageService.getItem(keys.TASKS, []);
+        const needTask = lowItems.filter(item => !tasksNow.some(t => t.productId === item.id && t.status !== 'Completed'));
+        needTask.forEach(item => {
           const taskRes = agentTools.createTask({
-            title: `Restock Order: ${item.name} (${item.stock} left, min: ${item.minStock})`,
-            assignedTo: 'Warehouse Operations Lead',
-            department: 'Operations',
+            productId: item.id,
+            title: `Restock ${item.name}`,
+            assignedTo: 'Stock team',
+            department: 'Inventory & Stock',
             priority: 'High',
             description: `Auto-generated replenishment order by SMARTORA Agent for ${item.name}. Current stock: ${item.stock}.`
           }, userContext);
           actions.push(`Created Task ${taskRes.createdTask.id}: Restock ${item.name}.`);
         });
 
-        agentTools.createNotification({
-          title: 'Inventory Alert Tasks Dispatched',
-          message: `${lowItems.length} replenishment tasks generated for warehouse operations.`,
-          type: 'warning'
-        }, userContext);
+        if (needTask.length) {
+          agentTools.createNotification({
+            title: 'Restock tasks made',
+            message: `${needTask.length} new ${needTask.length === 1 ? 'task' : 'tasks'} for the stock team.`,
+            type: 'warning',
+            targetPage: 'tasks'
+          }, userContext);
+        }
 
-        summary = `I analyzed your live catalog and found **${lowItems.length} low-stock products**.\n\nI created **${Math.min(lowItems.length, 3)} task drafts** assigned to the Warehouse Operations Lead in the SMARTORA Task System:\n${lowItems.slice(0, 3).map(i => `• **${i.name}**: ${i.stock} units remaining (min: ${i.minStock})`).join('\n')}\n\nThese tasks are currently active on the task board. No financial purchase orders have been dispatched without your approval.`;
+        const list = lowItems.map(i => `• **${i.name}**: ${i.stock} left (minimum ${i.minStock})`).join('\n');
+        summary = needTask.length
+          ? `**${lowItems.length} products** need new stock:\n\n${list}\n\nI made **${needTask.length} restock ${needTask.length === 1 ? 'task' : 'tasks'}** on the task board. Nothing has been ordered.`
+          : `**${lowItems.length} products** need new stock:\n\n${list}\n\nEach of them already has an open restock task, so I made no new ones.`;
       }
     }
 
@@ -76,21 +86,26 @@ export const agentOrchestrator = {
 
       const summaryData = agentTools.getBusinessSummary({}, userContext);
       const curr = userContext.currencySymbol || '₹';
+      const short = summaryData.lowStockProducts + summaryData.outOfStockProducts;
+      const attention = [
+        summaryData.overdueInvoices && `**Money owed:** ${summaryData.overdueInvoices} overdue ${summaryData.overdueInvoices === 1 ? 'invoice' : 'invoices'}. Remind these customers.`,
+        short && `**Stock:** ${summaryData.outOfStockProducts} out of stock, ${summaryData.lowStockProducts} low.`,
+        summaryData.overdueTasks && `**Late work:** ${summaryData.overdueTasks} ${summaryData.overdueTasks === 1 ? 'task is' : 'tasks are'} past the deadline.`,
+        summaryData.expenses > summaryData.revenue && '**Costs are higher than sales** in the last 30 days.'
+      ].filter(Boolean);
 
-      summary = `### 📊 SMARTORA Autonomous Business Diagnostic
+      summary = `### Business check
 **Organization:** ${userContext.organizationName || 'Current Organization'}
 
-**Key Operational Metrics:**
-• **Total Gross Revenue:** **${curr}${summaryData.revenue.toLocaleString('en-IN')}**
-• **Operating Expenses:** **${curr}${summaryData.expenses.toLocaleString('en-IN')}**
+**Last 30 days and today:**
+• **Sales:** **${curr}${summaryData.revenue.toLocaleString('en-IN')}**
+• **Costs:** **${curr}${summaryData.expenses.toLocaleString('en-IN')}**
 • **Overdue Invoices:** **${summaryData.overdueInvoices} accounts** totaling **${curr}${summaryData.overdueInvoicesAmount.toLocaleString('en-IN')}**
-• **Low/Out of Stock SKUs:** **${summaryData.lowStockProducts + summaryData.outOfStockProducts} items** requiring replenishment
+• **Low or out of stock:** **${summaryData.lowStockProducts + summaryData.outOfStockProducts} products**
 • **Pending Tasks:** **${summaryData.pendingTasks} active** (${summaryData.overdueTasks} overdue)
 
-**Primary Areas Requiring Immediate Attention:**
-1. **Accounts Receivable:** ${summaryData.overdueInvoices} overdue invoices require payment reminder dispatch.
-2. **Catalog Health:** ${summaryData.lowStockProducts} products are operating below threshold buffers.
-3. **Workflow Velocity:** ${summaryData.overdueTasks} tasks have crossed target delivery deadlines.`;
+**What needs attention:**
+${attention.length ? attention.map((a, i) => `${i + 1}. ${a}`).join('\n') : 'Nothing urgent: no late invoices, no late tasks, enough stock.'}`;
 
       actions.push('Aggregated cross-functional telemetry across sales, inventory, billing, and tasks.');
     }
@@ -118,7 +133,7 @@ export const agentOrchestrator = {
     }
 
     // --- WORKFLOW 4: PURCHASE ORDER DRAFT (High-Risk -> Human Approval Card) ---
-    else if (q.includes('purchase order') || q.includes('po draft') || q.includes('buy') || q.includes('procure') || q.includes('order stock')) {
+    else if (wantsOrder) {
       plan = [
         '1. Identify supplier and compute replenishment volume.',
         '2. Evaluate transaction threshold: Amount exceeds autonomous limit (High Risk).',
@@ -150,27 +165,13 @@ export const agentOrchestrator = {
       }
     }
 
-    // --- WORKFLOW 5: AUTOMATION RULE CREATION (High-Risk Proposal) ---
+    // --- WORKFLOW 5: SWITCH ON THE AUTOMATION RULES ---
     else if (q.includes('automation') || q.includes('automate') || (q.includes('rule') && q.includes('create'))) {
-      plan = [
-        '1. Formulate event trigger condition and target action.',
-        '2. Validate against existing SMARTORA Automation Engine syntax.',
-        '3. Present proposed rule specification for user confirmation.',
-        '4. Commit rule to live event listener queue.'
-      ];
-      toolsUsed = ['createAutomation', 'logAuditEvent'];
-
-      const autoRes = agentTools.createAutomation({
-        name: 'Auto-Notify Manager on Overdue Tasks',
-        category: 'Operations',
-        trigger: 'Task Deadline Elapsed (Daily 00:00 IST)',
-        condition: 'WHEN task.status == "Overdue" && task.priority == "High"',
-        action: 'Dispatch urgent push notification and email alert to Department Manager'
-      }, userContext);
-
-      actions.push(`Created Automation Rule "${autoRes.rule.name}".`);
-
-      summary = `I formulated and activated a new automation rule in your **SMARTORA Automation Engine**:\n\n• **Rule Name:** ${autoRes.rule.name}\n• **Trigger:** ${autoRes.rule.trigger}\n• **Condition:** \`${autoRes.rule.condition}\`\n• **Action:** ${autoRes.rule.action}\n\nThis rule is now live and will evaluate automatically against your organization's tasks.`;
+      plan = ['1. Read the automation rules of this business.', '2. Switch on the rules that are off.'];
+      toolsUsed = ['enableAutomations'];
+      const { rules, switchedOn } = agentTools.enableAutomations({}, userContext);
+      actions.push(switchedOn.length ? `Switched on: ${switchedOn.map(r => r.name).join(', ')}.` : 'All rules were on already.');
+      summary = `${switchedOn.length ? `I switched on **${switchedOn.length} ${switchedOn.length === 1 ? 'rule' : 'rules'}**.` : 'All automation rules are on.'}\n\n${rules.map(r => `• **${r.name}**: ${r.action}`).join('\n')}\n\nThe app works with these fixed rules; you can switch each one on the Automation page.`;
     }
 
     // --- DEFAULT WORKFLOW: GENERAL OPERATIONAL EXECUTION ---
@@ -207,6 +208,8 @@ export const agentOrchestrator = {
     // Save run record to localStorage
     const existingRuns = storageService.getItem(keys.AGENT_RUNS, []);
     storageService.setItem(keys.AGENT_RUNS, [runRecord, ...existingRuns]);
+    // The open pages read the changed records again
+    window.dispatchEvent(new Event('smartora:records'));
 
     return {
       runId,

@@ -40,6 +40,18 @@ import {
   Users
 } from 'lucide-react';
 import Button from '../components/common/Button';
+import { INITIAL_CUSTOMERS, INITIAL_INVOICES, INITIAL_PRODUCTS, INITIAL_SALES } from '../data/seed';
+import { salesSummary, shortMoney } from '../utils/metrics';
+
+// The cards on this page show the same figures as the shop demo itself
+const own = rows => rows.filter(r => r.orgId === 'org-004');
+const shop = {
+  total: salesSummary(own(INITIAL_SALES)).total,
+  owed: own(INITIAL_INVOICES).filter(i => i.status !== 'Paid').reduce((t, i) => t + i.total, 0),
+  low: own(INITIAL_PRODUCTS).filter(p => p.status === 'Low Stock').length,
+  out: own(INITIAL_PRODUCTS).filter(p => p.status === 'Out of Stock').length,
+  customers: own(INITIAL_CUSTOMERS).length
+};
 
 export default function LandingPage({ onNavigate, onDemoLogin }) {
   const [activeFaq, setActiveFaq] = useState(null);
@@ -54,84 +66,53 @@ export default function LandingPage({ onNavigate, onDemoLogin }) {
       id: 'retail',
       name: 'Retail Shops & Supermarkets',
       icon: Store,
-      badge: 'Default Demo Org: ABC Retail',
+      badge: 'Demo: ABC Retail Store',
+      demo: 'admin_retail',
       tagline: 'Groceries, FMCG, electronics, POS billing counters & SKU inventory.',
-      kpis: [
-        { label: 'Today\'s Sales', value: '₹34,850' },
-        { label: 'Stock Valuation', value: '₹4,80,000' },
-        { label: 'Low Stock Items', value: '6 SKUs' },
-        { label: 'Billing Terminals', value: '3 Counters' }
-      ],
       modules: ['POS Checkout', 'GST Invoices', 'Inventory Reorders', 'Supplier Ledgers', 'Smart Automation']
     },
     {
       id: 'restaurant',
       name: 'Restaurants, Cafes & QSR',
       icon: Utensils,
-      badge: 'Demo Org: The Royal Spice Bistro',
+      badge: 'Demo: GreenLeaf Restaurant & Cafe',
+      demo: 'admin_greenleaf',
       tagline: 'Table reservations, kitchen display system (KDS), and ingredient pantry buffer.',
-      kpis: [
-        { label: 'Tables Served', value: '96 Today' },
-        { label: 'Dining Revenue', value: '₹1,28,000' },
-        { label: 'Table Occupancy', value: '94% Peak' },
-        { label: 'Avg Order Value', value: '₹1,330' }
-      ],
       modules: ['Table Management', 'Kitchen KOT', 'Pantry Inventory', 'Recipe Costing', 'Daily Settlements']
     },
     {
       id: 'company',
       name: 'Companies, IT & Startups',
       icon: Laptop,
-      badge: 'Demo Org: Zenith Tech Solutions',
+      badge: 'Demo: SMARTORA Tech Solutions',
+      demo: 'admin_tech',
       tagline: 'Client project deliverables, SOW budgets, developer sprint tasks & ARR invoicing.',
-      kpis: [
-        { label: 'Active Projects', value: '6 Deliverables' },
-        { label: 'Monthly ARR', value: '₹24,50,000' },
-        { label: 'Sprint Velocity', value: '91% Done' },
-        { label: 'Billable Team', value: '45 Engineers' }
-      ],
       modules: ['Project Pipelines', 'Task Sprints', 'Client Invoicing', 'Employee HR', 'Expense Approval']
     },
     {
       id: 'clinic',
       name: 'Clinics & Healthcare',
       icon: Stethoscope,
-      badge: 'Demo Org: LifeCare Clinic',
+      badge: 'Demo: LifeCare Clinic',
+      demo: 'admin_clinic',
       tagline: 'Patient records, doctor appointment slots, in-house pharmacy stock & treatment billing.',
-      kpis: [
-        { label: 'Appointments', value: '38 Booked' },
-        { label: 'Consult Rooms', value: '6 Suites' },
-        { label: 'Doctors on Duty', value: '8 Specialists' },
-        { label: 'Pharmacy Stock', value: '98% Ready' }
-      ],
       modules: ['Patient Scheduling', 'Consultation Records', 'Medical Invoicing', 'Pharmacy Stock', 'Doctor Rosters']
     },
     {
       id: 'logistics',
       name: 'Logistics & Supply Chain',
       icon: Truck,
-      badge: 'Logistics Ready',
+      badge: 'No sample business yet',
       tagline: 'Delivery fleets, freight routes, driver tasks, warehouse transit & consignment dispatch.',
-      kpis: [
-        { label: 'Fleet Vehicles', value: '28 Trucks' },
-        { label: 'On-Time Dispatch', value: '96.8%' },
-        { label: 'Pending Cargo', value: '14 Consignments' },
-        { label: 'Fuel & Transit Cost', value: '₹1,45,000' }
-      ],
       modules: ['Fleet Tracking', 'Dispatch Tasks', 'Supplier Freight', 'Driver Attendance', 'Fuel Ledgers']
     },
     {
       id: 'education',
       name: 'Educational Institutions',
       icon: GraduationCap,
-      badge: 'Demo Org: Apex Institute',
+      badge: 'Demo: BrightFuture Institute',
+      demo: 'college_admin',
       tagline: 'Student attendance tracking, academic faculty, departmental budgets & accreditation.',
-      kpis: [
-        { label: 'Enrolled Students', value: '2,400' },
-        { label: 'Overall Attendance', value: '92% Rate' },
-        { label: 'Faculty & Staff', value: '128 Members' },
-        { label: 'Departments', value: '7 Divisions' }
-      ],
       modules: ['Student Directory', 'Attendance Analytics', 'Department Budgets', 'Faculty Tasks', 'Smart Alerts']
     }
   ];
@@ -243,7 +224,7 @@ export default function LandingPage({ onNavigate, onDemoLogin }) {
           <Button
             variant="primary"
             size="sm"
-            onClick={() => onDemoLogin('admin')}
+            onClick={() => onDemoLogin('admin_retail')}
             className="bg-blue-600 hover:bg-blue-700 text-white shadow-md shadow-blue-500/25 text-xs font-bold"
           >
             <span>Explore Live Demo</span>
@@ -280,7 +261,7 @@ export default function LandingPage({ onNavigate, onDemoLogin }) {
             <Button
               variant="primary"
               size="lg"
-              onClick={() => onDemoLogin('admin')}
+              onClick={() => onDemoLogin('admin_retail')}
               className="w-full sm:w-auto font-black shadow-xl shadow-blue-500/30 text-base px-8 py-3.5 hover:scale-105 bg-blue-600 hover:bg-blue-700 text-white"
             >
               <span>Launch ABC Retail Demo</span>
@@ -306,13 +287,13 @@ export default function LandingPage({ onNavigate, onDemoLogin }) {
             </div>
             <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm">
               <span className="text-xs text-slate-400 font-bold uppercase">Automated Engine</span>
-              <p className="text-2xl font-black text-slate-900 dark:text-white mt-1">8 Rules</p>
+              <p className="text-2xl font-black text-slate-900 dark:text-white mt-1">6 Rules</p>
               <span className="text-xs text-emerald-600 font-semibold">Low stock, Overdue alerts</span>
             </div>
             <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm">
               <span className="text-xs text-slate-400 font-bold uppercase">GST Invoicing</span>
-              <p className="text-2xl font-black text-slate-900 dark:text-white mt-1">100% Ready</p>
-              <span className="text-xs text-blue-600 font-semibold">CGST/SGST PDF prints</span>
+              <p className="text-2xl font-black text-slate-900 dark:text-white mt-1">CGST + SGST</p>
+              <span className="text-xs text-blue-600 font-semibold">Print or save as PDF</span>
             </div>
             <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm">
               <span className="text-xs text-slate-400 font-bold uppercase">AI Copilot</span>
@@ -332,39 +313,39 @@ export default function LandingPage({ onNavigate, onDemoLogin }) {
                 <span className="w-3 h-3 rounded-full bg-violet-500" />
                 <span className="w-3 h-3 rounded-full bg-emerald-500" />
                 <span className="ml-3 text-xs text-slate-500 dark:text-slate-400 font-mono font-semibold">
-                  smartora.io/demo/abc-retail-store
+                  ABC Retail Store, sample data
                 </span>
               </div>
               <div className="flex items-center gap-2 text-xs text-blue-600 dark:text-blue-400 font-bold">
                 <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping" />
-                ABC Retail Store (sample data)
+                Sample data
               </div>
             </div>
 
             {/* Mockup Dashboard Cards */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-left">
               <div className="p-4 rounded-2xl bg-blue-50/60 dark:bg-blue-950/30 border border-blue-100 dark:border-blue-900/40">
-                <span className="text-[10px] font-bold text-slate-400 uppercase">MONTHLY SALES</span>
-                <p className="text-xl font-extrabold text-blue-600 mt-1">₹8,45,000</p>
-                <span className="text-[11px] text-emerald-600 font-semibold">+18.4% this month</span>
+                <span className="text-[10px] font-bold text-slate-400 uppercase">SALES</span>
+                <p className="text-xl font-extrabold text-blue-600 mt-1">{shortMoney(shop.total)}</p>
+                <span className="text-[11px] text-emerald-600 font-semibold">last 30 days</span>
               </div>
 
               <div className="p-4 rounded-2xl bg-violet-50/60 dark:bg-violet-950/30 border border-violet-100 dark:border-violet-900/40">
-                <span className="text-[10px] font-bold text-slate-400 uppercase">INVOICED RECEIVABLES</span>
-                <p className="text-xl font-extrabold text-violet-600 mt-1">₹18,207</p>
-                <span className="text-[11px] text-slate-500">Corporate pantry orders</span>
+                <span className="text-[10px] font-bold text-slate-400 uppercase">OPEN INVOICES</span>
+                <p className="text-xl font-extrabold text-violet-600 mt-1">{shortMoney(shop.owed)}</p>
+                <span className="text-[11px] text-slate-500">not paid yet</span>
               </div>
 
               <div className="p-4 rounded-2xl bg-rose-50/60 dark:bg-rose-950/30 border border-rose-100 dark:border-rose-900/40">
-                <span className="text-[10px] font-bold text-slate-400 uppercase">INVENTORY ALERT</span>
-                <p className="text-xl font-extrabold text-rose-600 mt-1">6 Low SKUs</p>
-                <span className="text-[11px] text-rose-500">Lay's & Good Knight Out</span>
+                <span className="text-[10px] font-bold text-slate-400 uppercase">STOCK</span>
+                <p className="text-xl font-extrabold text-rose-600 mt-1">{shop.low} low</p>
+                <span className="text-[11px] text-rose-500">{shop.out} out of stock</span>
               </div>
 
               <div className="p-4 rounded-2xl bg-emerald-50/60 dark:bg-emerald-950/30 border border-emerald-100 dark:border-emerald-900/40">
-                <span className="text-[10px] font-bold text-slate-400 uppercase">AUTOMATION RUNS</span>
-                <p className="text-xl font-extrabold text-emerald-600 mt-1">142 Executed</p>
-                <span className="text-[11px] text-slate-500">~35 Hours saved</span>
+                <span className="text-[10px] font-bold text-slate-400 uppercase">CUSTOMERS</span>
+                <p className="text-xl font-extrabold text-emerald-600 mt-1">{shop.customers}</p>
+                <span className="text-[11px] text-slate-500">on record</span>
               </div>
             </div>
           </div>
@@ -429,22 +410,12 @@ export default function LandingPage({ onNavigate, onDemoLogin }) {
               <Button
                 variant="primary"
                 size="md"
-                onClick={() => onDemoLogin('admin')}
+                onClick={() => (activeInd.demo ? onDemoLogin(activeInd.demo) : onNavigate('register'))}
                 className="bg-blue-600 hover:bg-blue-700 text-white shadow-md font-bold"
               >
-                <span>Launch This Business Mode</span>
+                <span>{activeInd.demo ? 'Open this demo' : 'Set up this business'}</span>
                 <ArrowRight className="w-4 h-4 ml-1.5" />
               </Button>
-            </div>
-
-            {/* KPIs for this Industry */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 py-6">
-              {activeInd.kpis.map((k, idx) => (
-                <div key={idx} className="p-4 rounded-2xl bg-white dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 shadow-sm">
-                  <span className="text-xs font-semibold text-slate-400 uppercase">{k.label}</span>
-                  <p className="text-xl font-extrabold text-blue-600 dark:text-blue-400 mt-1">{k.value}</p>
-                </div>
-              ))}
             </div>
 
             {/* Configured Modules for this Industry */}

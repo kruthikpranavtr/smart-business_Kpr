@@ -111,7 +111,7 @@ export default function DataTable({
                 }}
                 className="py-2 px-3 text-sm bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 text-slate-700 dark:text-slate-300"
               >
-                <option value="All">All {filterLabel}s</option>
+                <option value="All">{filterLabel}: all</option>
                 {filterOptions.map(opt => (
                   <option key={opt} value={opt}>
                     {opt}

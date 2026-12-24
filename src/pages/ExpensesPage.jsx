@@ -34,6 +34,7 @@ import { useData } from '../context/DataContext';
 import { useToast } from '../context/ToastContext';
 import { Doughnut } from 'react-chartjs-2';
 import '../utils/chartConfig';
+import { shortMoney } from '../utils/metrics';
 
 export default function ExpensesPage() {
   const { expenses, addExpense, deleteExpense, stats, currentOrganization } = useData();
@@ -318,13 +319,11 @@ export default function ExpensesPage() {
           subtext="Total debit transactions"
         />
         <StatCard
-          title="Current Period Outflow"
-          value={`₹${(totalExpenseSum * 0.85).toLocaleString('en-IN', { maximumFractionDigits: 0 })}`}
-          change="Operational burn rate"
-          isPositive={false}
+          title="Last 30 days"
+          value={shortMoney(stats.expenses)}
           icon={Calendar}
           color="amber"
-          subtext="Current billing cycle"
+          subtext="all vouchers of that time"
         />
         <StatCard
           title="Primary Expenditure"

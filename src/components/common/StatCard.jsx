@@ -29,25 +29,25 @@ export default function StatCard({
         onClick ? 'cursor-pointer hover:border-blue-400/50' : ''
       }`}
     >
-      <div className="flex items-center justify-between">
+      <div className="flex items-center justify-between gap-2">
         <span className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
           {title}
         </span>
         {Icon && (
-          <div className={`p-2.5 rounded-xl border ${colorMap[color] || colorMap.blue}`}>
+          <div className={`p-2.5 rounded-xl border shrink-0 ${colorMap[color] || colorMap.blue}`}>
             <Icon className="w-5 h-5" />
           </div>
         )}
       </div>
 
-      <div className="mt-3 flex items-baseline justify-between gap-2">
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
         <div className="text-2xl lg:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
           {value}
         </div>
 
         {change !== undefined && (
           <div
-            className={`flex items-center gap-1 text-xs font-semibold px-2 py-0.5 rounded-full ${
+            className={`flex items-center gap-1 text-xs font-semibold px-2 py-0.5 rounded-full whitespace-nowrap ${
               isPositive
                 ? 'bg-emerald-50 text-emerald-600 dark:bg-emerald-950/40 dark:text-emerald-400'
                 : 'bg-rose-50 text-rose-600 dark:bg-rose-950/40 dark:text-rose-400'
@@ -60,7 +60,7 @@ export default function StatCard({
       </div>
 
       {subtext && (
-        <p className="mt-2 text-xs text-slate-500 dark:text-slate-400 flex items-center gap-1">
+        <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
           {subtext}
         </p>
       )}

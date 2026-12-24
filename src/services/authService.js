@@ -3,7 +3,7 @@
 // Integrates with Express + MongoDB backend (apiService) with seamless offline resilience
 
 import { storageService } from './storageService';
-import { ROLES, INITIAL_USERS, INITIAL_ORGANIZATIONS } from '../data/mockData';
+import { ROLES, INITIAL_USERS, INITIAL_ORGANIZATIONS } from '../data/seed';
 import {
   hashPasswordSync,
   verifyPassword,
@@ -78,6 +78,46 @@ export const DEMO_USERS = {
     status: 'Active',
     permissions: ['company.manage', 'departments.manage', 'staff.manage', 'finance.manage'],
     avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150'
+  },
+  admin_retail: {
+    id: 'ADM-CMP-0004',
+    userId: 'ADM-CMP-0004',
+    organization_id: 'SMR-CMP-0004',
+    companyId: 'SMR-CMP-0004',
+    department_id: null,
+    name: 'Rajeshwari Iyer',
+    email: 'admin@abcretail.demo',
+    salt: DEMO_SALT,
+    passwordHash: DEMO_HASH,
+    role: ROLES.COMPANY_ADMIN,
+    designation: 'Store Owner',
+    department: 'Store Management',
+    organization: 'ABC Retail Store',
+    phone: '+91 98450 44004',
+    address: '42 Commercial Street, Indiranagar, Bengaluru',
+    joinedDate: '2022-04-15',
+    status: 'Active',
+    permissions: ['company.manage', 'departments.manage', 'staff.manage', 'finance.manage']
+  },
+  admin_clinic: {
+    id: 'ADM-CMP-0005',
+    userId: 'ADM-CMP-0005',
+    organization_id: 'SMR-CMP-0005',
+    companyId: 'SMR-CMP-0005',
+    department_id: null,
+    name: 'Dr. Sudha Raghavan',
+    email: 'admin@lifecare.demo',
+    salt: DEMO_SALT,
+    passwordHash: DEMO_HASH,
+    role: ROLES.COMPANY_ADMIN,
+    designation: 'Clinic Director',
+    department: 'Clinic Management',
+    organization: 'LifeCare Multi-Speciality Clinic',
+    phone: '+91 98450 44005',
+    address: '88 Anna Salai, T. Nagar, Chennai',
+    joinedDate: '2023-02-14',
+    status: 'Active',
+    permissions: ['company.manage', 'departments.manage', 'staff.manage', 'finance.manage']
   },
   dept_manager: {
     id: 'MGR-TECH-01',
@@ -306,7 +346,8 @@ export const authService = {
         return { success: true, user };
       } else if (
         backendRes.message &&
-        backendRes.message !== 'Could not connect to authentication server.'
+        backendRes.message !== 'Could not connect to authentication server.' &&
+        !storageService.getItem(keys.USERS, []).some(u => u.localOnly && u.email === cleanInput.toLowerCase())
       ) {
         // Backend actively returned an error (e.g., bad credentials or inactive account)
         return backendRes;
@@ -420,7 +461,7 @@ export const authService = {
   },
 
   loginDemo: (roleType = 'owner') => {
-    const user = DEMO_USERS[roleType] || DEMO_USERS.admin_tech || DEMO_USERS.owner;
+    const user = DEMO_USERS[roleType] || DEMO_USERS.admin_retail;
     const keys = storageService.getKeys();
     storageService.setItem(keys.AUTH, user);
     if (user.organization_id) {
@@ -431,6 +472,11 @@ export const authService = {
     apiService.clearToken();
     authService.demoReady = apiService.login(user.userId || user.id, 'admin');
     return user;
+  },
+
+  isEmailTaken: (email) => {
+    const users = storageService.getItem(storageService.getKeys().USERS, INITIAL_USERS);
+    return [...Object.values(DEMO_USERS), ...users].some(u => (u.email || '').toLowerCase() === email.trim().toLowerCase());
   },
 
   register: (userData) => {

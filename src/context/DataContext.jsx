@@ -15,13 +15,15 @@ import {
   INITIAL_AUTOMATION_RULES,
   INITIAL_AUDIT_LOGS,
   INITIAL_SUBSCRIPTIONS,
-  INITIAL_PLATFORM_STATS,
   INITIAL_KNOWLEDGE_DOCS,
   INITIAL_AGENT_RUNS,
   INITIAL_PENDING_APPROVALS,
   INITIAL_VERIFICATION_REQUESTS,
-  INITIAL_TRANSACTIONS
-} from '../data/mockData';
+  INITIAL_TRANSACTIONS,
+  INITIAL_EXAMS,
+  fresh,
+  rulesFor
+} from '../data/seed';
 import { ragService } from '../services/ai/ragService';
 import {
   generateStaffId,
@@ -43,15 +45,17 @@ import { getPortalConfig, getTerminology, getEnabledModules, normalizeRole } fro
 import { apiService } from '../services/apiService';
 import { generateIntelligentEmployeeId, generateIntelligentStudentId } from '../services/cryptoService';
 import { useAuth } from './AuthContext';
+import { runRules } from '../services/automationEngine';
+import { authService } from '../services/authService';
+import { newId, nextNumber } from '../utils/ids';
+import { attendanceByPerson, attendanceSummary, growth, lastDays, stockStatus, taskSummary, toDay } from '../utils/metrics';
 
 const DataContext = createContext();
 
 export function DataProvider({ children }) {
   const { currentUser } = useAuth();
 
-  // Initialize initial seed data on startup
   useEffect(() => {
-    storageService.initializeData();
     ragService.ensureInitialized();
   }, []);
 
@@ -88,9 +92,6 @@ export function DataProvider({ children }) {
   const [subscriptions, setSubscriptions] = useState(() =>
     storageService.getItem(keys.SUBSCRIPTIONS, INITIAL_SUBSCRIPTIONS)
   );
-  const [platformStats, setPlatformStats] = useState(() =>
-    storageService.getItem(keys.PLATFORM_STATS, INITIAL_PLATFORM_STATS)
-  );
 
   // Knowledge Base (RAG) & Agentic AI State
   const [knowledgeDocs, setKnowledgeDocs] = useState(() =>
@@ -121,6 +122,7 @@ export function DataProvider({ children }) {
   const [transactions, setTransactions] = useState(() => storageService.getItem(keys.TRANSACTIONS, INITIAL_TRANSACTIONS));
   const [automationRules, setAutomationRules] = useState(() => storageService.getItem(keys.AUTOMATION_RULES, INITIAL_AUTOMATION_RULES));
   const [notifications, setNotifications] = useState(() => storageService.getItem(keys.NOTIFICATIONS, []));
+  const [automationLog, setAutomationLog] = useState(() => storageService.getItem(keys.AUTOMATION_LOG, []));
   const [settings, setSettings] = useState(() => storageService.getItem(keys.SETTINGS, {}));
   const [viewMode, setViewMode] = useState(() => {
     return localStorage.getItem(keys.MODE) || 'business'; // Default to modern business
@@ -138,34 +140,31 @@ export function DataProvider({ children }) {
     { id: 'SUB-CS-103', subjectCode: 'CS303', name: 'Operating Systems & Distributed Architecture', department: 'Computer Science & Engineering', semester: 'Semester 5', credits: 3, faculty: 'Dr. Priya Sharma', organizationId: 'SMR-CMP-0003' },
     { id: 'SUB-IT-101', subjectCode: 'IT301', name: 'Cloud Computing & Microservices', department: 'Information Technology', semester: 'Semester 5', credits: 4, faculty: 'Prof. Ananya Sen', organizationId: 'SMR-CMP-0003' }
   ]));
-  const [exams, setExams] = useState(() => storageService.getItem(keys.EXAMS, [
-    { id: 'EXM-CS-01', examId: 'EXM-CS-01', title: 'Mid-Term Exam: Algorithms (CS301)', subjectCode: 'CS301', department: 'Computer Science & Engineering', semester: 'Semester 5', date: '2026-10-15', time: '10:00 AM - 01:00 PM', room: 'Hall B-201', maxMarks: 100, type: 'Internal', organizationId: 'SMR-CMP-0003' },
-    { id: 'EXM-CS-02', examId: 'EXM-CS-02', title: 'Mid-Term Exam: DBMS (CS302)', subjectCode: 'CS302', department: 'Computer Science & Engineering', semester: 'Semester 5', date: '2026-10-18', time: '10:00 AM - 01:00 PM', room: 'Hall B-204', maxMarks: 100, type: 'Internal', organizationId: 'SMR-CMP-0003' }
-  ]));
+  const [exams, setExams] = useState(() => storageService.getItem(keys.EXAMS, INITIAL_EXAMS));
   const [examResults, setExamResults] = useState(() => storageService.getItem(keys.EXAM_RESULTS, [
     { id: 'RES-01', resultId: 'RES-01', studentId: 'ARUN-CS-2026-001', studentName: 'Arun Kumar', subjectCode: 'CS301', subjectName: 'Algorithms', marks: 88, maxMarks: 100, grade: 'A+', gpa: '9.2', status: 'Passed', semester: 'Semester 5', organizationId: 'SMR-CMP-0003' },
     { id: 'RES-02', resultId: 'RES-02', studentId: 'ARUN-CS-2026-001', studentName: 'Arun Kumar', subjectCode: 'CS302', subjectName: 'DBMS', marks: 84, maxMarks: 100, grade: 'A', gpa: '8.8', status: 'Passed', semester: 'Semester 5', organizationId: 'SMR-CMP-0003' },
     { id: 'RES-03', resultId: 'RES-03', studentId: 'DIVYA-CS-2026-002', studentName: 'Divya Nambiar', subjectCode: 'CS301', subjectName: 'Algorithms', marks: 94, maxMarks: 100, grade: 'O', gpa: '9.8', status: 'Passed', semester: 'Semester 5', organizationId: 'SMR-CMP-0003' }
   ]));
-  const [notices, setNotices] = useState(() => storageService.getItem(keys.NOTICES, [
+  const [notices, setNotices] = useState(() => storageService.getItem(keys.NOTICES, fresh([
     { id: 'NTC-01', title: 'Semester 5 Examination Schedule & Hall Ticket Download', date: '2026-09-20', department: 'Academic Directorate', priority: 'High', organizationId: 'SMR-CMP-0003' },
     { id: 'NTC-02', title: 'Annual Smart India Hackathon internal campus trials', date: '2026-09-18', department: 'Computer Science & Engineering', priority: 'Medium', organizationId: 'SMR-CMP-0003' }
-  ]));
+  ])));
 
   // Hotel / Resort States
-  const [rooms, setRooms] = useState(() => storageService.getItem(keys.ROOMS, [
+  const [rooms, setRooms] = useState(() => storageService.getItem(keys.ROOMS, fresh([
     { id: 'RM-101', roomNumber: '101', type: 'Deluxe Suite', floor: '1st Floor', capacity: 2, price: 4500, status: 'OCCUPIED', guestName: 'Vikramaditya Hegde', checkOut: '2026-09-24', amenities: ['King Bed', 'Balcony', 'High-Speed Wi-Fi', 'Mini Bar'], organizationId: 'SMR-CMP-0002' },
     { id: 'RM-102', roomNumber: '102', type: 'Deluxe Suite', floor: '1st Floor', capacity: 2, price: 4500, status: 'AVAILABLE', amenities: ['King Bed', 'Garden View', 'High-Speed Wi-Fi'], organizationId: 'SMR-CMP-0002' },
     { id: 'RM-103', roomNumber: '103', type: 'Standard Luxury', floor: '1st Floor', capacity: 2, price: 3200, status: 'CLEANING', amenities: ['Queen Bed', 'Smart TV', 'Work Desk'], organizationId: 'SMR-CMP-0002' },
     { id: 'RM-201', roomNumber: '201', type: 'Executive Villa', floor: '2nd Floor', capacity: 4, price: 8500, status: 'RESERVED', guestName: 'Sarah Jenkins', checkIn: '2026-09-23', amenities: ['Private Jacuzzi', 'Sunset View', 'Complimentary Breakfast'], organizationId: 'SMR-CMP-0002' },
     { id: 'RM-202', roomNumber: '202', type: 'Executive Villa', floor: '2nd Floor', capacity: 4, price: 8500, status: 'MAINTENANCE', maintenanceReason: 'AC Servicing in progress', organizationId: 'SMR-CMP-0002' },
     { id: 'RM-203', roomNumber: '203', type: 'Standard Luxury', floor: '2nd Floor', capacity: 2, price: 3200, status: 'AVAILABLE', amenities: ['Queen Bed', 'Pool View', 'Smart TV'], organizationId: 'SMR-CMP-0002' }
-  ]));
-  const [reservations, setReservations] = useState(() => storageService.getItem(keys.RESERVATIONS, [
+  ])));
+  const [reservations, setReservations] = useState(() => storageService.getItem(keys.RESERVATIONS, fresh([
     { id: 'RESV-801', guestName: 'Vikramaditya Hegde', guestPhone: '+91 97312 33456', roomNumber: '101', roomType: 'Deluxe Suite', checkIn: '2026-09-21', checkOut: '2026-09-24', guests: 2, total: 13500, paid: 13500, status: 'CHECKED_IN', paymentStatus: 'Paid', organizationId: 'SMR-CMP-0002' },
     { id: 'RESV-802', guestName: 'Sarah Jenkins', guestPhone: '+91 98450 67890', roomNumber: '201', roomType: 'Executive Villa', checkIn: '2026-09-23', checkOut: '2026-09-26', guests: 3, total: 25500, paid: 10000, status: 'CONFIRMED', paymentStatus: 'Partial', organizationId: 'SMR-CMP-0002' },
     { id: 'RESV-803', guestName: 'Karan Mehta', guestPhone: '+91 98200 45678', roomNumber: '102', roomType: 'Deluxe Suite', checkIn: '2026-09-25', checkOut: '2026-09-28', guests: 2, total: 13500, paid: 0, status: 'CONFIRMED', paymentStatus: 'Pending', organizationId: 'SMR-CMP-0002' }
-  ]));
+  ])));
   const [guests, setGuests] = useState(() => storageService.getItem(keys.GUESTS, [
     { id: 'GST-01', name: 'Vikramaditya Hegde', phone: '+91 97312 33456', email: 'vikram@nexacorp.demo', city: 'Bengaluru', idProof: 'Aadhaar Verified', totalStays: 4, currentRoom: '101', organizationId: 'SMR-CMP-0002' },
     { id: 'GST-02', name: 'Sarah Jenkins', phone: '+91 98450 67890', email: 'sarah.j@globex.demo', city: 'London, UK', idProof: 'Passport Verified', totalStays: 2, currentRoom: 'Reserved (201)', organizationId: 'SMR-CMP-0002' }
@@ -213,25 +212,77 @@ export function DataProvider({ children }) {
     }
   };
 
+  // Changes a list. It starts from the saved list, not from the one of the last render:
+  // two changes in the same click used to lose the first one.
+  const change = (key, setter, edit) => {
+    const next = edit(storageService.getItem(key, []));
+    storageService.setItem(key, next);
+    setter(next);
+    return next;
+  };
+
+  const tenantId = () => currentOrganization?.id || 'org-001';
+
+  // Runs the switched-on automation rules of this business over the saved records
+  const automate = (event = {}, options = {}) => {
+    if (!currentOrganization) return 0;
+    const lists = {
+      products: [keys.PRODUCTS, setProducts],
+      tasks: [keys.TASKS, setTasks],
+      invoices: [keys.INVOICES, setInvoices],
+      customers: [keys.CUSTOMERS, setCustomers],
+      notifications: [keys.NOTIFICATIONS, setNotifications],
+      automationRules: [keys.AUTOMATION_RULES, setAutomationRules],
+      automationLog: [keys.AUTOMATION_LOG, setAutomationLog]
+    };
+    const before = Object.fromEntries(Object.entries(lists).map(([name, [key]]) => [name, storageService.getItem(key, [])]));
+    const { state, fired } = runRules(before, currentOrganization, event, options);
+    for (const [name, [key, setter]] of Object.entries(lists)) {
+      if (state[name] !== before[name]) {
+        storageService.setItem(key, state[name]);
+        setter(state[name]);
+      }
+    }
+    return fired;
+  };
+
+  const notify = alert => change(keys.NOTIFICATIONS, setNotifications, list => [
+    { id: newId('NOTIF'), orgId: tenantId(), createdAt: new Date().toISOString(), read: false, severity: 'info', ...alert }, ...list
+  ]);
+
+  // The assistant writes into the saved records; read them again when it did
+  useEffect(() => {
+    const reload = () => {
+      for (const [key, setter] of [[keys.TASKS, setTasks], [keys.NOTIFICATIONS, setNotifications], [keys.AUTOMATION_RULES, setAutomationRules], [keys.AGENT_RUNS, setAgentRuns], [keys.PENDING_APPROVALS, setPendingApprovals]]) {
+        setter(storageService.getItem(key, []));
+      }
+    };
+    window.addEventListener('smartora:records', reload);
+    return () => window.removeEventListener('smartora:records', reload);
+  }, []);
+
+  // Overdue invoices, late tasks and low stock are checked whenever a business is opened
+  useEffect(() => {
+    if (currentUser && currentUser.role !== ROLES.PLATFORM_OWNER) automate();
+  }, [currentUser?.id, currentOrganization?.id]);
+
   // Audit Logging Utility
   const logAuditEvent = (eventData) => {
     const newLog = {
-      id: `AUD-${Date.now().toString().slice(-4)}`,
+      id: newId('AUD'),
       timestamp: new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }) + ' IST',
-      user_id: eventData.user_id || 'usr-current',
-      userName: eventData.userName || 'Authenticated User',
-      userRole: eventData.userRole || 'USER',
+      user_id: eventData.user_id || currentUser?.id || 'guest',
+      userName: eventData.userName || currentUser?.name || 'Guest',
+      userRole: eventData.userRole || currentUser?.role || 'GUEST',
       organization_id: eventData.organization_id || currentOrganization?.id || 'system',
       department_id: eventData.department_id || null,
       action: eventData.action,
       module: eventData.module,
       details: eventData.details,
       status: eventData.status || 'Success',
-      ipAddress: '192.168.1.' + Math.floor(10 + Math.random() * 80)
+      ipAddress: 'This browser'
     };
-    const nextLogs = [newLog, ...auditLogs];
-    setAuditLogs(nextLogs);
-    storageService.setItem(keys.AUDIT_LOGS, nextLogs);
+    change(keys.AUDIT_LOGS, setAuditLogs, logs => [newLog, ...logs].slice(0, 500));
     return newLog;
   };
 
@@ -241,10 +292,10 @@ export function DataProvider({ children }) {
     const compCode = (companyData.companyCode || companyData.name.slice(0, 4)).toUpperCase().replace(/[^A-Z]/g, '');
     const compId = `SMR-CMP-000${count}`;
     const adminId = `ADM-CMP-000${count}`;
-    const tempPassword = `Smart#${Math.floor(1000 + Math.random() * 9000)}`;
+    const tempPassword = generateTempPassword();
 
     const newOrg = {
-      id: `org-${Date.now().toString().slice(-4)}`,
+      id: newId('org').toLowerCase(),
       companyId: compId,
       adminId: adminId,
       tempPassword: tempPassword,
@@ -262,7 +313,7 @@ export function DataProvider({ children }) {
       website: companyData.website || `https://${compCode.toLowerCase()}.demo`,
       companySize: companyData.companySize || '10-50 Employees',
       status: 'Active',
-      createdDate: new Date().toISOString().split('T')[0],
+      createdDate: toDay(),
       currency: companyData.currency || 'INR (₹)',
       currencySymbol: companyData.currency?.includes('$') ? '$' : '₹',
       subscription: {
@@ -312,7 +363,7 @@ export function DataProvider({ children }) {
       organization: newOrg.name,
       status: 'Active',
       lastActive: 'Just now',
-      joinedDate: new Date().toISOString().split('T')[0],
+      joinedDate: toDay(),
       permissions: ['company.manage', 'departments.manage', 'staff.manage', 'finance.manage', 'audit.view']
     };
 
@@ -323,6 +374,8 @@ export function DataProvider({ children }) {
     const nextUsers = [newAdminUser, ...users];
     setUsers(nextUsers);
     storageService.setItem(keys.USERS, nextUsers);
+
+    change(keys.AUTOMATION_RULES, setAutomationRules, list => [...rulesFor(newOrg.id), ...list]);
 
     // Add subscription entry
     const newSub = {
@@ -338,14 +391,6 @@ export function DataProvider({ children }) {
     const nextSubs = [newSub, ...subscriptions];
     setSubscriptions(nextSubs);
     storageService.setItem(keys.SUBSCRIPTIONS, nextSubs);
-
-    // Update platform stats
-    setPlatformStats(prev => ({
-      ...prev,
-      totalCompanies: prev.totalCompanies + 1,
-      activeCompanies: prev.activeCompanies + 1,
-      activeAdmins: prev.activeAdmins + 1
-    }));
 
     // Log Audit event
     logAuditEvent({
@@ -369,7 +414,7 @@ export function DataProvider({ children }) {
         const merged = {
           ...o,
           ...companyData,
-          updated_at: new Date().toISOString().split('T')[0]
+          updated_at: toDay()
         };
         return merged;
       }
@@ -459,6 +504,33 @@ export function DataProvider({ children }) {
       adminEmail,
       adminId
     };
+  };
+
+  /**
+   * Sign-up: makes the business and its first admin, with the password the person chose.
+   * Both are kept in this browser (localOnly), because the server has no sign-up of its own.
+   */
+  const openWorkspace = ({ account, org }) => {
+    const email = account.email.trim().toLowerCase();
+    if (authService.isEmailTaken(email)) return { success: false, message: 'There is already an account with this email. Please sign in.' };
+    const id = newId('org').toLowerCase();
+    const salt = generateSalt();
+    const newOrg = {
+      id, companyId: id, name: org.name, type: org.type, industry: org.type, tagline: org.tagline || '', status: 'Active',
+      email, phone: account.phone || '', website: org.website || '', currency: org.currency, currencySymbol: org.currencySymbol,
+      location: { country: org.country, state: org.state, city: org.city, address: org.address, pinCode: org.pinCode },
+      details: { gstin: org.taxId || '' }, enabledModules: org.enabledModules, terminology: org.terminology, createdDate: toDay(), localOnly: true
+    };
+    const user = {
+      id: email, userId: email, organization_id: id, companyId: id, organizationId: id, organization: org.name, name: account.fullName.trim(), email,
+      phone: account.phone || '', address: org.address || '', salt, passwordHash: hashPasswordSync(account.password, salt), role: ROLES.COMPANY_ADMIN,
+      designation: org.applicantTitle || 'Owner', department: 'Management', status: 'Active', joinedDate: toDay(), localOnly: true,
+      permissions: ['company.manage', 'departments.manage', 'staff.manage', 'finance.manage', 'audit.view']
+    };
+    change(keys.ORGANIZATIONS, setOrganizations, list => [newOrg, ...list]);
+    change(keys.USERS, setUsers, list => [user, ...list]);
+    change(keys.AUTOMATION_RULES, setAutomationRules, list => [...rulesFor(id), ...list]);
+    return { success: true, organization: newOrg };
   };
 
   // Create & Register New Organization (From Registration Wizard)
@@ -553,7 +625,7 @@ export function DataProvider({ children }) {
         return {
           ...req,
           verification_status: VERIFICATION_STATUS.UNDER_REVIEW,
-          reviewer: reviewerUser?.name || 'Aarav Singhania (Platform Owner)',
+          reviewer: reviewerUser?.name || 'Platform Owner',
           reviewedDate: new Date().toISOString(),
           verificationHistory: [
             ...req.verificationHistory,
@@ -644,7 +716,7 @@ export function DataProvider({ children }) {
     if (!matchedOrg) {
       // Create new active organization
       const newOrg = {
-        id: `org-00${organizations.length + 1}`,
+        id: newId('org').toLowerCase(),
         companyId,
         adminId,
         companyCode,
@@ -685,7 +757,7 @@ export function DataProvider({ children }) {
           'customers', 'employees', 'departments', 'tasks', 'automation',
           'ai-assistant', 'analytics', 'reports', 'notifications', 'settings'
         ],
-        createdDate: new Date().toISOString().split('T')[0],
+        createdDate: toDay(),
         adminName: target.submittedBy,
         email: target.contactEmail,
         tempPassword
@@ -710,7 +782,7 @@ export function DataProvider({ children }) {
         department: 'Executive Management',
         status: 'Active',
         lastActive: 'Just now',
-        joinedDate: new Date().toISOString().split('T')[0],
+        joinedDate: toDay(),
         permissions: ['company.manage', 'departments.manage', 'staff.manage', 'finance.manage', 'audit.view']
       };
 
@@ -721,9 +793,11 @@ export function DataProvider({ children }) {
       const nextUsers = [newAdminUser, ...users];
       setUsers(nextUsers);
       storageService.setItem(keys.USERS, nextUsers);
+      change(keys.AUTOMATION_RULES, setAutomationRules, list => [...rulesFor(newOrg.id), ...list]);
       matchedOrg = newOrg;
     } else {
-      // Activate existing organization
+      // The business and its admin exist already, so there is no new password
+      tempPassword = null;
       const nextOrgs = organizations.map(o => {
         if (o.id === matchedOrg.id) {
           return {
@@ -755,7 +829,7 @@ export function DataProvider({ children }) {
           ...req,
           verification_status: VERIFICATION_STATUS.VERIFIED,
           reviewedDate: new Date().toISOString(),
-          reviewer: reviewerUser?.name || 'Aarav Singhania (Platform Owner)',
+          reviewer: reviewerUser?.name || 'Platform Owner',
           reviewNotes: approvalNotes || 'Application officially verified and cleared for tenant activation.',
           verificationHistory: [
             ...req.verificationHistory,
@@ -809,7 +883,7 @@ export function DataProvider({ children }) {
           verification_status: VERIFICATION_STATUS.REJECTED,
           rejectionReason: rejectionReason.trim(),
           reviewedDate: new Date().toISOString(),
-          reviewer: reviewerUser?.name || 'Aarav Singhania (Platform Owner)',
+          reviewer: reviewerUser?.name || 'Platform Owner',
           verificationHistory: [
             ...req.verificationHistory,
             {
@@ -850,7 +924,7 @@ export function DataProvider({ children }) {
           verification_status: VERIFICATION_STATUS.NEEDS_MORE_INFORMATION,
           reviewNotes: notes.trim(),
           reviewedDate: new Date().toISOString(),
-          reviewer: reviewerUser?.name || 'Aarav Singhania (Platform Owner)',
+          reviewer: reviewerUser?.name || 'Platform Owner',
           verificationHistory: [
             ...req.verificationHistory,
             {
@@ -1017,10 +1091,9 @@ export function DataProvider({ children }) {
   // --- CRUD: USERS ---
   const addUser = (userData) => {
     const newUser = {
-      id: `usr-${Date.now().toString().slice(-4)}`,
+      id: newId('usr').toLowerCase(),
       lastActive: 'Just now',
       status: 'Active',
-      avatar: `https://images.unsplash.com/photo-${1535713875000 + Math.floor(Math.random() * 500)}?w=150`,
       ...userData
     };
     const next = [newUser, ...users];
@@ -1061,9 +1134,8 @@ export function DataProvider({ children }) {
     const baseStudent = {
       id: studentId,
       studentId: studentId,
-      attendance: 92,
       status: 'Active',
-      gpa: studentData.gpa || '8.5',
+      gpa: studentData.gpa || null,
       semester: studentData.semester || 'Semester 1',
       rollNumber: studentId,
       ...studentData
@@ -1087,7 +1159,7 @@ export function DataProvider({ children }) {
       department: studentData.department || 'Computer Science & Engineering',
       status: 'Active',
       lastActive: 'Just now',
-      joinedDate: new Date().toISOString().split('T')[0],
+      joinedDate: toDay(),
       permissions: ['academics.view', 'attendance.view', 'results.view', 'timetable.view']
     }, currentOrganization);
 
@@ -1136,12 +1208,12 @@ export function DataProvider({ children }) {
   // --- CRUD: CUSTOMERS ---
   const addCustomer = (custData) => {
     const newCust = {
-      id: `CUST-${Date.now().toString().slice(-3)}`,
+      id: newId('CUST'),
       orgId: currentOrganization?.id || 'org-001',
-      orders: 1,
+      orders: 0,
       totalSpent: 0,
       status: 'Regular',
-      joinedDate: new Date().toISOString().split('T')[0],
+      joinedDate: toDay(),
       ...custData
     };
     const next = [newCust, ...customers];
@@ -1165,13 +1237,12 @@ export function DataProvider({ children }) {
   // --- CRUD: EMPLOYEES ---
   const addEmployee = (empData) => {
     const newEmp = {
-      id: `EMP-${Date.now().toString().slice(-2)}`,
+      id: newId('EMP'),
       orgId: currentOrganization?.id || 'org-001',
-      attendance: 95,
       tasks: 0,
       performance: 'Good',
       status: 'Active',
-      joined: new Date().toISOString().split('T')[0],
+      joined: toDay(),
       ...empData
     };
     const next = [newEmp, ...employees];
@@ -1228,11 +1299,11 @@ export function DataProvider({ children }) {
   // --- CRUD: DEPARTMENTS ---
   const addDepartment = (deptData) => {
     const newDept = {
-      id: `DEP-${Date.now().toString().slice(-2)}`,
-      performance: 90,
-      staffCount: 1,
+      id: newId('DEP'),
+      staffCount: 0,
       studentCount: 0,
-      ...deptData
+      ...deptData,
+      organization_id: tenantId()
     };
     const next = [...departments, newDept];
     setDepartments(next);
@@ -1247,176 +1318,138 @@ export function DataProvider({ children }) {
   };
 
   // --- CRUD: TASKS ---
+  const finish = (task, status) => ({
+    ...task, status,
+    progress: status === 'Completed' ? 100 : task.progress >= 100 ? 50 : task.progress,
+    completedDate: status === 'Completed' ? (task.completedDate || toDay()) : null
+  });
+
   const addTask = (taskData) => {
-    const newTask = {
-      id: `TSK-${Date.now().toString().slice(-3)}`,
-      orgId: currentOrganization?.id || 'org-001',
-      progress: 0,
-      status: 'Pending',
-      ...taskData
-    };
-    const next = [newTask, ...tasks];
-    setTasks(next);
-    storageService.setItem(keys.TASKS, next);
+    const newTask = { id: newId('TSK'), orgId: tenantId(), progress: 0, status: 'Pending', ...taskData };
+    change(keys.TASKS, setTasks, list => [newTask, ...list]);
+    automate();
     return newTask;
   };
 
   const updateTask = (id, updatedFields) => {
-    const next = tasks.map(t => (t.id === id ? { ...t, ...updatedFields } : t));
-    setTasks(next);
-    storageService.setItem(keys.TASKS, next);
+    change(keys.TASKS, setTasks, list => list.map(t => {
+      if (t.id !== id) return t;
+      const merged = { ...t, ...updatedFields };
+      return updatedFields.status ? finish(merged, updatedFields.status) : merged;
+    }));
+    automate();
   };
 
   const deleteTask = (id) => {
-    const next = tasks.filter(t => t.id !== id);
-    setTasks(next);
-    storageService.setItem(keys.TASKS, next);
+    change(keys.TASKS, setTasks, list => list.filter(t => t.id !== id));
   };
 
   const toggleTaskStatus = (id) => {
-    const next = tasks.map(t => {
-      if (t.id === id) {
-        const newStatus = t.status === 'Completed' ? 'In Progress' : 'Completed';
-        return { ...t, status: newStatus, progress: newStatus === 'Completed' ? 100 : 50 };
-      }
-      return t;
-    });
-    setTasks(next);
-    storageService.setItem(keys.TASKS, next);
+    change(keys.TASKS, setTasks, list => list.map(t =>
+      t.id === id ? finish(t, t.status === 'Completed' ? 'In Progress' : 'Completed') : t
+    ));
+    automate();
   };
 
   // --- CRUD: ATTENDANCE ---
+  // One mark per person and day: marking someone again corrects the earlier mark
   const addAttendanceRecord = (record) => {
-    const newRecord = {
-      id: `ATT-${Date.now().toString().slice(-3)}`,
-      date: new Date().toISOString().split('T')[0],
-      ...record
-    };
-    const next = [newRecord, ...attendance];
-    setAttendance(next);
-    storageService.setItem(keys.ATTENDANCE, next);
+    const newRecord = { id: newId('ATT'), date: toDay(), ...record, orgId: tenantId() };
+    change(keys.ATTENDANCE, setAttendance, list => [
+      newRecord,
+      ...list.filter(r => !(matchesTenant(r, currentOrganization) && r.name === newRecord.name && r.date === newRecord.date))
+    ]);
     return newRecord;
   };
 
   // --- CRUD: PRODUCTS ---
+  const withStatus = p => ({
+    ...p, stock: Number(p.stock) || 0, minStock: Number(p.minStock) || 0, price: Number(p.price) || 0,
+    status: stockStatus(p.stock, p.minStock)
+  });
+
   const addProduct = (prodData) => {
-    const stock = Number(prodData.stock) || 0;
-    const minStock = Number(prodData.minStock) || 5;
-    let status = 'Healthy';
-    if (stock === 0) status = 'Out of Stock';
-    else if (stock <= minStock) status = 'Low Stock';
-
-    const newProd = {
-      id: `PRD-${Date.now().toString().slice(-3)}`,
-      orgId: currentOrganization?.id || 'org-001',
-      status,
-      ...prodData,
-      stock,
-      minStock,
-      price: Number(prodData.price) || 0
-    };
-    const next = [newProd, ...products];
-    setProducts(next);
-    storageService.setItem(keys.PRODUCTS, next);
-
-    // Auto-Trigger Low Stock Notification if applicable
-    if (status === 'Low Stock' || status === 'Out of Stock') {
-      const alertNotif = {
-        id: `NOTIF-${Date.now().toString().slice(-3)}`,
-        orgId: currentOrganization?.id || 'org-001',
-        type: 'Inventory Alert',
-        title: `Low Stock: ${newProd.name}`,
-        message: `${newProd.name} stock level is currently ${newProd.stock} (below minimum buffer ${newProd.minStock}).`,
-        time: 'Just now',
-        read: false,
-        severity: status === 'Out of Stock' ? 'danger' : 'warning',
-        targetPage: 'inventory'
-      };
-      setNotifications(prev => [alertNotif, ...prev]);
-    }
-
+    const newProd = withStatus({ id: newId('PRD'), orgId: tenantId(), ...prodData, minStock: prodData.minStock ?? 5 });
+    change(keys.PRODUCTS, setProducts, list => [newProd, ...list]);
+    automate();
     return newProd;
   };
 
   const updateProduct = (id, updatedFields) => {
-    const next = products.map(p => {
-      if (p.id === id) {
-        const merged = { ...p, ...updatedFields };
-        const stock = Number(merged.stock);
-        const minStock = Number(merged.minStock);
-        if (stock === 0) merged.status = 'Out of Stock';
-        else if (stock <= minStock) merged.status = 'Low Stock';
-        else merged.status = 'Healthy';
-        return merged;
-      }
-      return p;
-    });
-    setProducts(next);
-    storageService.setItem(keys.PRODUCTS, next);
+    change(keys.PRODUCTS, setProducts, list => list.map(p => (p.id === id ? withStatus({ ...p, ...updatedFields }) : p)));
+    automate();
   };
 
   const deleteProduct = (id) => {
-    const next = products.filter(p => p.id !== id);
-    setProducts(next);
-    storageService.setItem(keys.PRODUCTS, next);
+    change(keys.PRODUCTS, setProducts, list => list.filter(p => p.id !== id));
   };
 
   // --- CRUD: SALES ---
+  // A completed sale takes its items out of the stock and is added to the customer
+  const applySale = (sale, direction) => {
+    if (sale.items?.length) {
+      change(keys.PRODUCTS, setProducts, list => list.map(p => {
+        const sold = sale.items.filter(i => i.productId === p.id).reduce((n, i) => n + i.quantity, 0);
+        return sold ? withStatus({ ...p, stock: Math.max(0, p.stock - sold * direction) }) : p;
+      }));
+    }
+    const name = String(sale.customer || '').trim().toLowerCase();
+    change(keys.CUSTOMERS, setCustomers, list => list.map(c =>
+      matchesTenant(c, currentOrganization) && c.name.trim().toLowerCase() === name
+        ? { ...c, orders: Math.max(0, (c.orders || 0) + direction), totalSpent: Math.max(0, (c.totalSpent || 0) + sale.amount * direction) }
+        : c
+    ));
+  };
+
   const addSale = (saleData) => {
+    const items = (saleData.items || []).filter(i => i.quantity > 0);
+    for (const item of items) {
+      const inStock = storageService.getItem(keys.PRODUCTS, []).find(p => p.id === item.productId)?.stock ?? 0;
+      const wanted = items.filter(i => i.productId === item.productId).reduce((n, i) => n + i.quantity, 0);
+      if (wanted > inStock) return { error: `Only ${inStock} of ${item.name} left in stock.` };
+    }
     const newSale = {
-      id: `ORD-${Date.now().toString().slice(-4)}`,
-      orgId: currentOrganization?.id || 'org-001',
-      date: new Date().toISOString().split('T')[0],
-      status: 'Completed',
-      ...saleData,
+      id: newId('ORD'), orgId: tenantId(), date: toDay(), status: 'Completed', ...saleData, items,
       amount: Number(saleData.amount) || 0
     };
-    const next = [newSale, ...sales];
-    setSales(next);
-    storageService.setItem(keys.SALES, next);
-
-    // If sale amount is >= 15000, trigger High-Value Sale Notification (Simulates Automation Rule RUL-004)
-    if (newSale.amount >= 15000) {
-      const highValNotif = {
-        id: `NOTIF-${Date.now().toString().slice(-3)}`,
-        orgId: currentOrganization?.id || 'org-001',
-        type: 'Sales Alert',
-        title: 'High-Value Sale Recorded',
-        message: `Sale #${newSale.id} for ₹${newSale.amount.toLocaleString()} completed by ${newSale.customer}.`,
-        time: 'Just now',
-        read: false,
-        severity: 'success',
-        targetPage: 'sales'
-      };
-      setNotifications(prev => [highValNotif, ...prev]);
+    change(keys.SALES, setSales, list => [newSale, ...list]);
+    if (newSale.status === 'Completed') {
+      applySale(newSale, 1);
+      automate({ sale: newSale });
     }
-
     return newSale;
   };
 
   const updateSaleStatus = (id, status) => {
-    const next = sales.map(s => (s.id === id ? { ...s, status } : s));
-    setSales(next);
-    storageService.setItem(keys.SALES, next);
+    const sale = storageService.getItem(keys.SALES, []).find(s => s.id === id);
+    if (!sale || sale.status === status) return;
+    change(keys.SALES, setSales, list => list.map(s => (s.id === id ? { ...s, status } : s)));
+    if (status === 'Completed') {
+      applySale(sale, 1);
+      automate({ sale: { ...sale, status } });
+    } else if (sale.status === 'Completed') {
+      applySale(sale, -1);
+      automate();
+    }
   };
 
   // --- CRUD: INVOICES ---
   const addInvoice = (invoiceData) => {
     const subtotal = Number(invoiceData.subtotal) || 0;
-    const tax = Number(invoiceData.tax) || Math.round(subtotal * 0.18);
-    const total = Number(invoiceData.total) || (subtotal + tax);
+    const tax = invoiceData.tax !== undefined && invoiceData.tax !== '' ? Number(invoiceData.tax) : Math.round(subtotal * 0.18);
+    const own = storageService.getItem(keys.INVOICES, []).filter(i => matchesTenant(i, currentOrganization));
 
     const newInv = {
-      id: `INV-${new Date().getFullYear()}-${Date.now().toString().slice(-3)}`,
-      orgId: currentOrganization?.id || 'org-001',
-      invoiceNumber: `INV-${new Date().getFullYear()}-${Date.now().toString().slice(-3)}`,
-      date: invoiceData.date || new Date().toISOString().split('T')[0],
-      dueDate: invoiceData.dueDate || new Date(Date.now() + 14 * 86400000).toISOString().split('T')[0],
+      id: newId('INV'),
+      orgId: tenantId(),
+      invoiceNumber: nextNumber(`INV-${new Date().getFullYear()}`, own.map(i => i.invoiceNumber)),
+      date: invoiceData.date || toDay(),
+      dueDate: invoiceData.dueDate || toDay(new Date(Date.now() + 14 * 86400000)),
       status: invoiceData.status || 'Pending',
       paymentMethod: invoiceData.paymentMethod || 'Net Banking / UPI',
       subtotal,
       tax,
-      total,
+      total: Number(invoiceData.total) || (subtotal + tax),
       items: invoiceData.items || [],
       customer: invoiceData.customer || 'Walk-in Customer',
       customerEmail: invoiceData.customerEmail || '',
@@ -1424,34 +1457,26 @@ export function DataProvider({ children }) {
       notes: invoiceData.notes || 'Thank you for your business!'
     };
 
-    const next = [newInv, ...invoices];
-    setInvoices(next);
-    storageService.setItem(keys.INVOICES, next);
+    change(keys.INVOICES, setInvoices, list => [newInv, ...list]);
+    automate();
     return newInv;
   };
 
   const updateInvoice = (id, updatedFields) => {
-    const next = invoices.map(inv => (inv.id === id ? { ...inv, ...updatedFields } : inv));
-    setInvoices(next);
-    storageService.setItem(keys.INVOICES, next);
+    change(keys.INVOICES, setInvoices, list => list.map(inv => (inv.id === id ? { ...inv, ...updatedFields } : inv)));
+    automate();
   };
 
-  const updateInvoiceStatus = (id, status) => {
-    const next = invoices.map(inv => (inv.id === id ? { ...inv, status } : inv));
-    setInvoices(next);
-    storageService.setItem(keys.INVOICES, next);
-  };
+  const updateInvoiceStatus = (id, status) => updateInvoice(id, { status });
 
   const deleteInvoice = (id) => {
-    const next = invoices.filter(inv => inv.id !== id);
-    setInvoices(next);
-    storageService.setItem(keys.INVOICES, next);
+    change(keys.INVOICES, setInvoices, list => list.filter(inv => inv.id !== id));
   };
 
   // --- CRUD: SUPPLIERS ---
   const addSupplier = (supData) => {
     const newSup = {
-      id: `SUP-${Date.now().toString().slice(-3)}`,
+      id: newId('SUP'),
       orgId: currentOrganization?.id || 'org-001',
       rating: 4.8,
       leadTimeDays: 2,
@@ -1480,7 +1505,7 @@ export function DataProvider({ children }) {
   // --- CRUD: PROJECTS ---
   const addProject = (prjData) => {
     const newPrj = {
-      id: `PRJ-${Date.now().toString().slice(-3)}`,
+      id: newId('PRJ'),
       orgId: currentOrganization?.id || 'org-001',
       progress: 0,
       spent: 0,
@@ -1510,7 +1535,7 @@ export function DataProvider({ children }) {
   // --- CRUD: APPOINTMENTS ---
   const addAppointment = (aptData) => {
     const newApt = {
-      id: `APT-${Date.now().toString().slice(-3)}`,
+      id: newId('APT'),
       orgId: currentOrganization?.id || 'org-001',
       status: 'Confirmed',
       ...aptData
@@ -1536,92 +1561,39 @@ export function DataProvider({ children }) {
   // --- CRUD: EXPENSES ---
   const addExpense = (expenseData) => {
     const newExp = {
-      id: `EXP-${Date.now().toString().slice(-3)}`,
-      orgId: currentOrganization?.id || 'org-001',
-      date: new Date().toISOString().split('T')[0],
-      status: 'Paid',
-      paymentRef: `PAY-${Date.now().toString().slice(-4)}`,
-      ...expenseData,
+      id: newId('EXP'), orgId: tenantId(), date: toDay(), status: 'Paid', paymentRef: newId('PAY'), ...expenseData,
       amount: Number(expenseData.amount) || 0
     };
-    const next = [newExp, ...expenses];
-    setExpenses(next);
-    storageService.setItem(keys.EXPENSES, next);
+    change(keys.EXPENSES, setExpenses, list => [newExp, ...list]);
+    automate({ expense: newExp });
     return newExp;
   };
 
   const deleteExpense = (id) => {
-    const next = expenses.filter(e => e.id !== id);
-    setExpenses(next);
-    storageService.setItem(keys.EXPENSES, next);
+    change(keys.EXPENSES, setExpenses, list => list.filter(e => e.id !== id));
   };
 
   // --- AUTOMATION RULES ---
   const toggleAutomationRule = (ruleId) => {
-    const next = automationRules.map(r =>
-      r.id === ruleId ? { ...r, enabled: !r.enabled } : r
-    );
-    setAutomationRules(next);
-    storageService.setItem(keys.AUTOMATION_RULES, next);
+    change(keys.AUTOMATION_RULES, setAutomationRules, list => list.map(r => (r.id === ruleId ? { ...r, enabled: !r.enabled } : r)));
+    automate();
   };
 
-  const addAutomationRule = (ruleData) => {
-    const newRule = {
-      id: `RUL-${Date.now().toString().slice(-3)}`,
-      orgId: currentOrganization?.id || 'org-001',
-      enabled: true,
-      lastRun: 'Just now',
-      executionCount: 1,
-      ...ruleData
-    };
-    const next = [newRule, ...automationRules];
-    setAutomationRules(next);
-    storageService.setItem(keys.AUTOMATION_RULES, next);
-    return newRule;
-  };
-
-  const runAutomationRuleManually = (ruleId) => {
-    const target = automationRules.find(r => r.id === ruleId);
-    if (!target) return;
-
-    // Simulate execution & log alert
-    const next = automationRules.map(r =>
-      r.id === ruleId ? { ...r, executionCount: r.executionCount + 1, lastRun: 'Just now' } : r
-    );
-    setAutomationRules(next);
-    storageService.setItem(keys.AUTOMATION_RULES, next);
-
-    const runAlert = {
-      id: `NOTIF-${Date.now().toString().slice(-3)}`,
-      orgId: currentOrganization?.id || 'org-001',
-      type: 'Automation Alert',
-      title: `Automation Executed: ${target.name}`,
-      message: `Triggered by user manual execution. Action dispatched: "${target.action}"`,
-      time: 'Just now',
-      read: false,
-      severity: 'info',
-      targetPage: 'automation'
-    };
-    setNotifications(prev => [runAlert, ...prev]);
-  };
+  // Runs one rule now and tells how many records it acted on
+  const runAutomationRuleManually = (ruleId) => automate({}, { onlyRule: ruleId });
 
   // --- NOTIFICATIONS ---
   const markNotificationRead = (id) => {
-    const next = notifications.map(n => (n.id === id ? { ...n, read: true } : n));
-    setNotifications(next);
-    storageService.setItem(keys.NOTIFICATIONS, next);
+    change(keys.NOTIFICATIONS, setNotifications, list => list.map(n => (n.id === id ? { ...n, read: true } : n)));
   };
 
   const markAllNotificationsRead = () => {
-    const next = notifications.map(n => ({ ...n, read: true }));
-    setNotifications(next);
-    storageService.setItem(keys.NOTIFICATIONS, next);
+    change(keys.NOTIFICATIONS, setNotifications, list => list.map(n => (matchesTenant(n, currentOrganization) ? { ...n, read: true } : n)));
   };
 
+  // A deleted alert stays in the list, hidden: otherwise the rules would make it again at the next check
   const deleteNotification = (id) => {
-    const next = notifications.filter(n => n.id !== id);
-    setNotifications(next);
-    storageService.setItem(keys.NOTIFICATIONS, next);
+    change(keys.NOTIFICATIONS, setNotifications, list => list.map(n => (n.id === id ? { ...n, read: true, hidden: true } : n)));
   };
 
   // --- SETTINGS ---
@@ -1635,7 +1607,8 @@ export function DataProvider({ children }) {
   const resetDemoData = () => {
     storageService.resetAllData();
     setOrganizations(storageService.getItem(keys.ORGANIZATIONS, INITIAL_ORGANIZATIONS));
-    setActiveOrgId('org-001');
+    setActiveOrgId(storageService.getItem(keys.ACTIVE_ORG_ID, 'org-004'));
+    setAutomationLog([]);
     setUsers(storageService.getItem(keys.USERS, []));
     setStudents(storageService.getItem(keys.STUDENTS, []));
     setCustomers(storageService.getItem(keys.CUSTOMERS, []));
@@ -1706,9 +1679,9 @@ export function DataProvider({ children }) {
       department: staffData.department || 'Operations',
       status: 'Active',
       lastActive: 'Just now',
-      joinedDate: new Date().toISOString().split('T')[0],
+      joinedDate: toDay(),
       permissions: staffData.permissions || ['tasks.view', 'attendance.view'],
-      avatar: staffData.avatar || `https://images.unsplash.com/photo-${1500000000000 + Math.floor(Math.random() * 900000000)}?w=150`
+      avatar: staffData.avatar || null
     };
 
     const nextUsers = [newStaffUser, ...users];
@@ -1730,12 +1703,11 @@ export function DataProvider({ children }) {
       department: staffData.department || 'Operations',
       role: staffData.role || ROLES.STAFF,
       designation: staffData.designation || (staffData.role === ROLES.DEPARTMENT_MANAGER ? 'Department Lead' : 'Staff Associate'),
-      attendance: 98,
       tasks: 0,
       performance: 'Good',
       status: 'Active',
       salary: staffData.salary || '₹40,000/mo',
-      joined: new Date().toISOString().split('T')[0]
+      joined: toDay()
     };
     const nextEmps = [newEmp, ...employees];
     setEmployees(nextEmps);
@@ -1884,7 +1856,7 @@ export function DataProvider({ children }) {
 
   const addRoom = (roomData) => {
     const newRoom = attachTenantKeys({
-      id: `RM-${roomData.roomNumber || Date.now().toString().slice(-3)}`,
+      id: newId('RM'),
       status: 'AVAILABLE',
       capacity: 2,
       price: 3500,
@@ -1900,7 +1872,7 @@ export function DataProvider({ children }) {
 
   const addReservation = (resvData) => {
     const newResv = attachTenantKeys({
-      id: `RESV-${Math.floor(100 + Math.random() * 900)}`,
+      id: newId('RESV'),
       status: 'CONFIRMED',
       paymentStatus: 'Pending',
       createdAt: new Date().toISOString(),
@@ -1940,8 +1912,8 @@ export function DataProvider({ children }) {
   // --- ACADEMIC / COLLEGE HANDLERS ---
   const addCourse = (courseData) => {
     const newCourse = attachTenantKeys({
-      id: `CRS-${Date.now().toString().slice(-3)}`,
-      courseId: `CRS-${Date.now().toString().slice(-3)}`,
+      id: newId('CRS'),
+      courseId: newId('CRS'),
       status: 'Active',
       ...courseData
     }, currentOrganization);
@@ -1954,7 +1926,7 @@ export function DataProvider({ children }) {
 
   const addSubject = (subjectData) => {
     const newSub = attachTenantKeys({
-      id: `SUB-${Date.now().toString().slice(-3)}`,
+      id: newId('SUB'),
       ...subjectData
     }, currentOrganization);
 
@@ -1966,8 +1938,8 @@ export function DataProvider({ children }) {
 
   const addExam = (examData) => {
     const newExam = attachTenantKeys({
-      id: `EXM-${Date.now().toString().slice(-3)}`,
-      examId: `EXM-${Date.now().toString().slice(-3)}`,
+      id: newId('EXM'),
+      examId: newId('EXM'),
       type: 'Internal',
       maxMarks: 100,
       ...examData
@@ -1981,8 +1953,8 @@ export function DataProvider({ children }) {
 
   const addExamResult = (resData) => {
     const newRes = attachTenantKeys({
-      id: `RES-${Date.now().toString().slice(-3)}`,
-      resultId: `RES-${Date.now().toString().slice(-3)}`,
+      id: newId('RES'),
+      resultId: newId('RES'),
       status: Number(resData.marks) >= 40 ? 'Passed' : 'Failed',
       ...resData
     }, currentOrganization);
@@ -1997,7 +1969,7 @@ export function DataProvider({ children }) {
   const addTransaction = async (txnData) => {
     const orgId = currentOrganization?.companyId || currentOrganization?.id || 'org-001';
     const orgType = currentOrganization?.type || 'COMPANY';
-    const txnId = `TXN-${Date.now().toString().slice(-4)}`;
+    const txnId = newId('TXN');
     const newTxn = {
       transactionId: txnId,
       id: txnId,
@@ -2008,7 +1980,7 @@ export function DataProvider({ children }) {
       amount: Number(txnData.amount) || 0,
       category: txnData.category || 'General',
       subcategory: txnData.subcategory || '',
-      transactionDate: txnData.transactionDate || new Date().toISOString().split('T')[0],
+      transactionDate: txnData.transactionDate || toDay(),
       department: txnData.department || 'General / Corporate',
       description: txnData.description || 'Financial transaction',
       paymentMethod: txnData.paymentMethod || 'Bank Transfer',
@@ -2093,7 +2065,7 @@ export function DataProvider({ children }) {
   // --- KNOWLEDGE BASE (RAG) METHODS ---
   const addKnowledgeDoc = (docData) => {
     const newDoc = {
-      id: `DOC-${Date.now().toString().slice(-4)}`,
+      id: newId('DOC'),
       organization_id: currentOrganization?.id || 'org-001',
       title: docData.title,
       filename: docData.filename || `${docData.title.replace(/\s+/g, '_')}.pdf`,
@@ -2101,7 +2073,7 @@ export function DataProvider({ children }) {
       department_id: docData.department_id || null,
       permissions: docData.permissions || 'All Employees',
       uploadedBy: docData.uploadedBy || 'Company Admin',
-      uploadedAt: new Date().toISOString().split('T')[0],
+      uploadedAt: toDay(),
       fileSize: docData.fileSize || `${Math.floor(200 + Math.random() * 500)} KB`,
       chunksCount: 0,
       status: 'Indexing...',
@@ -2141,8 +2113,8 @@ export function DataProvider({ children }) {
 
   // --- AGENTIC AI APPROVAL ACTIONS ---
   const approveAgentAction = (approvalId) => {
-    const target = pendingApprovals.find(a => a.id === approvalId);
-    if (!target) return;
+    const target = storageService.getItem(keys.PENDING_APPROVALS, []).find(a => a.id === approvalId);
+    if (!target || target.status !== 'Pending') return;
 
     const nextApprovals = pendingApprovals.map(a =>
       a.id === approvalId ? { ...a, status: 'Approved', approvedAt: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) } : a
@@ -2164,22 +2136,18 @@ export function DataProvider({ children }) {
       details: `Executive approved high-risk proposal: ${target.title}`
     });
 
-    const approvalNotif = {
-      id: `NOTIF-${Date.now().toString().slice(-3)}`,
-      orgId: currentOrganization?.id || 'org-001',
-      type: 'Agent Approval',
-      title: 'Action Approved & Executed',
-      message: `Proposal "${target.title}" authorized and committed.`,
-      time: 'Just now',
-      read: false,
-      severity: 'success'
-    };
-    setNotifications(prev => [approvalNotif, ...prev]);
+    if (target.details?.supplier) {
+      addTask({
+        title: `Order from ${target.details.supplier}: ${(target.details.items || []).map(i => `${i.name} x ${i.qty}`).join(', ')}`,
+        assignedTo: 'Purchasing', department: 'Purchasing', priority: 'High', deadline: toDay()
+      });
+    }
+    notify({ type: 'Agent Approval', severity: 'success', title: 'Proposal approved', message: `${target.title}. A task to place the order is on the task board.`, targetPage: 'tasks' });
   };
 
   const rejectAgentAction = (approvalId, reason = 'Rejected by executive') => {
-    const target = pendingApprovals.find(a => a.id === approvalId);
-    if (!target) return;
+    const target = storageService.getItem(keys.PENDING_APPROVALS, []).find(a => a.id === approvalId);
+    if (!target || target.status !== 'Pending') return;
 
     const nextApprovals = pendingApprovals.map(a =>
       a.id === approvalId ? { ...a, status: 'Rejected', rejectionReason: reason } : a
@@ -2313,15 +2281,45 @@ export function DataProvider({ children }) {
     return housekeeping.filter(h => matchesTenant(h, currentOrganization));
   }, [housekeeping, currentOrganization]);
 
+  const tenantAttendance = useMemo(() => {
+    return attendance.filter(r => matchesTenant(r, currentOrganization));
+  }, [attendance, currentOrganization]);
+
+  const tenantNotifications = useMemo(() => {
+    // Stock, money and staff alerts are for the people who work there, not for clients and students
+    if (['END_USER', 'STUDENT'].includes(currentUser?.role)) return [];
+    return notifications.filter(n => !n.hidden && matchesTenant(n, currentOrganization));
+  }, [notifications, currentOrganization, currentUser]);
+
+  const tenantRules = useMemo(() => {
+    return automationRules.filter(r => matchesTenant(r, currentOrganization));
+  }, [automationRules, currentOrganization]);
+
+  const tenantAutomationLog = useMemo(() => {
+    return automationLog.filter(l => matchesTenant(l, currentOrganization));
+  }, [automationLog, currentOrganization]);
+
+  // The attendance shown beside a person comes from the attendance marks
+  const personRates = useMemo(() => {
+    return new Map(attendanceByPerson(tenantAttendance).map(p => [p.name, p.rate]));
+  }, [tenantAttendance]);
+  const withAttendance = list => list.map(p => ({ ...p, attendance: personRates.has(p.name) ? personRates.get(p.name) : null }));
+  const employeesWithAttendance = useMemo(() => {
+    const open = new Map();
+    for (const t of tenantTasks) if (t.status !== 'Completed') open.set(t.assignedTo, (open.get(t.assignedTo) || 0) + 1);
+    return withAttendance(tenantEmployees).map(e => ({ ...e, tasks: open.get(e.name) || 0 }));
+  }, [tenantEmployees, tenantTasks, personRates]);
+  const studentsWithAttendance = useMemo(() => withAttendance(tenantStudents), [tenantStudents, personRates]);
+
   // --- DYNAMIC LIVE ACCOUNT COUNTS CALCULATOR ---
   const getOrganizationAccountSummary = (orgId) => {
     const targetOrgId = orgId || currentOrganization?.id;
     const org = organizations.find(o => o.id === targetOrgId || o.companyId === targetOrgId);
     const orgKey = org?.id || targetOrgId;
 
-    const orgUsers = users.filter(u => u.organization_id === orgKey);
-    const orgDepts = departments.filter(d => d.organization_id === orgKey || d.orgId === orgKey);
-    const orgEmps = employees.filter(e => e.orgId === orgKey || e.organization_id === orgKey);
+    const orgUsers = users.filter(u => matchesTenant(u, org || orgKey));
+    const orgDepts = departments.filter(d => matchesTenant(d, org || orgKey));
+    const orgEmps = employees.filter(e => matchesTenant(e, org || orgKey));
 
     const activeUsers = orgUsers.filter(u => u.status === 'Active');
     const activeAdmins = activeUsers.filter(u => u.role === ROLES.COMPANY_ADMIN);
@@ -2329,8 +2327,7 @@ export function DataProvider({ children }) {
     const activeStaff = activeUsers.filter(u => u.role === ROLES.STAFF);
     const activeEndUsers = activeUsers.filter(u => u.role === ROLES.END_USER);
 
-    // If org has adminId or adminName, ensure admin count is at least 1
-    const adminCount = activeAdmins.length > 0 ? activeAdmins.length : 1;
+    const adminCount = activeAdmins.length;
     const managerCount = activeManagers.length;
     const staffCount = activeStaff.length > 0 ? activeStaff.length : orgEmps.filter(e => e.status === 'Active').length;
     const endUserCount = activeEndUsers.length;
@@ -2359,6 +2356,14 @@ export function DataProvider({ children }) {
     };
   };
 
+  // From the day an application came in to the day it was decided
+  const averageReview = list => {
+    const hours = list.filter(r => r.reviewedDate && r.submittedDate).map(r => (new Date(r.reviewedDate) - new Date(r.submittedDate)) / 3600000).filter(h => h >= 0);
+    if (!hours.length) return '–';
+    const average = hours.reduce((a, b) => a + b, 0) / hours.length;
+    return average < 48 ? `${average.toFixed(1)} hrs` : `${(average / 24).toFixed(1)} days`;
+  };
+
   // --- COMPUTED VERIFICATION STATS ---
   const verificationStats = useMemo(() => {
     const list = verificationRequests || [];
@@ -2378,33 +2383,51 @@ export function DataProvider({ children }) {
       suspendedCount,
       totalCount: list.length,
       recentSubmissions: list.slice(0, 5),
-      avgProcessingTimeHours: '3.6 hrs'
+      avgProcessingTimeHours: averageReview(list)
     };
   }, [verificationRequests]);
+
+  const platformStats = useMemo(() => {
+    const open = subscriptions.filter(p => p.status === 'Active');
+    const perMonth = open.reduce((t, p) => t + (Number(String(p.mrr).replace(/[^\d]/g, '')) || 0), 0);
+    return {
+      totalUsers: users.length,
+      automationsRunning: automationRules.filter(r => r.enabled).length,
+      monthlyPlatformRevenue: `₹${perMonth.toLocaleString('en-IN')}/mo`
+    };
+  }, [users, subscriptions, automationRules]);
 
   // --- COMPUTED AGGREGATE METRICS ---
   const stats = useMemo(() => {
     const activeUsersCount = tenantUsers.filter(u => u.status === 'Active').length;
+    const taskFigures = taskSummary(tenantTasks);
     const pendingTasksCount = tenantTasks.filter(t => t.status === 'Pending' || t.status === 'In Progress').length;
-    const overdueTasksCount = tenantTasks.filter(t => t.status === 'Overdue').length;
-    const completedTasksCount = tenantTasks.filter(t => t.status === 'Completed').length;
+    const overdueTasksCount = taskFigures.overdue;
+    const completedTasksCount = taskFigures.completed;
 
-    const totalSalesRevenue = tenantSales.reduce((acc, s) => acc + (s.status === 'Completed' ? s.amount : 0), 0);
-    const totalInvoicesRevenue = tenantInvoices.reduce((acc, inv) => acc + (inv.status === 'Paid' ? inv.total : 0), 0);
-    const pendingInvoicesTotal = tenantInvoices.reduce((acc, inv) => acc + (inv.status === 'Pending' || inv.status === 'Overdue' ? inv.total : 0), 0);
-    const totalRevenue = totalSalesRevenue > 0 ? totalSalesRevenue : totalInvoicesRevenue;
-
-    const totalExpenses = tenantExpenses.reduce((acc, e) => acc + e.amount, 0);
+    // Money figures cover the last 30 days. A business without sales orders is measured by its paid invoices.
+    const add = (rows, value) => rows.reduce((total, row) => total + (Number(value(row)) || 0), 0);
+    const income = tenantSales.length
+      ? tenantSales.filter(s => s.status === 'Completed').map(s => ({ date: s.date, amount: s.amount }))
+      : tenantInvoices.length
+        ? tenantInvoices.filter(i => i.status === 'Paid').map(i => ({ date: i.date, amount: i.total }))
+        : tenantTransactions.filter(t => t.transactionType === 'INCOME').map(t => ({ date: t.transactionDate, amount: t.amount }));
+    const totalRevenue = add(lastDays(income, 30), r => r.amount);
+    const revenueGrowth = growth(totalRevenue, add(lastDays(income, 30, 1), r => r.amount));
+    const totalExpenses = add(lastDays(tenantExpenses, 30), e => e.amount);
+    const pendingInvoicesTotal = add(tenantInvoices.filter(i => i.status === 'Pending' || i.status === 'Overdue'), i => i.total);
+    const attendanceFigures = attendanceSummary(tenantAttendance, settings.attendanceThreshold || 75);
 
     const lowStockCount = tenantProducts.filter(p => p.status === 'Low Stock').length;
     const outOfStockCount = tenantProducts.filter(p => p.status === 'Out of Stock').length;
     const inventoryValuation = tenantProducts.reduce((acc, p) => acc + p.price * p.stock, 0);
 
-    const unreadAlertsCount = notifications.filter(n => !n.read).length;
+    const unreadAlertsCount = tenantNotifications.filter(n => !n.read).length;
 
     const activeProjectsCount = tenantProjects.filter(p => p.status === 'Active' || p.status === 'In Progress').length;
     const upcomingAppointmentsCount = tenantAppointments.filter(a => a.status === 'Confirmed' || a.status === 'Pending').length;
-    const activeRulesCount = automationRules.filter(r => r.enabled).length;
+    const activeRulesCount = tenantRules.filter(r => r.enabled).length;
+    const automationRuns = tenantRules.reduce((n, r) => n + (r.executionCount || 0), 0);
 
     return {
       totalUsers: activeUsersCount || tenantUsers.length,
@@ -2422,10 +2445,12 @@ export function DataProvider({ children }) {
       expensesLive: totalExpenses,
       alerts: unreadAlertsCount,
       unreadAlertsLive: unreadAlertsCount,
-      overallAttendance: 94,
-      presentAttendance: 96,
-      absentAttendance: 4,
-      belowThresholdCount: 1,
+      revenueGrowth,
+      automationRuns,
+      overallAttendance: attendanceFigures.overall,
+      presentAttendance: attendanceFigures.marked ? Math.round((attendanceFigures.present / attendanceFigures.marked) * 100) : null,
+      absentAttendance: attendanceFigures.marked ? Math.round((attendanceFigures.absent / attendanceFigures.marked) * 100) : null,
+      belowThresholdCount: attendanceFigures.below.length,
       totalProducts: tenantProducts.length,
       lowStockCount,
       outOfStockCount,
@@ -2438,7 +2463,7 @@ export function DataProvider({ children }) {
       activeRulesCount,
       currencySymbol: currentOrganization?.currencySymbol || '₹'
     };
-  }, [tenantUsers, tenantTasks, tenantSales, tenantInvoices, tenantExpenses, tenantProducts, notifications, tenantProjects, tenantAppointments, automationRules, currentOrganization, tenantCustomers, tenantSuppliers, tenantDepartments]);
+  }, [tenantUsers, tenantTasks, tenantSales, tenantInvoices, tenantExpenses, tenantProducts, tenantNotifications, tenantProjects, tenantAppointments, tenantRules, tenantAttendance, tenantTransactions, settings, currentOrganization, tenantCustomers, tenantSuppliers, tenantDepartments]);
 
   return (
     <DataContext.Provider
@@ -2450,6 +2475,7 @@ export function DataProvider({ children }) {
         activeOrgId,
         switchOrganization,
         createOrganization,
+        openWorkspace,
 
         // Platform Owner Operations
         createCompany,
@@ -2479,7 +2505,7 @@ export function DataProvider({ children }) {
         // Tenant-Scoped Entities
         users: tenantUsers,
         allUsers: users,
-        students: tenantStudents,
+        students: studentsWithAttendance,
         allStudents: students,
         courses: tenantCourses,
         allCourses: courses,
@@ -2501,13 +2527,13 @@ export function DataProvider({ children }) {
         allHousekeeping: housekeeping,
         customers: tenantCustomers,
         allCustomers: customers,
-        employees: tenantEmployees,
+        employees: employeesWithAttendance,
         allEmployees: employees,
         departments: tenantDepartments,
         allDepartments: departments,
         tasks: tenantTasks,
         allTasks: tasks,
-        attendance,
+        attendance: tenantAttendance,
         products: tenantProducts,
         allProducts: products,
         sales: tenantSales,
@@ -2524,8 +2550,9 @@ export function DataProvider({ children }) {
         allExpenses: expenses,
         transactions: tenantTransactions,
         allTransactions: transactions,
-        automationRules,
-        notifications,
+        automationRules: tenantRules,
+        automationLog: tenantAutomationLog,
+        notifications: tenantNotifications,
         settings,
         stats,
         viewMode,
@@ -2592,7 +2619,6 @@ export function DataProvider({ children }) {
         addTransaction,
         updateTransactionStatus,
         toggleAutomationRule,
-        addAutomationRule,
         runAutomationRuleManually,
         markNotificationRead,
         markAllNotificationsRead,

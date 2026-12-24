@@ -175,9 +175,9 @@ const ALL_MODULES = [
 ];
 
 export default function Register({ onNavigate }) {
-  const { register } = useAuth();
+  const { login } = useAuth();
   const {
-    createOrganization,
+    openWorkspace,
     organizations,
     verificationRequests,
     submitVerificationRequest,
@@ -250,7 +250,6 @@ export default function Register({ onNavigate }) {
   });
 
   // Step 8: Submission Result
-  const [submittedTrackingResult, setSubmittedTrackingResult] = useState(null);
 
   // Status Tracker Modal State
   const [isTrackingModalOpen, setIsTrackingModalOpen] = useState(false);
@@ -370,23 +369,7 @@ export default function Register({ onNavigate }) {
       }
     }
 
-    // Step 4 validation (Statutory Identification)
-    if (step === 4) {
-      if (!registrationNumber.trim()) {
-        setError('Please provide your official Registration / Incorporation / AISHE Number.');
-        return;
-      }
-    }
-
-    // Step 5 validation (Proof Documents)
-    if (step === 5) {
-      const requiredReqs = docRequirements.filter(r => r.required);
-      const missing = requiredReqs.filter(r => !uploadedDocuments.some(d => d.requirementId === r.id));
-      if (missing.length > 0) {
-        setError(`Please upload all mandatory documents: ${missing.map(m => m.name).join(', ')}.`);
-        return;
-      }
-    }
+    // Steps 4 and 5 are only needed for the "verified" mark, so they may stay empty
 
     // Step 6 validation (Modules)
     if (step === 6) {
@@ -396,41 +379,38 @@ export default function Register({ onNavigate }) {
       }
     }
 
-    // Step 7 Submission (Summary Review -> Submit Verification Application)
+    // Step 7: open the workspace, and ask for the verified mark when papers were given
     if (step === 7) {
-      const currencySymbol = location.currency.includes('₹') ? '₹' : (location.currency.includes('$') ? '$' : '₹');
-      const res = submitVerificationRequest({
-        name: orgName.trim(),
-        organizationType: selectedOrgType,
-        type: selectedOrgType,
-        tagline: tagline || `Smart Automation for ${selectedOrgType}`,
-        registrationNumber: registrationNumber.trim(),
-        taxId: taxId.trim(),
-        applicantTitle: applicantTitle.trim(),
-        website: website.trim(),
-        country: location.country,
-        state: location.state,
-        city: location.city,
-        address: location.address,
-        pinCode: location.pinCode,
-        contactEmail: account.email,
-        contactPhone: account.phone,
-        submittedBy: account.fullName,
-        submittedByEmail: account.email,
-        documents: uploadedDocuments,
-        currency: location.currency,
-        currencySymbol,
-        businessDetails,
-        enabledModules: selectedModules
+      const currencySymbol = location.currency.match(/\((.+)\)/)?.[1] || '₹';
+      const education = /college|education/i.test(selectedOrgType);
+      const clinic = selectedOrgType.includes('Clinic');
+      const opened = openWorkspace({
+        account,
+        org: {
+          name: orgName.trim(), type: selectedOrgType, tagline, applicantTitle: applicantTitle.trim(), website: website.trim(), taxId: taxId.trim(),
+          ...location, currencySymbol, enabledModules: selectedModules,
+          terminology: { customerTerm: education ? 'Students' : clinic ? 'Patients' : 'Customers', employeeTerm: education ? 'Faculty' : 'Staff', departmentTerm: 'Departments' }
+        }
       });
-
-      setSubmittedTrackingResult(res);
-      setStep(8);
-      addToast(
-        'Application Submitted',
-        `Verification registered with Tracking ID: ${res.trackingId}.`,
-        'success'
-      );
+      if (!opened.success) {
+        setError(opened.message);
+        return;
+      }
+      if (registrationNumber.trim() || uploadedDocuments.length) {
+        submitVerificationRequest({
+          name: orgName.trim(), organizationType: selectedOrgType, registrationNumber: registrationNumber.trim(), taxId: taxId.trim(), website: website.trim(),
+          country: location.country, state: location.state, city: location.city, address: location.address, pinCode: location.pinCode,
+          contactEmail: account.email, contactPhone: account.phone, submittedBy: account.fullName, submittedByEmail: account.email, documents: uploadedDocuments
+        });
+      }
+      login(account.email.trim(), account.password).then(res => {
+        if (!res.success) {
+          setError(res.message);
+          return;
+        }
+        addToast('Your workspace is ready', `Welcome, ${account.fullName.trim()}. Everything you enter stays in this browser.`, 'success');
+        onNavigate('dashboard');
+      });
       return;
     }
 
@@ -562,8 +542,8 @@ export default function Register({ onNavigate }) {
             <span className={step >= 1 ? 'text-blue-600 dark:text-blue-400 font-bold whitespace-nowrap' : 'whitespace-nowrap'}>1. Account</span>
             <span className={step >= 2 ? 'text-blue-600 dark:text-blue-400 font-bold whitespace-nowrap' : 'whitespace-nowrap'}>2. Business</span>
             <span className={step >= 3 ? 'text-blue-600 dark:text-blue-400 font-bold whitespace-nowrap' : 'whitespace-nowrap'}>3. Location</span>
-            <span className={step >= 4 ? 'text-blue-600 dark:text-blue-400 font-bold whitespace-nowrap' : 'whitespace-nowrap'}>4. Statutory IDs</span>
-            <span className={step >= 5 ? 'text-blue-600 dark:text-blue-400 font-bold whitespace-nowrap' : 'whitespace-nowrap'}>5. Proof Docs</span>
+            <span className={step >= 4 ? 'text-blue-600 dark:text-blue-400 font-bold whitespace-nowrap' : 'whitespace-nowrap'}>4. IDs (optional)</span>
+            <span className={step >= 5 ? 'text-blue-600 dark:text-blue-400 font-bold whitespace-nowrap' : 'whitespace-nowrap'}>5. Papers (optional)</span>
             <span className={step >= 6 ? 'text-blue-600 dark:text-blue-400 font-bold whitespace-nowrap' : 'whitespace-nowrap'}>6. Modules</span>
             <span className={step >= 7 ? 'text-blue-600 dark:text-blue-400 font-bold whitespace-nowrap' : 'whitespace-nowrap'}>7. Review</span>
           </div>
@@ -595,7 +575,7 @@ export default function Register({ onNavigate }) {
                 Step 1: Administrator Account Details
               </h2>
               <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                Set up your master administrator credentials to access your SMARTORA tenant.
+                You sign in with this email and password.
               </p>
             </div>
 
@@ -894,7 +874,7 @@ export default function Register({ onNavigate }) {
                 Step 4: Statutory Identification & Operating Parameters
               </h2>
               <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                Statutory identifiers required for official registry cross-validation and tenant isolation.
+                You can leave this step empty. With a registration number you can ask for the verified mark.
               </p>
             </div>
 
@@ -907,7 +887,7 @@ export default function Register({ onNavigate }) {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">
-                    Registration / Incorporation Number *
+                    Registration / Incorporation Number (optional)
                   </label>
                   <input
                     type="text"
@@ -1077,7 +1057,7 @@ export default function Register({ onNavigate }) {
                 </span>
               </div>
               <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                Upload official regulatory records required for <strong>{selectedOrgType}</strong>. All files are securely watermarked and audited.
+                You can skip this step. Papers are only needed for the verified mark of a <strong>{selectedOrgType}</strong>; only their names and sizes are saved, not the files.
               </p>
             </div>
 
@@ -1120,7 +1100,7 @@ export default function Register({ onNavigate }) {
                             ? 'bg-rose-100 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300'
                             : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400'
                         }`}>
-                          {req.required ? 'Mandatory' : 'Optional'}
+                          {req.required ? 'For the mark' : 'Optional'}
                         </span>
                       </div>
                       <p className="text-[11px] text-slate-500 dark:text-slate-400 mb-3">
@@ -1172,7 +1152,7 @@ export default function Register({ onNavigate }) {
             <div className="p-3 bg-violet-50 dark:bg-violet-950/30 border border-violet-200 dark:border-violet-900/40 rounded-xl text-[11px] text-violet-800 dark:text-violet-200 flex items-center gap-2">
               <AlertTriangle className="w-4 h-4 text-violet-600 shrink-0" />
               <span>
-                Maximum file size: 10 MB per document. Supported MIME types: PDF, JPG, JPEG, PNG. All documents are stored under AES-256 equivalent encryption and inspected strictly by authorized compliance officers.
+                Maximum file size: 10 MB per document. Supported MIME types: PDF, JPG, JPEG, PNG. The files themselves do not leave your device.
               </span>
             </div>
           </div>
@@ -1317,90 +1297,9 @@ export default function Register({ onNavigate }) {
             <div className="p-4 rounded-2xl bg-violet-50 dark:bg-violet-950/30 border border-violet-200 dark:border-violet-900/40 text-xs text-violet-800 dark:text-violet-200 flex items-start gap-2.5">
               <ShieldCheck className="w-5 h-5 text-violet-600 shrink-0 mt-0.5" />
               <div>
-                <strong className="block font-bold mb-0.5">SMARTORA Statutory Compliance Agreement</strong>
-                By submitting this application, you declare that all uploaded incorporation proof documents are genuine. Your tenant workspace will enter the <strong>PENDING</strong> verification queue. Master administrator login credentials will be granted upon Platform Owner statutory verification clearance.
+                <strong className="block font-bold mb-0.5">Before you open it</strong>
+                Your account and everything you enter are kept in this browser only. Another phone or computer does not see them, and clearing the browser data removes them.
               </div>
-            </div>
-          </div>
-        )}
-
-        {/* STEP 8: Application Submitted & Verification Tracking */}
-        {step === 8 && submittedTrackingResult && (
-          <div className="py-6 space-y-6 animate-in zoom-in-95 duration-300 text-center max-w-2xl mx-auto">
-            <div className="w-16 h-16 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-600 flex items-center justify-center mx-auto shadow-lg shadow-emerald-500/20">
-              <CheckCircle2 className="w-9 h-9" />
-            </div>
-
-            <div>
-              <span className="text-[11px] font-mono font-bold px-3 py-1 rounded-full bg-violet-100 dark:bg-violet-950 text-violet-800 dark:text-violet-200 border border-violet-300 dark:border-violet-800 uppercase tracking-widest">
-                Status: PENDING STATUTORY REVIEW
-              </span>
-              <h2 className="text-2xl font-black text-slate-900 dark:text-white mt-3">
-                Verification Application Registered!
-              </h2>
-              <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
-                Your institutional onboarding application for <strong>{orgName}</strong> has been received.
-              </p>
-            </div>
-
-            {/* Tracking ID Spotlight Box */}
-            <div className="p-4 rounded-2xl bg-gradient-to-r from-blue-50 to-blue-50 dark:from-blue-950/40 dark:to-blue-950/40 border border-blue-200 dark:border-blue-900 text-left space-y-2">
-              <div className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
-                Application Tracking ID (Save this reference)
-              </div>
-              <div className="flex items-center justify-between">
-                <span className="font-mono text-xl font-black text-blue-600 dark:text-blue-400">
-                  {submittedTrackingResult.trackingId}
-                </span>
-                <Button
-                  variant="outline"
-                  size="xs"
-                  icon={Copy}
-                  onClick={() => {
-                    navigator.clipboard.writeText(submittedTrackingResult.trackingId);
-                    addToast('Copied', 'Tracking ID copied to clipboard.', 'info');
-                  }}
-                >
-                  Copy ID
-                </Button>
-              </div>
-            </div>
-
-            {/* Next Steps Guidance */}
-            <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200/80 dark:border-slate-800 text-left text-xs space-y-2">
-              <h4 className="font-bold text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
-                <ShieldCheck className="w-4 h-4 text-blue-500" /> What Happens Next?
-              </h4>
-              <ol className="list-decimal list-inside space-y-1 text-slate-600 dark:text-slate-400 text-[11px]">
-                <li>Our platform compliance team cross-references submitted proof documents against official registries (MCA, UGC, NMC, Darpan).</li>
-                <li>Once validated, your tenant organization status transitions to <strong>VERIFIED</strong>.</li>
-                <li>Your master administrator credentials will be activated, and you can sign in directly to your smart workspace.</li>
-                <li>You can track application progress or provide supplementary records at any time using your Tracking ID.</li>
-              </ol>
-            </div>
-
-            {/* Action Buttons */}
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
-              <Button
-                variant="outline"
-                size="md"
-                icon={Search}
-                onClick={() => {
-                  setTrackingLookupId(submittedTrackingResult.trackingId);
-                  handleLookupApplication(submittedTrackingResult.trackingId);
-                  setIsTrackingModalOpen(true);
-                }}
-              >
-                Track Application Status
-              </Button>
-              <Button
-                variant="primary"
-                size="md"
-                onClick={() => onNavigate('login')}
-                className="bg-blue-600 hover:bg-blue-700 text-white"
-              >
-                Back to Sign In
-              </Button>
             </div>
           </div>
         )}
@@ -1435,7 +1334,7 @@ export default function Register({ onNavigate }) {
             >
               {step === 7 ? (
                 <span className="flex items-center gap-2">
-                  Submit Application for Verification
+                  Open my workspace
                   <ShieldCheck className="w-4 h-4 text-white" />
                 </span>
               ) : (
@@ -1519,7 +1418,7 @@ export default function Register({ onNavigate }) {
 
             {trackingLookupError && (
               <div className="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900 text-rose-600 dark:text-rose-400 text-xs font-semibold flex items-center gap-2">
-                <AlertCircle className="w-4 h-4 shrink-0" />
+                <AlertTriangle className="w-4 h-4 shrink-0" />
                 <span>{trackingLookupError}</span>
               </div>
             )}

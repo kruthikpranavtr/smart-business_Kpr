@@ -8,6 +8,7 @@ import Modal from '../components/common/Modal';
 import ConfirmDialog from '../components/common/ConfirmDialog';
 import { useData } from '../context/DataContext';
 import { useToast } from '../context/ToastContext';
+import { avatarOf } from '../utils/avatar';
 
 export default function UsersPage() {
   const { users, addUser, updateUser, deleteUser, toggleUserStatus } = useData();
@@ -105,7 +106,8 @@ export default function UsersPage() {
       render: (u) => (
         <div className="flex items-center gap-3">
           <img
-            src={u.avatar || 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150'}
+            src={avatarOf(u)}
+            onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = avatarOf({ name: u.name }); }}
             alt={u.name}
             className="w-9 h-9 rounded-full object-cover ring-1 ring-slate-200 dark:ring-slate-700 shrink-0"
           />
@@ -409,7 +411,7 @@ export default function UsersPage() {
           <div className="space-y-4">
             <div className="flex items-center gap-4 p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
               <img
-                src={selectedUser.avatar}
+                src={avatarOf(selectedUser)}
                 alt={selectedUser.name}
                 className="w-14 h-14 rounded-full object-cover ring-2 ring-blue-500/40"
               />

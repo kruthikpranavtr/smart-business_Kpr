@@ -18,6 +18,7 @@ import Button from '../components/common/Button';
 import Badge from '../components/common/Badge';
 import { useData } from '../context/DataContext';
 import { useToast } from '../context/ToastContext';
+import { timeAgo } from '../utils/metrics';
 
 export default function NotificationsPage({ onNavigate }) {
   const { notifications, markNotificationRead, markAllNotificationsRead, deleteNotification } = useData();
@@ -160,7 +161,7 @@ export default function NotificationsPage({ onNavigate }) {
                     </p>
                     <div className="flex items-center gap-3 mt-2 text-xs text-slate-400">
                       <span className="flex items-center gap-1 font-mono text-[11px]">
-                        <Clock className="w-3 h-3" /> {notif.time}
+                        <Clock className="w-3 h-3" /> {timeAgo(notif.createdAt)}
                       </span>
                       {notif.targetPage && (
                         <span className="text-blue-600 dark:text-blue-400 font-semibold group-hover:underline flex items-center gap-0.5">

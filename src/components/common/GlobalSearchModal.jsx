@@ -2,6 +2,7 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { Search, User, BookOpen, Briefcase, CheckSquare, Package, FileText, ArrowRight, X, Receipt, Truck, FolderKanban, GraduationCap, Calendar, Award, Bell } from 'lucide-react';
 import { useData } from '../../context/DataContext';
+import { avatarOf } from '../../utils/avatar';
 
 export default function GlobalSearchModal({ isOpen, onClose, onNavigate }) {
   const [query, setQuery] = useState('');
@@ -221,7 +222,8 @@ export default function GlobalSearchModal({ isOpen, onClose, onNavigate }) {
                         className="flex items-center justify-between p-2.5 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800/60 cursor-pointer group transition-colors"
                       >
                         <div className="flex items-center gap-3">
-                          <img src={u.avatar} alt={u.name} className="w-8 h-8 rounded-full object-cover" />
+                          <img src={avatarOf(u)}
+            onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = avatarOf({ name: u.name }); }} alt={u.name} className="w-8 h-8 rounded-full object-cover" />
                           <div>
                             <p className="text-sm font-medium text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400">
                               {u.name}
@@ -259,8 +261,8 @@ export default function GlobalSearchModal({ isOpen, onClose, onNavigate }) {
                           <p className="text-xs text-slate-500 dark:text-slate-400">{s.id} • {s.department} ({s.year})</p>
                         </div>
                         <div className="flex items-center gap-2">
-                          <span className={`text-xs px-2 py-0.5 rounded-full ${s.attendance < 75 ? 'bg-rose-100 dark:bg-rose-950 text-rose-600 dark:text-rose-400' : 'bg-emerald-100 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400'}`}>
-                            {s.attendance}% Att.
+                          <span className={`text-xs px-2 py-0.5 rounded-full ${s.attendance !== null && s.attendance < 75 ? 'bg-rose-100 dark:bg-rose-950 text-rose-600 dark:text-rose-400' : 'bg-emerald-100 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400'}`}>
+                            {s.attendance === null ? 'No marks' : `${s.attendance}% Att.`}
                           </span>
                           <ArrowRight className="w-4 h-4 text-slate-400 opacity-0 group-hover:opacity-100 transition-opacity" />
                         </div>

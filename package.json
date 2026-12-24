@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "server": "node server/index.js",
     "start": "node server/index.js",
-    "test": "node --test server/test/api.test.js"
+    "test": "node --test tests/unit.test.js server/test/api.test.js",
+    "test:browser": "vite build --base=./ && python3 tests/browser_flows.py"
   },
   "dependencies": {
     "canvas-confetti": "^1.9.4",
