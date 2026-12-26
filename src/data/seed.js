@@ -8,7 +8,7 @@ import { addDays, attendanceByPerson, daysBetween, toDay } from '../utils/metric
 export * from './mockData.js';
 
 // Raise this number whenever the start data changes: visitors then get the new demo records.
-export const SEED_VERSION = 2;
+export const SEED_VERSION = 3;
 
 export const DEMO_ORG_KEYS = ['org-001', 'org-002', 'org-003', 'org-004', 'org-005',
   'smr-cmp-0001', 'smr-cmp-0002', 'smr-cmp-0003', 'smr-cmp-0004', 'smr-cmp-0005', 'system', 'smartora_platform'];
@@ -346,7 +346,30 @@ export const INITIAL_PENDING_APPROVALS = [];
 export const INITIAL_AUTOMATION_LOG = [];
 
 export const INITIAL_TRANSACTIONS = fresh(base.INITIAL_TRANSACTIONS);
-export const INITIAL_KNOWLEDGE_DOCS = base.INITIAL_KNOWLEDGE_DOCS;
+// The shop, the college and the clinic had no document, so their leave policy question had no answer.
+// These are made-up sample documents for the demo; a real business uploads its own.
+const sampleLeavePolicy = (id, organization_id, title, content) => ({
+  id, organization_id, department_id: null, title, content,
+  filename: `${id}_Sample_Leave_Policy.pdf`, category: 'HR', permissions: 'All Employees',
+  uploadedBy: 'Sample document', uploadedAt: '2026-09-01', fileSize: '12 KB', chunksCount: 3, status: 'Indexed'
+});
+export const INITIAL_KNOWLEDGE_DOCS = [
+  ...base.INITIAL_KNOWLEDGE_DOCS,
+  ...fresh([
+    sampleLeavePolicy('DOC-SHOP-01', 'org-004', 'Sample: Store Staff Leave & Shift Policy', `ABC RETAIL STORE - STAFF LEAVE & SHIFT POLICY (SAMPLE)
+1. Casual Leave: Every full-time store associate gets 12 days of casual leave in a year. Tell the store manager at least 2 days before. Not more than 3 days at a time.
+2. Sick Leave: 8 days of paid sick leave in a year. A doctor's note is needed for more than 2 days in a row.
+3. Weekly Off and Shifts: One weekly off, not on Saturday or Sunday. A shift swap needs the floor supervisor's approval 24 hours before.`),
+    sampleLeavePolicy('DOC-EDU-01', 'org-003', 'Sample: College Staff Leave Policy', `BRIGHT FUTURE COLLEGE - STAFF LEAVE POLICY (SAMPLE)
+1. Casual Leave: Teaching and office staff get 12 days of casual leave in an academic year. Apply to the head of department 2 days before and arrange a class substitute.
+2. Sick Leave: 10 days of paid medical leave in a year. A medical certificate is needed for more than 3 days.
+3. Exam Weeks: Casual leave is not given during internal and semester exam weeks without the Principal's approval.`),
+    sampleLeavePolicy('DOC-CLIN-01', 'org-005', 'Sample: Clinic Staff Leave & Duty Policy', `CLINIC STAFF LEAVE & DUTY POLICY (SAMPLE)
+1. Casual Leave: Doctors, nurses and front desk staff get 12 days of casual leave in a year. Ask the clinic manager 3 days before so that duty can be covered.
+2. Sick Leave: 10 days of paid sick leave in a year. Inform the front desk before the shift starts.
+3. Duty Cover: No leave is final until another person with the same role takes the duty.`)
+  ])
+];
 
 const admin = (id, orgId, name, email, designation, departmentName) => ({
   id, organization_id: orgId, department_id: null, name, email, role: base.ROLES.COMPANY_ADMIN, designation, department: departmentName, status: 'Active', lastActive: 'Just now',

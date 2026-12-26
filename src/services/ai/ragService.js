@@ -120,7 +120,7 @@ export const ragService = {
     if (results.length === 0) {
       return {
         found: false,
-        text: `I couldn't find sufficient information regarding this query in the authorized knowledge base for your organization (**${userContext.organizationName || 'Current Organization'}**).`,
+        text: `I couldn't find sufficient information regarding this query in the authorized knowledge base for your organization (**${userContext.organizationName || 'Current Organization'}**). Add the document on the Knowledge Base page, then ask again.`,
         sources: []
       };
     }

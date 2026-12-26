@@ -135,6 +135,8 @@ export const storageService = {
       storageService.setItem(key, [...kept, ...rows]);
     }
     if (outdated) {
+      // The search index of the documents is built again from the new list on the next question
+      localStorage.removeItem('smartora_vector_chunks');
       FILLED_LATER.forEach(name => localStorage.removeItem(STORAGE_KEYS[name]));
       for (const org of ownOrgs) {
         const rules = storageService.getItem(STORAGE_KEYS.AUTOMATION_RULES, []);

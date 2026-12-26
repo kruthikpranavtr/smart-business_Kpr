@@ -100,6 +100,13 @@ def test_sign_up_works_in_the_browser(b):
     for n in range(3, 8): next_(n)
     pg.get_by_role('button', name='Open my workspace').click(); expect(pg.get_by_text('already an account with this email')).to_be_visible(); pg.context.close()
 
+def test_leave_policy_question_has_an_answer(b):
+    pg = shop(b); go(pg, 'ai-assistant'); box = pg.locator('main textarea, main input[type=text]').last
+    box.fill('What is our casual leave policy?'); box.press('Enter'); expect(pg.get_by_text('12 days of casual leave').first).to_be_visible(); pg.context.close()
+    # a visitor who saw the old demo records gets the new document and a new search index
+    pg = shop(b); pg.evaluate("localStorage.setItem('smartora_seed_version', '2'); localStorage.setItem('smartora_knowledge_base_docs', '[]'); localStorage.setItem('smartora_vector_chunks', '[{\"docId\":\"old\"}]')"); pg.reload(); go(pg, 'ai-assistant')
+    box = pg.locator('main textarea, main input[type=text]').last; box.fill('What is our casual leave policy?'); box.press('Enter'); expect(pg.get_by_text('12 days of casual leave').first).to_be_visible(); pg.context.close()
+
 def test_demo_businesses_open_their_own_records(b):
     for tab, title in [('Retail Shops', 'ABC Retail Store'), ('Restaurants, Cafes', 'GreenLeaf Restaurant'), ('Companies, IT', 'SMARTORA Tech Solutions'), ('Clinics', 'LifeCare'), ('Educational', 'BrightFuture')]:
         pg = page(b); pg.locator('#industries').get_by_role('button', name=re.compile('^' + tab)).click(); pg.get_by_role('button', name='Open this demo').click(); expect(pg.get_by_role('heading', name=title)).to_be_visible(); pg.context.close()
