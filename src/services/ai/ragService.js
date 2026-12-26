@@ -143,7 +143,7 @@ export const ragService = {
       .join('\n\n');
 
     answerText += `${formattedSnippets}\n\n`;
-    answerText += `_Source: **${topMatch.filename}** (Relevance Confidence: ${topMatch.score}%)_`;
+    answerText += `Source: **${topMatch.filename}** (Relevance Confidence: ${topMatch.score}%)`;
 
     return {
       found: true,
